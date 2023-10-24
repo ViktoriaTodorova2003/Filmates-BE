@@ -1,0 +1,52 @@
+package nl.fontys.s3.controller;
+
+import nl.fontys.s3.business.Interfaces.UserService;
+import nl.fontys.s3.controller.DTO.UserDTO;
+import nl.fontys.s3.domain.CreateUserRequest;
+import nl.fontys.s3.domain.UpdateUserRequest;
+import nl.fontys.s3.domain.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
+
+
+@RestController
+@RequestMapping("/user")
+public class UserController {
+
+    private UserService userService;
+
+    @Autowired
+    public UserController (UserService userService)
+    {
+        this.userService = userService;
+    }
+
+    @GetMapping("{id}")
+    public UserDTO getUser(@PathVariable(value = "id") final int id)
+    {
+        return userService.getUser(id);
+    }
+
+
+    @DeleteMapping("{id}")
+    public boolean deleteUser(@PathVariable(value = "id") final int id) { return userService.deleteUser(id); }
+
+    @PostMapping()
+    public ResponseEntity<User> createUser(@RequestBody @Valid CreateUserRequest request) {
+        User createdUser = userService.createUser(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+    }
+
+    @PutMapping("{id}")
+    public ResponseEntity<User> UpdateUser(@PathVariable(value = "id") final int id,
+                                           @RequestBody @Valid UpdateUserRequest request){
+        request.setId(id);
+        User updatedUser = userService.editUser(request);
+        return ResponseEntity.ok(updatedUser);
+        //return ResponseEntity.noContent().build();
+    }
+
+}

@@ -1,0 +1,29 @@
+package nl.fontys.s3.domain;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class CreateMovieRequest {
+    @NotNull
+    private int id;
+    @NotBlank
+    private String title;
+    @NotEmpty
+    private List<String> actors;
+    @NotNull
+    private Genre genre;
+    @NotEmpty
+    private List<String> hashtags;
+}

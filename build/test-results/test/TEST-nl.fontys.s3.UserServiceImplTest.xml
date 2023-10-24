@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.fontys.s3.UserServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2023-10-04T12:11:07" hostname="DESKTOP-0E75QOC" time="1.341">
+  <properties/>
+  <testcase name="ReturnUser_ShouldReturnUserWithMatchingId()" classname="nl.fontys.s3.UserServiceImplTest" time="1.249"/>
+  <testcase name="verifyUserRepoInjection()" classname="nl.fontys.s3.UserServiceImplTest" time="0.012"/>
+  <testcase name="ReturnUser_ShouldReturnNull_WhenIdNotFound()" classname="nl.fontys.s3.UserServiceImplTest" time="0.007"/>
+  <testcase name="userServiceInitialization()" classname="nl.fontys.s3.UserServiceImplTest" time="0.06"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
