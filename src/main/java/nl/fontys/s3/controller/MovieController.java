@@ -44,7 +44,7 @@ public class MovieController {
     }
 
     @PostMapping()
-    public ResponseEntity<Movie> createUser(@RequestBody @Valid CreateMovieRequest request) {
+    public ResponseEntity<Movie> createMovie(@RequestBody @Valid CreateMovieRequest request) {
         Movie createdMovie = movieService.createMovie(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);
     }
