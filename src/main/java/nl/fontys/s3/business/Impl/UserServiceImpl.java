@@ -7,11 +7,18 @@ import nl.fontys.s3.domain.CreateUserRequest;
 import nl.fontys.s3.domain.UpdateUserRequest;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepo;
+import nl.fontys.s3.persistence.Interfaces.UserRepository;
+import nl.fontys.s3.persistence.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class UserServiceImpl implements UserService {
+
+    @Autowired
+    private UserRepository userRepository;
 
     private UserRepo userRepo;
     private final UserDTOMapper userDTOMapper;
@@ -23,7 +30,21 @@ public class UserServiceImpl implements UserService {
         this.userDTOMapper = userDTOMapper;
     }
 
-    @Override
+    public UserDTO getUser(Long id)
+    {
+        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
+
+        if (userEntityOptional.isPresent()) {
+            UserEntity userEntity = userEntityOptional.get();
+            User user = mapUserEntityToUser(userEntity); // You'll need to implement this method
+            return userDTOMapper.apply(user);
+        } else {
+            return null;
+        }
+    }
+
+
+   /* @Override
     public UserDTO getUser(Integer id)
     {
         User user = userRepo.getUserById(id);
@@ -32,13 +53,9 @@ public class UserServiceImpl implements UserService {
         } else {
             return null;
         }
-        /*return userRepo.getUserById(id)
-                .map(userDTOMapper));*/
-    }
-
-    /*public void createUser (Integer id, String username, String name, String password){
-        userRepo.addUser(id, username, name, password);
     }*/
+
+
 
     @Override
     public User createUser(CreateUserRequest request) {
@@ -56,7 +73,7 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public boolean deleteUser(Integer id){
+    public boolean deleteUser(Long id){
         return  userRepo.deleteUserById(id);
     }
 
@@ -64,7 +81,7 @@ public class UserServiceImpl implements UserService {
         userRepo.editUser(id, newUsername, newName, newPassword);
     }*/
 
-    @Override
+   /* @Override
     public User editUser(UpdateUserRequest request)
     {
         User user = userRepo.getUserById(request.getId());
@@ -75,7 +92,7 @@ public class UserServiceImpl implements UserService {
 
         User otherUser = editFields(request, user);
         return otherUser;
-    }
+    }*/
 
     @Override
     public User editFields(UpdateUserRequest request, User user)
@@ -92,5 +109,13 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserRepo getUserRepo(){
         return this.userRepo;
+    }
+
+    public User mapUserEntityToUser(UserEntity userEntity) {
+        return User.builder()
+                .id(userEntity.getId())
+                .username(userEntity.getUsername())
+                .name(userEntity.getName())
+                .build();
     }
 }

@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateUserRequest {
-    private int id;
+    private Long id;
     @NotNull
     private String username;
     @NotNull

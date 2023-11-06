@@ -61,14 +61,14 @@ public class UserServiceImplTest {
 
     @Test
     void ReturnUser_ShouldReturnUserWithMatchingId() {
-        int expectedId = 1;
+        Long expectedId = 1L;
         UserDTO actualUser = userService.getUser(expectedId);
         assertEquals(expectedId, actualUser.id());
     }
 
    @Test
     void ReturnUser_ShouldReturnNull_WhenIdNotFound() {
-        int id = 999;
+        Long id = 999L;
         UserDTO actualUser = userService.getUser(id);
         assertNull(actualUser);
     }

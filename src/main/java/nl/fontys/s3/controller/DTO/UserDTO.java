@@ -4,7 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 public record UserDTO (
-        int id,
+        Long id,
         String username,
         String name
 ) {
