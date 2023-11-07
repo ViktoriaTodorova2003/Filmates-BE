@@ -55,64 +55,35 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-/*    @Override
-    public UserDTO getUser(Integer id)
-    {
-        User user = userRepo.getUserById(id);
-        if (user != null) {
-            return userDTOMapper.apply(user);
-        } else {
-            return null;
-        }
-        *//*return userRepo.getUserById(id)
-                .map(userDTOMapper));*//*
-    }*/
-
-    /*public void createUser (Integer id, String username, String name, String password){
-        userRepo.addUser(id, username, name, password);
-    }*/
-
     @Override
-    public User createUser(CreateUserRequest request) {
+    public void createUser(CreateUserRequest request) {
 
         UserEntity userEntity = new UserEntity();
         userEntity.setName(request.getName());
         userEntity.setUsername(request.getUsername());
         userEntity.setPassword(request.getPassword());
         this.userRepository.save(userEntity);
-
-// Convert CreateUserRequest to User
-        User newUser = User.builder()
-                .id(request.getId())
-                .username(request.getUsername())
-                .name(request.getName())
-                .password(request.getPassword())
-                .build();
-
-        userRepo.addUser(newUser);
-        return newUser;
-
-       /* // Convert CreateUserRequest to User
-        User newUser = User.builder()
-                .id(request.getId())
-                .username(request.getUsername())
-                .name(request.getName())
-                .password(request.getPassword())
-                .build();
-
-        userRepo.addUser(newUser);
-        return newUser;*/
     }
 
 
     @Override
-    public boolean deleteUser(Long id){
-        return  userRepo.deleteUserById(id);
+    public void deleteUser(Long id)
+    {
+        userRepository.deleteById(id);
     }
 
-    /*public void editUser(Integer id, String newUsername, String newName, String newPassword){
-        userRepo.editUser(id, newUsername, newName, newPassword);
-    }*/
+    @Override
+    public void editUser(Long id, CreateUserRequest request){
+        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
+        if (userEntityOptional.isPresent()) {
+            UserEntity existingUser = userEntityOptional.get();
+            existingUser.setName(request.getName());
+            existingUser.setUsername(request.getUsername());
+            existingUser.setPassword(request.getPassword());
+            userRepository.save(existingUser);
+        }
+        // userRepo.editUser(id, newUsername, newName, newPassword);
+    }
 
 /*    @Override
     public User editUser(UpdateUserRequest request)

@@ -34,12 +34,14 @@ public class UserController {
 
 
     @DeleteMapping("{id}")
-    public boolean deleteUser(@PathVariable(value = "id") final Long id) { return userService.deleteUser(id); }
+    public void deleteUser(@PathVariable(value = "id") final Long id) { userService.deleteUser(id); }
 
     @PostMapping()
-    public ResponseEntity<User> createUser(@RequestBody @Valid CreateUserRequest request) {
-        User createdUser = userService.createUser(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
+    public void createUser(@RequestBody @Valid CreateUserRequest request) {
+        userService.createUser(request);
+        //before void it used to return ResponseEntity<User>
+        /*User createdUser = userService.createUser(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);*/
     }
 
     @GetMapping()
@@ -47,13 +49,14 @@ public class UserController {
         return userService.getAll();
     }
 
-  /*  @PutMapping("{id}")
-    public ResponseEntity<User> UpdateUser(@PathVariable(value = "id") final int id,
-                                           @RequestBody @Valid UpdateUserRequest request){
-        request.setId(id);
-        User updatedUser = userService.editUser(request);
-        return ResponseEntity.ok(updatedUser);
+    @PutMapping("{id}")
+    public void UpdateUser(@PathVariable(value = "id") final Long id,
+                                           @RequestBody @Valid CreateUserRequest request){
+        userService.editUser(id, request);
+        //request.setId(id);
+        //User updatedUser = userService.editUser(request);
+        //return ResponseEntity.ok(updatedUser);
         //return ResponseEntity.noContent().build();
-    }*/
+    }
 
 }

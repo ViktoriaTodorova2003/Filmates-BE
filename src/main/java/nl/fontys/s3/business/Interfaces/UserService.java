@@ -11,13 +11,13 @@ import java.util.List;
 public interface UserService {
     UserDTO getUser(Long id);
 
-    User createUser(CreateUserRequest request);
+    void createUser(CreateUserRequest request);
 
-    boolean deleteUser(Long id);
+    void deleteUser(Long id);
 
-/*    User editUser(UpdateUserRequest request);
+   void editUser(Long id, CreateUserRequest request);
 
-    void editFields(UpdateUserRequest request, User user);*/
+    /*    void editFields(UpdateUserRequest request, User user);*/
 
     List<UserDTO> getAll();
 
