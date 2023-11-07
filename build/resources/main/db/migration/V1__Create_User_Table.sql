@@ -1,9 +1,10 @@
-CREATE TABLE user
+CREATE TABLE IF NOT EXISTS 'user'
 (
-    id          int         NOT NULL AUTO_INCREMENT,
-    name        varchar(50) NOT NULL,
-    username        varchar(100) NOT NULL,
-    password varchar(100) NOT NULL,
+    id   int     NOT NULL AUTO_INCREMENT,
+    username varchar(50) NOT NULL,
+    password varchar(50) NOT NULL,
+    name varchar(50),
     PRIMARY KEY (id),
-    UNIQUE (username)
+    UNIQUE (id)
+
 );
