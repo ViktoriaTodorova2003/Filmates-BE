@@ -33,15 +33,15 @@ public class UserServiceImplTest {
         userService = new UserServiceImpl(userRepoMock, userDTOMapper);
 
         List<User> userList = new ArrayList<>();
-        User user1 = User.builder().id(1).username("ana").name("Ana").password("12345").build();
-        User user2 = User.builder().id(2).username("bobby").name("Bobby").password("23456").build();
-        User user3 = User.builder().id(3).username("casey").name("Casey").password("34567").build();
-        User user4 = User.builder().id(4).username("derek").name("Derek").password("45678").build();
-        User user5 = User.builder().id(5).username("elena").name("Elena").password("56789").build();
+        User user1 = User.builder().id(1L).username("ana").name("Ana").password("12345").build();
+        User user2 = User.builder().id(2L).username("bobby").name("Bobby").password("23456").build();
+        User user3 = User.builder().id(3L).username("casey").name("Casey").password("34567").build();
+        User user4 = User.builder().id(4L).username("derek").name("Derek").password("45678").build();
+        User user5 = User.builder().id(5L).username("elena").name("Elena").password("56789").build();
         userList.addAll(Arrays.asList(user1,user2,user3,user4,user5));
 
-        when(userRepoMock.getUserById(1)).thenReturn(user1);
-        when(userRepoMock.getUserById(999)).thenReturn(null);
+        when(userRepoMock.getUserById(1L)).thenReturn(user1);
+        when(userRepoMock.getUserById(999L)).thenReturn(null);
     }
 
     /*UserService userService = new UserService(new UserRepo());*/
@@ -61,14 +61,14 @@ public class UserServiceImplTest {
 
     @Test
     void ReturnUser_ShouldReturnUserWithMatchingId() {
-        int expectedId = 1;
+        Long expectedId = 1L;
         UserDTO actualUser = userService.getUser(expectedId);
         assertEquals(expectedId, actualUser.id());
     }
 
    @Test
     void ReturnUser_ShouldReturnNull_WhenIdNotFound() {
-        int id = 999;
+        Long id = 999L;
         UserDTO actualUser = userService.getUser(id);
         assertNull(actualUser);
     }

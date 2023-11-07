@@ -19,17 +19,17 @@ public class UserRepoImpl implements UserRepo {
     {
         this.userList = new ArrayList<>();
 
-        User user1 = User.builder().id(1).username("ana").name("Ana").password("12345").build();
-        User user2 = User.builder().id(2).username("bobby").name("Bobby").password("23456").build();
-        User user3 = User.builder().id(3).username("casey").name("Casey").password("34567").build();
-        User user4 = User.builder().id(4).username("derek").name("Derek").password("45678").build();
-        User user5 = User.builder().id(5).username("elena").name("Elena").password("56789").build();
+        User user1 = User.builder().id(1L).username("ana").name("Ana").password("12345").build();
+        User user2 = User.builder().id(2L).username("bobby").name("Bobby").password("23456").build();
+        User user3 = User.builder().id(3L).username("casey").name("Casey").password("34567").build();
+        User user4 = User.builder().id(4L).username("derek").name("Derek").password("45678").build();
+        User user5 = User.builder().id(5L).username("elena").name("Elena").password("56789").build();
 
         userList.addAll(Arrays.asList(user1,user2,user3,user4,user5));
     }
 
     @Override
-    public User getUserById(Integer id){
+    public User getUserById(Long id){
         for (User user: getUserList()) {
             if(id.equals(user.getId())) {
                 return user;
@@ -51,7 +51,7 @@ public class UserRepoImpl implements UserRepo {
     }
 
     @Override
-    public boolean deleteUserById(Integer id){
+    public boolean deleteUserById(Long id){
         boolean isDeleted = false;
         for (User user: userList) {
             if(id.equals(user.getId())) {
@@ -63,10 +63,10 @@ public class UserRepoImpl implements UserRepo {
         return isDeleted;
     }
 
-    @Override
-    public void editUser(Integer id, String newUsername, String newName, String newPassword){
+/*    @Override
+    public void editUser(Long id, String newUsername, String newName, String newPassword){
         this.deleteUserById(id);
         User editeddUser = User.builder().id(id).username(newUsername).name(newName).password(newPassword).build();
-    }
+    }*/
 
 }

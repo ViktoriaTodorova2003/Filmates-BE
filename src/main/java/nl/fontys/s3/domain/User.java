@@ -10,7 +10,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class User {
-    private int id;
+    private Long id;
     private String username;
     private String password;
     private String name;
