@@ -21,13 +21,11 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private UserRepository userRepository;
-    private UserRepo userRepo;
     private final UserDTOMapper userDTOMapper;
 
     @Autowired
-    public UserServiceImpl(UserRepo userRepo, @Autowired(required = false) UserDTOMapper userDTOMapper)
+    public UserServiceImpl(@Autowired(required = false) UserDTOMapper userDTOMapper)
     {
-        this.userRepo = userRepo;
         this.userDTOMapper = userDTOMapper;
     }
 
@@ -82,39 +80,9 @@ public class UserServiceImpl implements UserService {
             existingUser.setPassword(request.getPassword());
             userRepository.save(existingUser);
         }
-        // userRepo.editUser(id, newUsername, newName, newPassword);
     }
 
-/*    @Override
-    public User editUser(UpdateUserRequest request)
-    {
-        User user = userRepo.getUserById(request.getId());
-        if (user == null)
-        {
-            //bad
-        }
 
-        User otherUser = editFields(request, user);
-        return otherUser;
-    }
-
-    @Override
-    public void editFields(UpdateUserRequest request, User user)
-    {
-        user.setId(request.getId());
-        user.setName(request.getName());
-        user.setUsername(request.getUsername());
-        user.setPassword(request.getPassword());
-
-        userRepo.addUser(user);
-        return user;
-
-    }*/
-
-    @Override
-    public UserRepo getUserRepo(){
-        return this.userRepo;
-    }
 
     public User mapUserEntityToUser(UserEntity userEntity) {
         return User.builder()

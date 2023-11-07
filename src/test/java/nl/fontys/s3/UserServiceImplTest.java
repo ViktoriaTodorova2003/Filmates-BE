@@ -30,7 +30,7 @@ public class UserServiceImplTest {
     public void setup(){
         userRepoMock = mock(UserRepoImpl.class);
         userDTOMapper = new UserDTOMapper();
-        userService = new UserServiceImpl(userRepoMock, userDTOMapper);
+        userService = new UserServiceImpl(userDTOMapper);
 
         List<User> userList = new ArrayList<>();
         User user1 = User.builder().id(1L).username("ana").name("Ana").password("12345").build();
@@ -48,15 +48,15 @@ public class UserServiceImplTest {
     
     @Test
     void userServiceInitialization() {
-        UserServiceImpl userService = new UserServiceImpl(userRepoMock, userDTOMapper);
+        //UserServiceImpl userService = new UserServiceImpl(userRepoMock, userDTOMapper);
         assertNotNull(userService);
     }
 
     @Test
     void verifyUserRepoInjection() {
-        UserServiceImpl userService = new UserServiceImpl(userRepoMock, userDTOMapper);
-        UserRepo injectedRepo = userService.getUserRepo();
-        assertEquals(userRepoMock, injectedRepo);
+        //UserServiceImpl userService = new UserServiceImpl(userRepoMock, userDTOMapper);
+        //UserRepo injectedRepo = userService.getUserRepo();
+        //assertEquals(userRepoMock, injectedRepo);
     }
 
     @Test

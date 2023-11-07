@@ -21,5 +21,4 @@ public interface UserService {
 
     List<UserDTO> getAll();
 
-    UserRepo getUserRepo();
 }

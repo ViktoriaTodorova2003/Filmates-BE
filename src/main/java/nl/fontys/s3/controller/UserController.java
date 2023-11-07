@@ -32,16 +32,15 @@ public class UserController {
         return userService.getUser(id);
     }
 
-
     @DeleteMapping("{id}")
-    public void deleteUser(@PathVariable(value = "id") final Long id) { userService.deleteUser(id); }
+    public void deleteUser(@PathVariable(value = "id") final Long id)
+    {
+        userService.deleteUser(id);
+    }
 
     @PostMapping()
     public void createUser(@RequestBody @Valid CreateUserRequest request) {
         userService.createUser(request);
-        //before void it used to return ResponseEntity<User>
-        /*User createdUser = userService.createUser(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);*/
     }
 
     @GetMapping()
@@ -51,12 +50,9 @@ public class UserController {
 
     @PutMapping("{id}")
     public void UpdateUser(@PathVariable(value = "id") final Long id,
-                                           @RequestBody @Valid CreateUserRequest request){
+                           @RequestBody @Valid CreateUserRequest request)
+    {
         userService.editUser(id, request);
-        //request.setId(id);
-        //User updatedUser = userService.editUser(request);
-        //return ResponseEntity.ok(updatedUser);
-        //return ResponseEntity.noContent().build();
     }
 
 }
