@@ -32,15 +32,16 @@ public class UserServiceImpl implements UserService {
         this.userDTOMapper = userDTOMapper;
     }*/
 
-    public List<UserDTO> getAll()
+    public List<UserEntity> getAll()
     {
-        List<UserDTO> allUsersDto = new ArrayList<>();
+        return userRepository.findAll();
+        /*List<UserEntity> allUserEntities = new ArrayList<>();
         for(UserEntity userEntity : userRepository.findAll())
         {
             UserDTO userDTO = mapUserEntityToUserDTO(userEntity);
             allUsersDto.add(userDTO);
         }
-        return allUsersDto;
+        return allUsersDto;*/
     }
 
     @Override

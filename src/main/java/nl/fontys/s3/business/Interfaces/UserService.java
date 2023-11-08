@@ -5,6 +5,7 @@ import nl.fontys.s3.domain.CreateUserRequest;
 import nl.fontys.s3.domain.UpdateUserRequest;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepo;
+import nl.fontys.s3.persistence.entity.UserEntity;
 
 import java.util.List;
 
@@ -19,6 +20,6 @@ public interface UserService {
 
     /*    void editFields(UpdateUserRequest request, User user);*/
 
-    List<UserDTO> getAll();
+    List<UserEntity> getAll();
 
 }

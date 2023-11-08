@@ -5,13 +5,16 @@ import nl.fontys.s3.controller.DTO.UserDTO;
 import nl.fontys.s3.domain.CreateUserRequest;
 import nl.fontys.s3.domain.UpdateUserRequest;
 import nl.fontys.s3.domain.User;
+import nl.fontys.s3.persistence.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import nl.fontys.s3.controller.AllConverters;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 @RestController
@@ -45,7 +48,8 @@ public class UserController {
 
     @GetMapping()
     public List<UserDTO> getAllUsers() {
-        return userService.getAll();
+        List<UserEntity> allUsers = userService.getAll();
+        return allUsers.stream().map(AllConverters:: mapUserEntityToUserDTO).collect(Collectors.toList());
     }
 
     @PutMapping("{id}")
