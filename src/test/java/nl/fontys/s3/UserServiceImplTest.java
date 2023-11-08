@@ -1,18 +1,29 @@
 package nl.fontys.s3;
 
 
+//import nl.fontys.s3.business.Impl.UserServiceImpl;
 import nl.fontys.s3.business.Impl.UserServiceImpl;
-import nl.fontys.s3.controller.DTO.UserDTO;
+import nl.fontys.s3.business.Interfaces.UserService;
+/*import nl.fontys.s3.controller.DTO.UserDTO;
 import nl.fontys.s3.controller.DTO.UserDTOMapper;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepo;
-import nl.fontys.s3.persistence.Impl.UserRepoImpl;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import nl.fontys.s3.persistence.Impl.UserRepoImpl;*/
+import nl.fontys.s3.persistence.Interfaces.UserRepository;
+import nl.fontys.s3.persistence.entity.UserEntity;
+import org.junit.jupiter.api.*;
+//import org.junit.Test;
+/*import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;*/
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.ArrayList;
+/*import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.List;*/
+import java.util.Optional;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -20,9 +31,32 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(SpringExtension.class)
+@DataJpaTest
 public class UserServiceImplTest {
 
-    private UserRepoImpl userRepoMock;
+    @Autowired
+    private UserServiceImpl userServiceImpl;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Test
+    public void save_shouldSaveNewUserWithAllFields() {
+        UserEntity expectedUser = UserEntity.builder()
+                .id(1L)
+                .name("Alexandra")
+                .username("alexandra")
+                .password("111aaa")
+                .build();
+        userRepository.save(expectedUser);
+        Optional<UserEntity> user = userRepository.findById(1L);
+        UserEntity foundUser = user.orElse(null);
+
+        assertEquals(expectedUser, foundUser);
+    }
+
+    /*private UserRepoImpl userRepoMock;
     private UserDTOMapper userDTOMapper;
     private UserServiceImpl userService;
 
@@ -44,7 +78,7 @@ public class UserServiceImplTest {
         when(userRepoMock.getUserById(999L)).thenReturn(null);
     }
 
-    /*UserService userService = new UserService(new UserRepo());*/
+    *//*UserService userService = new UserService(new UserRepo());*//*
     
     @Test
     void userServiceInitialization() {
@@ -71,5 +105,5 @@ public class UserServiceImplTest {
         Long id = 999L;
         UserDTO actualUser = userService.getUser(id);
         assertNull(actualUser);
-    }
+    }*/
 }
