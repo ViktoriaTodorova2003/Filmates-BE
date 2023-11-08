@@ -1,5 +1,6 @@
 package nl.fontys.s3.business.Impl;
 
+import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Interfaces.UserService;
 import nl.fontys.s3.controller.DTO.UserDTO;
 import nl.fontys.s3.controller.DTO.UserDTOMapper;
@@ -17,17 +18,19 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@AllArgsConstructor
 public class UserServiceImpl implements UserService {
 
-    @Autowired
+    /*@Autowired*/
+
     private UserRepository userRepository;
     private final UserDTOMapper userDTOMapper;
 
-    @Autowired
+    /*@Autowired
     public UserServiceImpl(@Autowired(required = false) UserDTOMapper userDTOMapper)
     {
         this.userDTOMapper = userDTOMapper;
-    }
+    }*/
 
     public List<UserDTO> getAll()
     {
