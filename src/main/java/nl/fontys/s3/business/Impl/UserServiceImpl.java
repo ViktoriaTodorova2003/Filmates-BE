@@ -2,7 +2,7 @@ package nl.fontys.s3.business.Impl;
 
 import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Interfaces.UserService;
-import nl.fontys.s3.controller.DTO.UserDTO;
+
 import nl.fontys.s3.controller.DTO.UserDTOMapper;
 import nl.fontys.s3.domain.CreateUserRequest;
 import nl.fontys.s3.domain.UpdateUserRequest;
@@ -24,7 +24,7 @@ public class UserServiceImpl implements UserService {
     /*@Autowired*/
 
     private UserRepository userRepository;
-    private final UserDTOMapper userDTOMapper;
+    //private final UserDTOMapper userDTOMapper;
 
     /*@Autowired
     public UserServiceImpl(@Autowired(required = false) UserDTOMapper userDTOMapper)
@@ -41,22 +41,7 @@ public class UserServiceImpl implements UserService {
     public UserEntity getUser(Long id)
     {
         Optional<UserEntity> userOptional = userRepository.findById(id);
-        if(userOptional.isEmpty())
-        {
-            return null;
-        }
-        else
-        {
-            return userOptional.get();
-        }
-        /*Optional<UserEntity> userEntityOptional = userRepository.findById(id);
-        if (userEntityOptional.isPresent()) {
-            UserEntity userEntity = userEntityOptional.get();
-            User user = mapUserEntityToUser(userEntity); // You'll need to implement this method
-            return userDTOMapper.apply(user);
-        } else {
-            return null;
-        }*/
+        return userOptional.orElse(null);
     }
 
     @Override
@@ -98,11 +83,11 @@ public class UserServiceImpl implements UserService {
                 .build();
     }
 
-    public UserDTO mapUserEntityToUserDTO(UserEntity userEntity) {
+    /*public UserDTO mapUserEntityToUserDTO(UserEntity userEntity) {
         return UserDTO.builder()
                 .id(userEntity.getId())
                 .username(userEntity.getUsername())
                 .name(userEntity.getName())
                 .build();
-    }
+    }*/
 }

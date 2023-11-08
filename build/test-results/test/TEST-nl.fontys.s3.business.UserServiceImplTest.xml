@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.fontys.s3.business.UserServiceImplTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2023-11-08T14:17:34" hostname="DESKTOP-0E75QOC" time="0.437">
+  <properties/>
+  <testcase name="read_getUserByIdSuccessfully()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.437"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
