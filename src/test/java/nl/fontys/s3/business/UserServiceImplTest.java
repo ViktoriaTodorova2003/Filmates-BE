@@ -15,14 +15,10 @@ import static org.mockito.Mockito.*;
 
 
 public class UserServiceImplTest {
-
-    /*@Test
-    public void thisIsATestTest()
-    {
-        int i = 1;
-        Assertions.assertEquals(1, i);
-    }*/
+    UserRepository userRepository = mock(UserRepository.class);
+    UserServiceImpl userServiceImpl = new UserServiceImpl(userRepository);
     private final Long validId = 1L;
+    private final Long invalidId = 99L;
     private final String validName = "Ana";
     private final String validUsername = "ana";
     private final String validPassword = "12345";
@@ -37,9 +33,7 @@ public class UserServiceImplTest {
     @Test
     public void read_getUserByIdSuccessfully() {
         //arrange
-        UserRepository userRepository = mock(UserRepository.class);
         when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
-        UserServiceImpl userServiceImpl = new UserServiceImpl(userRepository);
 
         //act
         UserEntity actualUser = userServiceImpl.getUser(validId);
@@ -50,6 +44,24 @@ public class UserServiceImplTest {
         Assertions.assertEquals(validPassword, actualUser.getPassword());
         Assertions.assertEquals(validName, actualUser.getName());
         verify(userRepository).findById(validId);
+
+    }
+
+    @Test
+    public void read_getUserByIdNull() {
+        //arrange
+        when(userRepository.findById(invalidId)).thenReturn(Optional.empty());
+
+        //act
+        UserEntity actualUser = userServiceImpl.getUser(invalidId);
+
+        //assert
+        Assertions.assertNull(actualUser);
+        verify(userRepository).findById(invalidId);
+    }
+
+    @Test
+    public void create_AddUserSuccessfully() {
 
     }
 }
