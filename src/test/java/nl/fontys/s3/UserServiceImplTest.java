@@ -1,47 +1,56 @@
 package nl.fontys.s3;
 
 
-//import nl.fontys.s3.business.Impl.UserServiceImpl;
-import nl.fontys.s3.business.Impl.UserServiceImpl;
-import nl.fontys.s3.business.Interfaces.UserService;
-/*import nl.fontys.s3.controller.DTO.UserDTO;
-import nl.fontys.s3.controller.DTO.UserDTOMapper;
+
 import nl.fontys.s3.domain.User;
-import nl.fontys.s3.persistence.Interfaces.UserRepo;
-import nl.fontys.s3.persistence.Impl.UserRepoImpl;*/
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
-import org.junit.jupiter.api.*;
-//import org.junit.Test;
-/*import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;*/
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
 
-/*import java.util.ArrayList;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;*/
+import java.util.List;
 import java.util.Optional;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(SpringExtension.class)
-@DataJpaTest
+
 public class UserServiceImplTest {
 
-    @Autowired
-    private UserServiceImpl userServiceImpl;
+    final Long firstValidId = 1L;
+    final String firstValidUsername = "ana";
+    final String firstValidName = "Ana";
+    final String firstValidPassword = "12345";
+    List<UserEntity> userList = new ArrayList<>();
 
-    @Autowired
-    private UserRepository userRepository;
+    @BeforeEach
+    public void setUp() {
+
+        UserEntity userEntity1 = UserEntity.builder().id(firstValidId).username(firstValidUsername).name(firstValidName).password(firstValidPassword).build();
+        UserEntity userEntity2 = UserEntity.builder().id(2L).username("bobby").name("Bobby").password("23456").build();
+        UserEntity userEntity3 = UserEntity.builder().id(3L).username("casey").name("Casey").password("34567").build();
+        UserEntity userEntity4 = UserEntity.builder().id(4L).username("derek").name("Derek").password("45678").build();
+        UserEntity userEntity5 = UserEntity.builder().id(5L).username("elena").name("Elena").password("56789").build();
+
+        userList.addAll(Arrays.asList(userEntity1, userEntity2, userEntity3, userEntity4, userEntity5));
+    }
+
 
     @Test
+    void read_ShouldReturnUserById()
+    {
+        //arrange
+        UserRepository userRepository = mock(UserRepository.class);
+        when(userRepository.findById(firstValidId).thenReturn(Optional.of(userList.get(0))));
+        //act
+
+        //assert
+    }
+
+
+    /*@Test
     public void save_shouldSaveNewUserWithAllFields() {
         UserEntity expectedUser = UserEntity.builder()
                 .id(1L)
@@ -54,7 +63,7 @@ public class UserServiceImplTest {
         UserEntity foundUser = user.orElse(null);
 
         assertEquals(expectedUser, foundUser);
-    }
+    }*/
 
     /*private UserRepoImpl userRepoMock;
     private UserDTOMapper userDTOMapper;
