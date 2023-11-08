@@ -10,7 +10,7 @@ import nl.fontys.s3.persistence.entity.UserEntity;
 import java.util.List;
 
 public interface UserService {
-    UserDTO getUser(Long id);
+    UserEntity getUser(Long id);
 
     void createUser(CreateUserRequest request);
 

@@ -1,4 +1,4 @@
-package nl.fontys.s3;
+package nl.fontys.s3.business.Impl;
 
 import nl.fontys.s3.business.Impl.MovieServiceImpl;
 import nl.fontys.s3.controller.DTO.MovieDTO;

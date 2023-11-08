@@ -32,7 +32,10 @@ public class UserController {
     @GetMapping("{id}")
     public UserDTO getUser(@PathVariable(value = "id") final Long id)
     {
-        return userService.getUser(id);
+        UserEntity userEntity = userService.getUser(id);
+        UserDTO userDTO = AllConverters.mapUserEntityToUserDTO(userEntity);
+        return userDTO;
+        //return userService.getUser(id);
     }
 
     @DeleteMapping("{id}")

@@ -35,26 +35,28 @@ public class UserServiceImpl implements UserService {
     public List<UserEntity> getAll()
     {
         return userRepository.findAll();
-        /*List<UserEntity> allUserEntities = new ArrayList<>();
-        for(UserEntity userEntity : userRepository.findAll())
-        {
-            UserDTO userDTO = mapUserEntityToUserDTO(userEntity);
-            allUsersDto.add(userDTO);
-        }
-        return allUsersDto;*/
     }
 
     @Override
-    public UserDTO getUser(Long id)
+    public UserEntity getUser(Long id)
     {
-        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
+        Optional<UserEntity> userOptional = userRepository.findById(id);
+        if(userOptional.isEmpty())
+        {
+            return null;
+        }
+        else
+        {
+            return userOptional.get();
+        }
+        /*Optional<UserEntity> userEntityOptional = userRepository.findById(id);
         if (userEntityOptional.isPresent()) {
             UserEntity userEntity = userEntityOptional.get();
             User user = mapUserEntityToUser(userEntity); // You'll need to implement this method
             return userDTOMapper.apply(user);
         } else {
             return null;
-        }
+        }*/
     }
 
     @Override
