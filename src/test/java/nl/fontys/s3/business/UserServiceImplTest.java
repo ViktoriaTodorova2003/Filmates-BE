@@ -59,9 +59,4 @@ public class UserServiceImplTest {
         Assertions.assertNull(actualUser);
         verify(userRepository).findById(invalidId);
     }
-
-    @Test
-    public void create_AddUserSuccessfully() {
-
-    }
 }

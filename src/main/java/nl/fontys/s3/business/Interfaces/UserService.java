@@ -12,7 +12,7 @@ import java.util.List;
 public interface UserService {
     UserEntity getUser(Long id);
 
-    void createUser(CreateUserRequest request);
+    UserEntity createUser(CreateUserRequest request);
 
     void deleteUser(Long id);
 

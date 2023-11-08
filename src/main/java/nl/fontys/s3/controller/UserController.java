@@ -45,8 +45,9 @@ public class UserController {
     }
 
     @PostMapping()
-    public void createUser(@RequestBody @Valid CreateUserRequest request) {
-        userService.createUser(request);
+    public UserDTO createUser(@RequestBody @Valid CreateUserRequest request) {
+        UserEntity userEntity = userService.createUser(request);
+        return AllConverters.mapUserEntityToUserDTO(userEntity);
     }
 
     @GetMapping()

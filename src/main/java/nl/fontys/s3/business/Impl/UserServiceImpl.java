@@ -45,13 +45,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void createUser(CreateUserRequest request) {
+    public UserEntity createUser(CreateUserRequest request) {
 
         UserEntity userEntity = new UserEntity();
         userEntity.setName(request.getName());
         userEntity.setUsername(request.getUsername());
         userEntity.setPassword(request.getPassword());
         this.userRepository.save(userEntity);
+        return userEntity;
     }
 
 
