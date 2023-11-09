@@ -2,6 +2,7 @@ package nl.fontys.s3.business;
 
 
 import nl.fontys.s3.business.Impl.UserServiceImpl;
+import nl.fontys.s3.domain.CreateUserRequest;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
 //import org.junit.Test;
@@ -29,6 +30,29 @@ public class UserServiceImplTest {
             .password(validPassword)
             .name(validName)
             .build();
+
+        private final CreateUserRequest request = CreateUserRequest.builder()
+                .id(validId)
+                .username(validUsername)
+                .password(validPassword)
+                .name(validName)
+                .build();
+
+    @Test
+    public void create_CreateUserSuccessfully() {
+        //arrange
+        when(userRepository.save(userEntity)).thenReturn(userEntity);
+
+        //act
+        UserEntity actualUser = userServiceImpl.createUser(userEntity);
+
+        //assert
+        Assertions.assertEquals(userEntity.getId(), actualUser.getId());
+        Assertions.assertEquals(userEntity.getUsername(), actualUser.getUsername());
+        Assertions.assertEquals(userEntity.getPassword(), actualUser.getPassword());
+        Assertions.assertEquals(userEntity.getName(), actualUser.getName());
+        verify(userRepository).save(userEntity);
+    }
 
     @Test
     public void read_getUserByIdSuccessfully() {
