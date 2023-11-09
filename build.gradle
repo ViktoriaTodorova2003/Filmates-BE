@@ -45,7 +45,7 @@ sonar {
     properties {
         property "sonar.projectKey", "Filmates"
         property "sonar.host.url", "http://localhost:9000"
-        property "sonar.token", "sqp_ea80528c13ed0324c7650f22d92f976c38f65fb6"
+        property "sonar.token", "sqp_05100b9c9b5434665790190495e07baec2a1de30"
 
         property "sonar.scm.disabled", true
     }
