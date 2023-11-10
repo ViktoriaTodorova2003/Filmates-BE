@@ -24,13 +24,6 @@ public class UserServiceImpl implements UserService {
     /*@Autowired*/
 
     private UserRepository userRepository;
-    //private final UserDTOMapper userDTOMapper;
-
-    /*@Autowired
-    public UserServiceImpl(@Autowired(required = false) UserDTOMapper userDTOMapper)
-    {
-        this.userDTOMapper = userDTOMapper;
-    }*/
 
     public List<UserEntity> getAll()
     {
