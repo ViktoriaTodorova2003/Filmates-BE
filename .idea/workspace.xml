@@ -5,24 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e7e04323-46f1-439f-9aea-bb4fe5756032" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/ActorServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/ActorController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/domain/Actor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Converters/ActorConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Impl/ActorRepositoryImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Interfaces/ActorRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/entity/ActorEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Interfaces/ActorService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/ActorConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/DTO/ActorDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/CreateActorRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/CreateActorResponse.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/AllConverters.class.uniqueId0" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/UserController.class.uniqueId1" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/business/Impl/ActorConverter.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/business/Impl/ActorServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/business/Impl/ActorServiceImpl.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/ActorServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/ActorServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/ActorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/ActorController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -106,6 +105,7 @@
       <recent name="" />
     </key>
     <key name="ExtractSuperBase.RECENT_KEYS">
+      <recent name="nl.fontys.s3.business.Impl" />
       <recent name="nl.fontys.s3.persistence" />
       <recent name="nl.fontys.s3.business" />
     </key>
@@ -219,7 +219,7 @@
       <workItem from="1699626289342" duration="5000" />
       <workItem from="1699627016264" duration="3874000" />
       <workItem from="1699783372790" duration="452000" />
-      <workItem from="1699863550380" duration="8801000" />
+      <workItem from="1699863550380" duration="11454000" />
     </task>
     <servers />
   </component>

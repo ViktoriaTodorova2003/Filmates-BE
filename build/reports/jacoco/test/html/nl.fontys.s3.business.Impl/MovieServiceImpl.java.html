@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MovieServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Filmates</a> &gt; <a href="index.source.html" class="el_package">nl.fontys.s3.business.Impl</a> &gt; <span class="el_source">MovieServiceImpl.java</span></div><h1>MovieServiceImpl.java</h1><pre class="source lang-java linenums">package nl.fontys.s3.business.Impl;
+
+import nl.fontys.s3.business.Interfaces.MovieService;
+import nl.fontys.s3.controller.DTO.MovieDTO;
+import nl.fontys.s3.controller.DTO.MovieDTOMapper;
+import nl.fontys.s3.controller.RequestsAndResponses.CreateMovieRequest;
+import nl.fontys.s3.domain.Genre;
+import nl.fontys.s3.domain.Movie;
+import nl.fontys.s3.persistence.Impl.MovieRepoImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class MovieServiceImpl implements MovieService {
+
+    private MovieRepoImpl movieRepo;
+    private final MovieDTOMapper movieDTOMapper;
+
+    @Autowired
+    public MovieServiceImpl(MovieRepoImpl movieRepo, @Autowired(required = false) MovieDTOMapper movvieDTOMapper)
+<span class="fc" id="L23">    {</span>
+<span class="fc" id="L24">        this.movieRepo = movieRepo;</span>
+<span class="fc" id="L25">        this.movieDTOMapper = movvieDTOMapper;</span>
+<span class="fc" id="L26">    }</span>
+
+    @Override
+    public List&lt;Movie&gt; getAllMovies(){
+<span class="nc" id="L30">        return movieRepo.getAllMovies();</span>
+    }
+
+    @Override
+    public MovieDTO getMovie(Integer id) {
+<span class="fc" id="L35">        Movie movie = movieRepo.getMovieById(id);</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (movie != null) {</span>
+<span class="fc" id="L37">            return movieDTOMapper.apply(movie);</span>
+        } else {
+<span class="fc" id="L39">            return null;</span>
+        }
+    }
+
+    /*public void addMovie(int id, String title, List&lt;String&gt; actors, Genre genre, List&lt;String&gt; hashtags){
+        movieRepo.addMovie(id, title, actors, genre, hashtags);
+    }*/
+
+    @Override
+    public Movie createMovie(CreateMovieRequest request) {
+<span class="nc" id="L49">        Movie newMovie = Movie.builder()</span>
+<span class="nc" id="L50">                .id(request.getId())</span>
+<span class="nc" id="L51">                .title(request.getTitle())</span>
+<span class="nc" id="L52">                .actors(request.getActors())</span>
+<span class="nc" id="L53">                .genre(request.getGenre())</span>
+<span class="nc" id="L54">                .hashtags(request.getHashtags())</span>
+<span class="nc" id="L55">                .build();</span>
+
+<span class="nc" id="L57">        movieRepo.addMovie(newMovie);</span>
+<span class="nc" id="L58">        return newMovie;</span>
+    }
+
+    @Override
+    public boolean deleteMovie(Integer id){
+<span class="nc" id="L63">        return movieRepo.deleteMovieById(id);</span>
+    }
+
+    @Override
+    public void editMovie(int id, String newTitle, List&lt;String&gt; newActors, Genre newGenre, List&lt;String&gt; newHashtags){
+<span class="nc" id="L68">        this.movieRepo.editMovie(id, newTitle, newActors, newGenre, newHashtags);</span>
+<span class="nc" id="L69">    }</span>
+
+    @Override
+    public List&lt;Movie&gt; searchBar(String input) {
+<span class="nc" id="L73">        return movieRepo.searchBar(input);</span>
+    }
+
+    @Override
+    public String toString (Movie movie) {
+<span class="nc" id="L78">        return movie.getTitle() + movie.getGenre() + movie.getActors() + movie.getHashtags();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

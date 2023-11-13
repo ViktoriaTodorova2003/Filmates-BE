@@ -1,16 +1,17 @@
 package nl.fontys.s3.business.Impl;
 
 import lombok.AllArgsConstructor;
+import nl.fontys.s3.business.Interfaces.ActorService;
 import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.persistence.Impl.ActorRepositoryImpl;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 @AllArgsConstructor
-public class ActorServiceImpl {
+public class ActorServiceImpl implements ActorService {
     private ActorRepositoryImpl actorRepositoryImpl;
 
     public List<Actor> getAllActors()
