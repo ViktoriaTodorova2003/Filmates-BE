@@ -1,11 +1,9 @@
 package nl.fontys.s3.business.Impl;
 
 import lombok.AllArgsConstructor;
-import nl.fontys.s3.business.Converters.ActorConverter;
 import nl.fontys.s3.business.Converters.UserConverter;
 import nl.fontys.s3.business.Interfaces.UserService;
 
-import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
@@ -13,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor

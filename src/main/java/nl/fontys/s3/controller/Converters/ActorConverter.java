@@ -1,7 +1,7 @@
 package nl.fontys.s3.controller.Converters;
 
-import nl.fontys.s3.controller.RequestsAndResponses.CreateActorRequest;
-import nl.fontys.s3.controller.RequestsAndResponses.ActorResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Actor.CreateActorRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.Actor.ActorResponse;
 import nl.fontys.s3.domain.Actor;
 
 public class ActorConverter {

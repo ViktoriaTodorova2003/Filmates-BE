@@ -1,4 +1,4 @@
-package nl.fontys.s3.controller.RequestsAndResponses;
+package nl.fontys.s3.controller.RequestsAndResponses.User;
 
 import lombok.Builder;
 import lombok.Data;

@@ -2,15 +2,11 @@ package nl.fontys.s3.business;
 
 
 import nl.fontys.s3.business.Impl.UserServiceImpl;
-import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.User.CreateUserRequest;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
 //import org.junit.Test;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
 //import org.junit.jupiter.api.Test;
-
-import java.util.Optional;
 
 import static org.mockito.Mockito.*;
 

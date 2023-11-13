@@ -1,7 +1,7 @@
 package nl.fontys.s3.controller.Converters;
 
-import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
-import nl.fontys.s3.controller.RequestsAndResponses.UserResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.User.CreateUserRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.User.UserResponse;
 import nl.fontys.s3.domain.User;
 
 public class UserConverter {

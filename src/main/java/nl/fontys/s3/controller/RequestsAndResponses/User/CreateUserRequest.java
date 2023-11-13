@@ -1,5 +1,6 @@
-package nl.fontys.s3.controller.RequestsAndResponses;
+package nl.fontys.s3.controller.RequestsAndResponses.User;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,12 +11,13 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class UpdateUserRequest {
-    private int id;
+public class CreateUserRequest {
     @NotNull
+    private Long id;
+    @NotBlank
     private String username;
-    @NotNull
+    @NotBlank
     private String password;
-    @NotNull
+    @NotBlank
     private String name;
 }

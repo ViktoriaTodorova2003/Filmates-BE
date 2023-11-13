@@ -1,4 +1,4 @@
-package nl.fontys.s3.controller.RequestsAndResponses;
+package nl.fontys.s3.controller.RequestsAndResponses.Actor;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
