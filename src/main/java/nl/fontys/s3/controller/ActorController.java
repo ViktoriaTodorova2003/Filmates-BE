@@ -44,12 +44,12 @@ public class ActorController {
         return ActorConverter.mapActorToResponse(actorService.getActorById(id));
     }
 
-    @PutMapping()
+    /*@PutMapping()
     public ResponseEntity<ActorResponse> updateActor(@RequestBody @Valid CreateActorRequest request, @PathVariable Long id)
     {
         Actor updatedActor = actorService.updateActor(ActorConverter.mapRequestToActor(request), id);
         return ResponseEntity.status(HttpStatus.CREATED).body(ActorConverter.mapActorToResponse(updatedActor));
-    }
+    }*/
 
 
 }
