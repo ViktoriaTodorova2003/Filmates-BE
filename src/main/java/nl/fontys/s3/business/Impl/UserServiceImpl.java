@@ -3,17 +3,13 @@ package nl.fontys.s3.business.Impl;
 import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Interfaces.UserService;
 
-import nl.fontys.s3.controller.DTO.UserDTOMapper;
-import nl.fontys.s3.domain.CreateUserRequest;
-import nl.fontys.s3.domain.UpdateUserRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.CreateUserResponse;
 import nl.fontys.s3.domain.User;
-import nl.fontys.s3.persistence.Interfaces.UserRepo;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,13 +34,22 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserEntity createUser(UserEntity newUser) {
-        /*UserEntity userEntity = new UserEntity();
-        userEntity.setName(request.getName());
-        userEntity.setUsername(request.getUsername());
-        userEntity.setPassword(request.getPassword());*/
-        return this.userRepository.save(newUser);
-        //return userEntity;
+    public User createUser(User user) {
+        UserEntity savedUser = saveNewUser(user);
+
+        return UserConverter.convert(savedUser);
+    }
+
+    @Override
+    public UserEntity saveNewUser(User user) {
+
+        UserEntity newUser = UserEntity.builder()
+                .id(user.getId())
+                .username(user.getUsername())
+                .name(user.getName())
+                .password(user.getPassword())
+                .build();
+        return userRepository.save(newUser);
     }
 
 

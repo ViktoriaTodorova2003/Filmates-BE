@@ -1,4 +1,4 @@
-package nl.fontys.s3.domain;
+package nl.fontys.s3.controller.RequestsAndResponses;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;

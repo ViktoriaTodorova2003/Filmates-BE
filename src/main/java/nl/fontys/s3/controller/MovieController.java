@@ -3,7 +3,7 @@ package nl.fontys.s3.controller;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
 import nl.fontys.s3.controller.DTO.MovieDTO;
-import nl.fontys.s3.domain.CreateMovieRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.CreateMovieRequest;
 import nl.fontys.s3.domain.Movie;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

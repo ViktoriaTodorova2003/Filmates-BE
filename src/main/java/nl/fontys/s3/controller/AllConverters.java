@@ -1,6 +1,8 @@
 package nl.fontys.s3.controller;
 
 import nl.fontys.s3.controller.DTO.UserDTO;
+import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.CreateUserResponse;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.entity.UserEntity;
 
@@ -18,6 +20,24 @@ public class AllConverters {
                 .id(userEntity.getId())
                 .username(userEntity.getUsername())
                 .name(userEntity.getName())
+                .password(userEntity.getPassword())
+                .build();
+    }
+
+    public static User convertToUser(CreateUserRequest request)
+    {
+        return User.builder()
+                .id(request.getId())
+                .username(request.getUsername())
+                .name(request.getName())
+                .password(request.getPassword())
+                .build();
+    }
+
+    public static CreateUserResponse convertToResponse(User user)
+    {
+        return CreateUserResponse.builder()
+                .id(user.getId())
                 .build();
     }
 }

@@ -3,7 +3,7 @@ package nl.fontys.s3.business.Impl;
 import nl.fontys.s3.business.Interfaces.MovieService;
 import nl.fontys.s3.controller.DTO.MovieDTO;
 import nl.fontys.s3.controller.DTO.MovieDTOMapper;
-import nl.fontys.s3.domain.CreateMovieRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.CreateMovieRequest;
 import nl.fontys.s3.domain.Genre;
 import nl.fontys.s3.domain.Movie;
 import nl.fontys.s3.persistence.Impl.MovieRepoImpl;
