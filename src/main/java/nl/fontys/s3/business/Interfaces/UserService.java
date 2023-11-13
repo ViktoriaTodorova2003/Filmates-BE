@@ -7,11 +7,11 @@ import java.util.List;
 public interface UserService {
     User getUserById(Long id);
 
-    User createUser(User user);
+    User saveUser(User user);
 
     void deleteUser(Long id);
 
-   //void editUser(Long id, CreateUserRequest request);
+   User editUser(User user, Long id);
     List<User> getAllUsers();
 
 }

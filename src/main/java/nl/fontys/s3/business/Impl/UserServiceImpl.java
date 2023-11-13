@@ -44,7 +44,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User createUser(User user) {
+    public User saveUser(User user) {
         /*UserEntity savedUser = saveNewUser(user);
         return UserConverter.convert(savedUser);*/
         return UserConverter.convert(userRepository.save(UserConverter.convert(user)));
@@ -55,6 +55,17 @@ public class UserServiceImpl implements UserService {
     {
         userRepository.deleteById(id);
     }
+
+    @Override
+    public User editUser(User user, Long id)
+    {
+        User updatedUser = this.getUserById(id);
+        updatedUser.setName(user.getName());
+        updatedUser.setUsername(user.getUsername());
+        updatedUser.setPassword(user.getPassword());
+        return this.saveUser(updatedUser);
+    }
+
 
     /*@Override
     public void editUser(Long id, CreateUserRequest request){

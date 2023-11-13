@@ -2,14 +2,11 @@ package nl.fontys.s3.controller;
 
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.UserService;
-import nl.fontys.s3.controller.Converters.ActorConverter;
 import nl.fontys.s3.controller.Converters.UserConverter;
-import nl.fontys.s3.controller.DTO.UserDTO;
 import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.GetAllUsersResponse;
 import nl.fontys.s3.controller.RequestsAndResponses.UserResponse;
 import nl.fontys.s3.domain.User;
-import nl.fontys.s3.persistence.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,7 +42,7 @@ public class UserController {
 
     @PostMapping()
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid CreateUserRequest request) {
-        User newUser = userService.createUser(UserConverter.mapRequestToUser(request));
+        User newUser = userService.saveUser(UserConverter.mapRequestToUser(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));
     }
 
@@ -54,6 +51,13 @@ public class UserController {
     {
         userService.deleteUser(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping
+    public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid CreateUserRequest request, Long id)
+    {
+        User updatedUser = userService.editUser(UserConverter.mapRequestToUser(request), id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(updatedUser));
     }
 
    /*
