@@ -1,4 +1,4 @@
-package nl.fontys.s3.persistence.Converters;
+package nl.fontys.s3.business.Converters;
 
 import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.domain.User;

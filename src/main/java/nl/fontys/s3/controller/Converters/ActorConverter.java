@@ -18,6 +18,7 @@ public class ActorConverter {
     {
         return ActorResponse.builder()
                 .id(actor.getId())
+                .name(actor.getName())
                 .build();
     }
 

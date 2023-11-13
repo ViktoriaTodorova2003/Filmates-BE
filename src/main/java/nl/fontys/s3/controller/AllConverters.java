@@ -2,7 +2,7 @@ package nl.fontys.s3.controller;
 
 import nl.fontys.s3.controller.DTO.UserDTO;
 import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
-import nl.fontys.s3.controller.RequestsAndResponses.CreateUserResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.UserResponse;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.entity.UserEntity;
 
@@ -34,9 +34,9 @@ public class AllConverters {
                 .build();
     }
 
-    public static CreateUserResponse convertToResponse(User user)
+    public static UserResponse convertToResponse(User user)
     {
-        return CreateUserResponse.builder()
+        return UserResponse.builder()
                 .id(user.getId())
                 .build();
     }

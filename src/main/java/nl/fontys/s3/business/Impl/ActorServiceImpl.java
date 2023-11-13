@@ -3,11 +3,9 @@ package nl.fontys.s3.business.Impl;
 import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Interfaces.ActorService;
 import nl.fontys.s3.domain.Actor;
-import nl.fontys.s3.persistence.Converters.ActorConverter;
-import nl.fontys.s3.persistence.Impl.ActorRepositoryImpl;
+import nl.fontys.s3.business.Converters.ActorConverter;
 import nl.fontys.s3.persistence.Interfaces.ActorRepository;
 import nl.fontys.s3.persistence.entity.ActorEntity;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

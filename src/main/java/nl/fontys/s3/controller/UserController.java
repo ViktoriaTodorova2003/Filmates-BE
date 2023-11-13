@@ -1,19 +1,21 @@
 package nl.fontys.s3.controller;
 
+import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.UserService;
+import nl.fontys.s3.controller.Converters.ActorConverter;
+import nl.fontys.s3.controller.Converters.UserConverter;
 import nl.fontys.s3.controller.DTO.UserDTO;
 import nl.fontys.s3.controller.RequestsAndResponses.CreateUserRequest;
-import nl.fontys.s3.controller.RequestsAndResponses.CreateUserResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.GetAllUsersResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.UserResponse;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 @RestController
@@ -28,14 +30,33 @@ public class UserController {
         this.userService = userService;
     }
 
+    @GetMapping
+    public ResponseEntity<GetAllUsersResponse> getAllUsers() {
+        List<User> response = userService.getAllUsers();
+        return ResponseEntity.ok(GetAllUsersResponse.builder().users(response).build());
+    }
+
     @GetMapping("{id}")
-    public UserDTO getUser(@PathVariable(value = "id") final Long id)
+    public UserResponse getUser(@PathVariable(value = "id") final Long id)
     {
-        UserEntity userEntity = userService.getUser(id);
-        UserDTO userDTO = AllConverters.mapUserEntityToUserDTO(userEntity);
-        return userDTO;
+        return UserConverter.mapUserToResponse(userService.getUserById(id));
         //return userService.getUser(id);
     }
+
+    @PostMapping()
+    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid CreateUserRequest request) {
+        User newUser = userService.createUser(UserConverter.mapRequestToUser(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));
+    }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id)
+    {
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
+    }
+
+   /*
 
     @DeleteMapping("{id}")
     public void deleteUser(@PathVariable(value = "id") final Long id)
@@ -51,7 +72,7 @@ public class UserController {
 
     @GetMapping()
     public List<UserDTO> getAllUsers() {
-        List<UserEntity> allUsers = userService.getAll();
+        List<UserEntity> allUsers = userService.getAllUsers();
         return allUsers.stream().map(AllConverters:: mapUserEntityToUserDTO).collect(Collectors.toList());
     }
 
@@ -60,6 +81,6 @@ public class UserController {
                            @RequestBody @Valid CreateUserRequest request)
     {
         userService.editUser(id, request);
-    }
+    }*/
 
 }

@@ -1,14 +1,7 @@
 package nl.fontys.s3.persistence.Impl;
 
-import nl.fontys.s3.persistence.Converters.ActorConverter;
-import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.persistence.Interfaces.ActorRepository;
-import nl.fontys.s3.persistence.entity.ActorEntity;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Repository
 public class ActorRepositoryImpl {

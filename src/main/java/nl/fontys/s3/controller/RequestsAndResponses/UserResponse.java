@@ -5,6 +5,9 @@ import lombok.Data;
 
 @Data
 @Builder
-public class CreateUserResponse {
+public class UserResponse {
     private long id;
+    private String username;
+    private String password;
+    private String name;
 }
