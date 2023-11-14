@@ -13,5 +13,5 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class GetAllUsersResponse {
-    private List<User> users;
+    private List<UserResponse> allUserResponses;
 }

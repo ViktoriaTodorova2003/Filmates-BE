@@ -1,0 +1,66 @@
+package nl.fontys.s3.business.Converters;
+
+import nl.fontys.s3.domain.Actor;
+import nl.fontys.s3.domain.Hashtag;
+import nl.fontys.s3.domain.Movie;
+import nl.fontys.s3.domain.User;
+import nl.fontys.s3.persistence.entity.ActorEntity;
+import nl.fontys.s3.persistence.entity.HashtagEntity;
+import nl.fontys.s3.persistence.entity.MovieEntity;
+import nl.fontys.s3.persistence.entity.UserEntity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MovieConverter {
+
+    public static Movie convert(MovieEntity entity)
+    {
+        List<Actor> domainActors = new ArrayList<>();
+        List<Hashtag> domainHashtags = new ArrayList<>();
+
+        for(ActorEntity actorEntity : entity.getActors())
+        {
+            domainActors.add(ActorConverter.convert(actorEntity));
+        }
+
+        for(HashtagEntity hashtagEntity : entity.getHashtags())
+        {
+            domainHashtags.add(HashtagConverter.convert(hashtagEntity));
+        }
+
+        return Movie.builder()
+                .id(entity.getId())
+                .title(entity.getTitle())
+                .genre(entity.getGenre())
+                .actors(domainActors)
+                .hashtags(domainHashtags)
+                .build();
+    }
+
+    public static MovieEntity convert(Movie movie)
+    {
+        List<ActorEntity> actorEntities = new ArrayList<>();
+        List<HashtagEntity> hashtagEntities = new ArrayList<>();
+
+        for(Actor actor : movie.getActors())
+        {
+            actorEntities.add(ActorConverter.convert(actor));
+        }
+
+        for(Hashtag hashtag : movie.getHashtags())
+        {
+            hashtagEntities.add(HashtagConverter.convert(hashtag));
+        }
+
+        return MovieEntity.builder()
+                .id(movie.getId())
+                .title(movie.getTitle())
+                .genre(movie.getGenre())
+                .actors(actorEntities)
+                .hashtags(hashtagEntities)
+                .build();
+    }
+
+
+}

@@ -4,6 +4,9 @@ import nl.fontys.s3.controller.RequestsAndResponses.User.CreateUserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserResponse;
 import nl.fontys.s3.domain.User;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class UserConverter {
 
     public static UserResponse mapUserToResponse(User user)
@@ -25,5 +28,16 @@ public class UserConverter {
                 .password(request.getPassword())
                 .build();
     }
+
+    public static List<UserResponse> mapListUsertoResponse(List<User> users)
+    {
+        List<UserResponse> responseList = new ArrayList<>();
+        for( User user : users)
+        {
+           responseList.add(mapUserToResponse(user));
+        }
+        return responseList;
+    }
+
 
 }

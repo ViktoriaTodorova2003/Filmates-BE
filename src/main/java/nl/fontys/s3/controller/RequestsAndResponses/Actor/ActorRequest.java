@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class CreateActorRequest {
+public class ActorRequest {
     private Long id;
     private String name;
 }

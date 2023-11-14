@@ -29,8 +29,8 @@ public class UserController {
 
     @GetMapping
     public ResponseEntity<GetAllUsersResponse> getAllUsers() {
-        List<User> response = userService.getAllUsers();
-        return ResponseEntity.ok(GetAllUsersResponse.builder().users(response).build());
+        List<UserResponse> response = UserConverter.mapListUsertoResponse(userService.getAllUsers());
+        return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());
     }
 
     @GetMapping("{id}")

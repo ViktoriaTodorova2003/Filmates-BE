@@ -5,26 +5,39 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e7e04323-46f1-439f-9aea-bb4fe5756032" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/HashtagConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/HashtagServiceImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Interfaces/HashtagService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/HashtagConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/HashtagController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Hashtag/CreateHashtagRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Hashtag/HashtagResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/domain/Hashtag.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Interfaces/HashtagRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/entity/HashtagEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/MovieConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImplOld.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Interfaces/MovieServiceOld.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/MovieConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Movie/GetAllMoviesResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Movie/MovieRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Movie/MovieResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V4__CreateMovieTable.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V5__CreateMovieToActorTable.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V6__CreateMovieToHashtagTable.sql" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/GetActorResponse$GetActorResponseBuilder.class.uniqueId1" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/GetActorResponse.class.uniqueId0" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Interfaces/MovieService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Interfaces/MovieService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/ActorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/ActorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/ActorConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/ActorConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/HashtagConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/HashtagConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/UserConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/UserConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/DTO/MovieDTOMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/DTO/MovieDTOMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/HashtagController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/HashtagController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/MovieController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/MovieController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Actor/CreateActorRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Actor/ActorRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/CreateMovieRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/CreateMovieRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Hashtag/CreateHashtagRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Hashtag/HashtagRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/User/GetAllUsersResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/User/GetAllUsersResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/domain/Movie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/domain/Movie.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Impl/MovieRepoImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Impl/MovieRepoImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Interfaces/MovieRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Interfaces/MovieRepo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/entity/MovieEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/entity/MovieEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/MovieServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/MovieServiceImplOldTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,8 +70,8 @@
         <option value="Enum" />
         <option value="Kotlin File" />
         <option value="JUnit5 Test Class" />
-        <option value="Class" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -269,7 +282,9 @@
       <workItem from="1699627016264" duration="3874000" />
       <workItem from="1699783372790" duration="452000" />
       <workItem from="1699863550380" duration="20474000" />
-      <workItem from="1699897599910" duration="6028000" />
+      <workItem from="1699897599910" duration="9520000" />
+      <workItem from="1699919268121" duration="717000" />
+      <workItem from="1699957702986" duration="6192000" />
     </task>
     <servers />
   </component>

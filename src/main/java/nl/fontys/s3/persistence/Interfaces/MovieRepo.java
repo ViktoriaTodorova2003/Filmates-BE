@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface MovieRepo {
 
-    List<Movie> getAllMovies();
+    /*List<Movie> getAllMovies();
     List<Movie> searchBar( String input);
     Movie getMovieById(Integer id);
 
@@ -17,5 +17,5 @@ public interface MovieRepo {
 
     void editMovie(int id, String newTitle, List<String> newActors, Genre newGenre, List<String> newHashtags);
 
-    List<Movie> getMovieList();
+    List<Movie> getMovieList();*/
 }

@@ -4,7 +4,7 @@ package nl.fontys.s3.controller;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.ActorService;
 import nl.fontys.s3.controller.Converters.ActorConverter;
-import nl.fontys.s3.controller.RequestsAndResponses.Actor.CreateActorRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.Actor.ActorRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.Actor.ActorResponse;
 import nl.fontys.s3.domain.Actor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +24,7 @@ public class ActorController {
     }
 
     @PostMapping()
-    public ResponseEntity<ActorResponse> createActor(@RequestBody @Valid CreateActorRequest request)
+    public ResponseEntity<ActorResponse> createActor(@RequestBody @Valid ActorRequest request)
     {
        Actor newActor = actorService.createActor(ActorConverter.mapRequestToActor(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(ActorConverter.mapActorToResponse(newActor));

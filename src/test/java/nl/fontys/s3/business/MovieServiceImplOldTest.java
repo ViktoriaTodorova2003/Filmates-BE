@@ -1,6 +1,6 @@
 package nl.fontys.s3.business;
 
-import nl.fontys.s3.business.Impl.MovieServiceImpl;
+import nl.fontys.s3.business.Impl.MovieServiceImplOld;
 import nl.fontys.s3.controller.DTO.MovieDTO;
 import nl.fontys.s3.controller.DTO.MovieDTOMapper;
 import nl.fontys.s3.domain.Genre;
@@ -17,18 +17,18 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-public class MovieServiceImplTest {
+public class MovieServiceImplOldTest {
 
     private MovieRepoImpl movieRepoMock;
     private MovieDTOMapper movieDTOMapper;
-    private MovieServiceImpl movieService;
+    private MovieServiceImplOld movieService;
     //MovieService movieService = new MovieService(new MovieRepo());
 
     @BeforeEach
     public void setup(){
         movieRepoMock = mock(MovieRepoImpl.class);
         movieDTOMapper = new MovieDTOMapper();
-        movieService = new MovieServiceImpl(movieRepoMock, movieDTOMapper);
+        movieService = new MovieServiceImplOld(movieRepoMock, movieDTOMapper);
 
         List<String> movieOneActors = Arrays.asList(new String[]{"Angelina Jolie", "Al Pacino"});
         List<String> movieOneHashtags = Arrays.asList(new String[]{"blue", "Earth"});

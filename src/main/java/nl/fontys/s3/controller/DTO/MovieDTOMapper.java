@@ -8,8 +8,8 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
-public class MovieDTOMapper implements Function<Movie, MovieDTO> {
-    @Override
+public class MovieDTOMapper /*implements Function<Movie, MovieDTO>*/ {
+    /*@Override
     public MovieDTO apply(Movie movie){
         return new MovieDTO(
                 movie.getId(),
@@ -17,5 +17,5 @@ public class MovieDTOMapper implements Function<Movie, MovieDTO> {
                 movie.getActors(),
                 movie.getGenre()
         );
-    }
+    }*/
 }

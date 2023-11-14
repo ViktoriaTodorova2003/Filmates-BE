@@ -14,7 +14,7 @@ import java.util.List;
 @Getter
 public class MovieRepoImpl implements MovieRepo {
 
-    private List<Movie> movieList;
+    /*private List<Movie> movieList;
     //KOMENTAR
     public MovieRepoImpl() {
 
@@ -28,7 +28,7 @@ public class MovieRepoImpl implements MovieRepo {
         List<String> movieThreeHashtags = Arrays.asList(new String[]{"race", "boyish"});
 
         Movie movie1 = Movie.builder()
-                .id(1)
+                .id(1L)
                 .title("Avatar")
                 .genre(Genre.ACTION)
                 .actors(movieOneActors)
@@ -69,10 +69,10 @@ public class MovieRepoImpl implements MovieRepo {
         return null;
     }
 
-    /*public void addMovie(int id, String title, List<String> actors, Genre genre, List<String> hashtags){
+    *//*public void addMovie(int id, String title, List<String> actors, Genre genre, List<String> hashtags){
         Movie newMovie = Movie.builder().id(id).title(title).actors(actors).genre(genre).hashtags(hashtags).build();
         movieList.add(newMovie);
-    }*/
+    }*//*
 
     @Override
     public Movie addMovie(Movie newMovie) {
@@ -109,7 +109,7 @@ public class MovieRepoImpl implements MovieRepo {
             }
         }
         return results;
-    }
+    }*/
 }
 
 

@@ -13,9 +13,9 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 public class Movie {
-    private int id;
+    private Long id;
     private String title;
-    private List<String> actors = new ArrayList<>();
+    private List<Actor> actors;
     private Genre genre;
-    private List<String> hashtags = new ArrayList<>();
+    private List<Hashtag> hashtags;
 }

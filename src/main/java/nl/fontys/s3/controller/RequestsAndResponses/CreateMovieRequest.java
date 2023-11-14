@@ -18,7 +18,7 @@ import java.util.List;
 @AllArgsConstructor
 public class CreateMovieRequest {
     @NotNull
-    private int id;
+    private Long id;
     @NotBlank
     private String title;
     @NotEmpty

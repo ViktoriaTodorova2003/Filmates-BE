@@ -2,13 +2,10 @@ package nl.fontys.s3.controller;
 
 import jakarta.validation.Valid;
 
-import nl.fontys.s3.business.Interfaces.ActorService;
 import nl.fontys.s3.business.Interfaces.HashtagService;
 
-import nl.fontys.s3.controller.Converters.ActorConverter;
 import nl.fontys.s3.controller.Converters.HashtagConverter;
-import nl.fontys.s3.controller.RequestsAndResponses.Actor.ActorResponse;
-import nl.fontys.s3.controller.RequestsAndResponses.Hashtag.CreateHashtagRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.Hashtag.HashtagRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.Hashtag.HashtagResponse;
 
 import nl.fontys.s3.domain.Hashtag;
@@ -29,7 +26,7 @@ public class HashtagController {
     }
 
     @PostMapping()
-    public ResponseEntity<HashtagResponse> createHashtag(@RequestBody @Valid CreateHashtagRequest request)
+    public ResponseEntity<HashtagResponse> createHashtag(@RequestBody @Valid HashtagRequest request)
     {
         Hashtag newHashtag = hashtagService.createHashtag(HashtagConverter.mapRequestToHashtag(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(HashtagConverter.mapHashtagToResponse(newHashtag));

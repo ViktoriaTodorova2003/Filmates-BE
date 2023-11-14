@@ -1,80 +1,48 @@
 package nl.fontys.s3.business.Impl;
 
+
+import lombok.AllArgsConstructor;
+import nl.fontys.s3.business.Converters.MovieConverter;
 import nl.fontys.s3.business.Interfaces.MovieService;
-import nl.fontys.s3.controller.DTO.MovieDTO;
-import nl.fontys.s3.controller.DTO.MovieDTOMapper;
-import nl.fontys.s3.controller.RequestsAndResponses.CreateMovieRequest;
-import nl.fontys.s3.domain.Genre;
 import nl.fontys.s3.domain.Movie;
-import nl.fontys.s3.persistence.Impl.MovieRepoImpl;
-import org.springframework.beans.factory.annotation.Autowired;
+import nl.fontys.s3.persistence.Interfaces.MovieRepository;
+import nl.fontys.s3.persistence.entity.MovieEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
 public class MovieServiceImpl implements MovieService {
 
-    private MovieRepoImpl movieRepo;
-    private final MovieDTOMapper movieDTOMapper;
-
-    @Autowired
-    public MovieServiceImpl(MovieRepoImpl movieRepo, @Autowired(required = false) MovieDTOMapper movvieDTOMapper)
+    private MovieRepository movieRepository;
+    //@Override
+    @Override
+    public List<Movie> getAllMovies()
     {
-        this.movieRepo = movieRepo;
-        this.movieDTOMapper = movvieDTOMapper;
-    }
-
-    @Override
-    public List<Movie> getAllMovies(){
-        return movieRepo.getAllMovies();
-    }
-
-    @Override
-    public MovieDTO getMovie(Integer id) {
-        Movie movie = movieRepo.getMovieById(id);
-        if (movie != null) {
-            return movieDTOMapper.apply(movie);
-        } else {
-            return null;
+        List<Movie> allMovies = new ArrayList<>();
+        for (MovieEntity entity : movieRepository.findAll())
+        {
+            allMovies.add(MovieConverter.convert(entity));
         }
-    }
-
-    /*public void addMovie(int id, String title, List<String> actors, Genre genre, List<String> hashtags){
-        movieRepo.addMovie(id, title, actors, genre, hashtags);
-    }*/
-
-    @Override
-    public Movie createMovie(CreateMovieRequest request) {
-        Movie newMovie = Movie.builder()
-                .id(request.getId())
-                .title(request.getTitle())
-                .actors(request.getActors())
-                .genre(request.getGenre())
-                .hashtags(request.getHashtags())
-                .build();
-
-        movieRepo.addMovie(newMovie);
-        return newMovie;
+        return allMovies;
     }
 
     @Override
-    public boolean deleteMovie(Integer id){
-        return movieRepo.deleteMovieById(id);
+    public Movie getMovieById(Long id)
+    {
+        return MovieConverter.convert(movieRepository.findById(id).orElse(null));
     }
 
     @Override
-    public void editMovie(int id, String newTitle, List<String> newActors, Genre newGenre, List<String> newHashtags){
-        this.movieRepo.editMovie(id, newTitle, newActors, newGenre, newHashtags);
+    public Movie saveMovie(Movie movie) {
+        return MovieConverter.convert(movieRepository.save(MovieConverter.convert(movie)));
     }
 
     @Override
-    public List<Movie> searchBar(String input) {
-        return movieRepo.searchBar(input);
-    }
-
-    @Override
-    public String toString (Movie movie) {
-        return movie.getTitle() + movie.getGenre() + movie.getActors() + movie.getHashtags();
+    public void deleteMovie(Long id)
+    {
+        movieRepository.deleteById(id);
     }
 }

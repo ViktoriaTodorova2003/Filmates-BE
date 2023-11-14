@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class CreateHashtagRequest {
+public class HashtagRequest {
     private Long id;
     private String name;
 }

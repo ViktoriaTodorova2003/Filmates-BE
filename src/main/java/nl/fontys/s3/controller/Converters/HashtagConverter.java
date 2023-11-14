@@ -1,11 +1,11 @@
 package nl.fontys.s3.controller.Converters;
-import nl.fontys.s3.controller.RequestsAndResponses.Hashtag.CreateHashtagRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.Hashtag.HashtagRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.Hashtag.HashtagResponse;
 import nl.fontys.s3.domain.Hashtag;
 
 public class HashtagConverter {
 
-    public static Hashtag mapRequestToHashtag(CreateHashtagRequest request)
+    public static Hashtag mapRequestToHashtag(HashtagRequest request)
     {
         return Hashtag.builder()
                 .id(request.getId())

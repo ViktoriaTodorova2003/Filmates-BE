@@ -2,8 +2,10 @@ package nl.fontys.s3.controller;
 
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
-import nl.fontys.s3.controller.DTO.MovieDTO;
-import nl.fontys.s3.controller.RequestsAndResponses.CreateMovieRequest;
+import nl.fontys.s3.controller.Converters.MovieConverter;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetAllMoviesResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieResponse;
 import nl.fontys.s3.domain.Movie;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,36 +18,45 @@ import java.util.List;
 @RequestMapping("/movie")
 public class MovieController {
 
-    private MovieService movieService;
+
+    private final MovieService movieService;
 
     @Autowired
     public MovieController(MovieService movieService) { this.movieService = movieService; }
 
     @GetMapping()
-    public List<Movie> getAllMovies() {
-        return movieService.getAllMovies();
+    public ResponseEntity<GetAllMoviesResponse> getAllMovies() {
+        //return movieServiceOld.getAllMovies();
+        List<MovieResponse> response = MovieConverter.mapListMovietoResponse(movieService.getAllMovies());
+        return ResponseEntity.ok(GetAllMoviesResponse.builder().allMovieResponses(response).build());
     }
 
-    @GetMapping("/search")
+    //TODO refactor searchbar
+    /*@GetMapping("/search")
     public List<Movie> searchBar(@RequestParam("input") String input) {
-        return movieService.searchBar(input);
-    }
+        return movieServiceOld.searchBar(input);
+    }*/
 
     @GetMapping("{id}")
-    public MovieDTO getMovie(@PathVariable(value = "id") final int id)
+    public MovieResponse getMovie(@PathVariable(value = "id") final Long id)
     {
-        return movieService.getMovie(id);
+        //return movieServiceOld.getMovie(id);
+        return MovieConverter.mapMovieToResponse(movieService.getMovieById(id));
     }
 
     @DeleteMapping("{id}")
-    public boolean deleteMovie(@PathVariable(value = "id") final int id)
+    public ResponseEntity<Void> deleteMovie(@PathVariable(value = "id") final Long id)
     {
-        return movieService.deleteMovie(id);
+        //return movieServiceOld.deleteMovie(id);
+        movieService.deleteMovie(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping()
-    public ResponseEntity<Movie> createMovie(@RequestBody @Valid CreateMovieRequest request) {
-        Movie createdMovie = movieService.createMovie(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);
+    public ResponseEntity<MovieResponse> createMovie(@RequestBody @Valid MovieRequest request) {
+        /*Movie createdMovie = movieServiceOld.createMovie(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);*/
+        Movie newMovie = movieService.saveMovie(MovieConverter.mapRequestToMovie(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(MovieConverter.mapMovieToResponse(newMovie));
     }
 }
