@@ -91,49 +91,17 @@ public class UserServiceImplTest {
         verify(userRepository).save(userEntity);
     }
 
-    /*@Test
-    public void create_CreateUserSuccessfully() {
-        //arrange
-        when(userRepository.save(userEntity)).thenReturn(userEntity);
-
-        //act
-        UserEntity actualUser = userServiceImpl.createUser(userEntity);
-
-        //assert
-        Assertions.assertEquals(userEntity.getId(), actualUser.getId());
-        Assertions.assertEquals(userEntity.getUsername(), actualUser.getUsername());
-        Assertions.assertEquals(userEntity.getPassword(), actualUser.getPassword());
-        Assertions.assertEquals(userEntity.getName(), actualUser.getName());
-        verify(userRepository).save(userEntity);
-    }
-*/
-  /*  @Test
-    public void read_getUserByIdSuccessfully() {
-        //arrange
-        when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
-
-        //act
-        UserEntity actualUser = userServiceImpl.getUser(validId);
-
-        //assert
-        Assertions.assertEquals(validId, actualUser.getId());
-        Assertions.assertEquals(validUsername, actualUser.getUsername());
-        Assertions.assertEquals(validPassword, actualUser.getPassword());
-        Assertions.assertEquals(validName, actualUser.getName());
-        verify(userRepository).findById(validId);
-
-    }
-
     @Test
-    public void read_getUserByIdNull() {
+    public void delete_DeleteUserSuccessfully()
+    {
         //arrange
-        when(userRepository.findById(invalidId)).thenReturn(Optional.empty());
+        Long userIdToDelete = 1L;
 
         //act
-        UserEntity actualUser = userServiceImpl.getUser(invalidId);
+        userServiceImpl.deleteUser(userIdToDelete);
 
         //assert
-        Assertions.assertNull(actualUser);
-        verify(userRepository).findById(invalidId);
-    }*/
+        verify(userRepository).deleteById(userIdToDelete);
+    }
+
 }

@@ -17,7 +17,7 @@ import java.util.Optional;
 @Service
 @AllArgsConstructor
 public class UserServiceImpl implements UserService {
-    
+
     private UserConverter userConverter;
     private UserRepository userRepository;
 

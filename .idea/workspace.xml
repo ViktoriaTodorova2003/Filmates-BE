@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e7e04323-46f1-439f-9aea-bb4fe5756032" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/UserConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/UserConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/UserServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/UserServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/UserServiceImplTest.java" afterDir="false" />
     </list>
@@ -280,7 +280,7 @@
       <workItem from="1699897599910" duration="9520000" />
       <workItem from="1699919268121" duration="717000" />
       <workItem from="1699957702986" duration="6784000" />
-      <workItem from="1699984493176" duration="9074000" />
+      <workItem from="1699984493176" duration="9881000" />
     </task>
     <servers />
   </component>
