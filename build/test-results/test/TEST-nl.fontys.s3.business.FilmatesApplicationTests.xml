@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.fontys.s3.business.FilmatesApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2023-11-15T10:54:21" hostname="DESKTOP-0E75QOC" time="0.033">
+<testsuite name="nl.fontys.s3.business.FilmatesApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2023-11-15T12:23:34" hostname="DESKTOP-0E75QOC" time="0.909">
   <properties/>
-  <testcase name="contextLoads()" classname="nl.fontys.s3.business.FilmatesApplicationTests" time="0.033"/>
-  <system-out><![CDATA[11:54:10.940 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.fontys.s3.business.FilmatesApplicationTests]: FilmatesApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-11:54:11.351 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration nl.fontys.s3.FilmatesApplication for test class nl.fontys.s3.business.FilmatesApplicationTests
+  <testcase name="contextLoads()" classname="nl.fontys.s3.business.FilmatesApplicationTests" time="0.909"/>
+  <system-out><![CDATA[13:23:22.281 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.fontys.s3.business.FilmatesApplicationTests]: FilmatesApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:23:22.682 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration nl.fontys.s3.FilmatesApplication for test class nl.fontys.s3.business.FilmatesApplicationTests
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -13,30 +13,30 @@
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v3.1.3)
 
-2023-11-15T11:54:12.932+01:00  INFO 2812 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Starting FilmatesApplicationTests using Java 17.0.8 with PID 2812 (started by bisse in D:\Fontys\s3\Filmates\Code\Filmates)
-2023-11-15T11:54:12.937+01:00  INFO 2812 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : No active profile set, falling back to 1 default profile: "default"
-2023-11-15T11:54:15.007+01:00  INFO 2812 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2023-11-15T11:54:15.141+01:00  INFO 2812 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 120 ms. Found 4 JPA repository interfaces.
-2023-11-15T11:54:16.154+01:00  INFO 2812 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 9.16.3 by Redgate
-2023-11-15T11:54:16.154+01:00  INFO 2812 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : See release notes here: https://rd.gt/416ObMi
-2023-11-15T11:54:16.155+01:00  INFO 2812 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : 
-2023-11-15T11:54:16.174+01:00  INFO 2812 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2023-11-15T11:54:16.687+01:00  INFO 2812 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2d66a5d3
-2023-11-15T11:54:16.690+01:00  INFO 2812 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2023-11-15T11:54:16.752+01:00  INFO 2812 --- [    Test worker] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:mysql://127.17.0.2:3306/Filmates_DB (MySQL 8.2)
-2023-11-15T11:54:16.816+01:00  WARN 2812 --- [    Test worker] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.2 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.0.
-2023-11-15T11:54:16.880+01:00  INFO 2812 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.042s)
-2023-11-15T11:54:16.911+01:00  INFO 2812 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `Filmates_DB`: 6
-2023-11-15T11:54:16.915+01:00  INFO 2812 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `Filmates_DB` is up to date. No migration necessary.
-2023-11-15T11:54:17.072+01:00  INFO 2812 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2023-11-15T11:54:17.223+01:00  INFO 2812 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.7.Final
-2023-11-15T11:54:17.229+01:00  INFO 2812 --- [    Test worker] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
-2023-11-15T11:54:17.535+01:00  INFO 2812 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
-2023-11-15T11:54:17.552+01:00  INFO 2812 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2023-11-15T11:54:18.082+01:00  INFO 2812 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
-2023-11-15T11:54:19.021+01:00  INFO 2812 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
-2023-11-15T11:54:19.026+01:00  INFO 2812 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2023-11-15T11:54:21.034+01:00  INFO 2812 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Started FilmatesApplicationTests in 9.009 seconds (process running for 14.94)
+2023-11-15T13:23:23.885+01:00  INFO 3788 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Starting FilmatesApplicationTests using Java 17.0.8 with PID 3788 (started by bisse in D:\Fontys\s3\Filmates\Code\Filmates)
+2023-11-15T13:23:23.889+01:00  INFO 3788 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2023-11-15T13:23:26.343+01:00  INFO 3788 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2023-11-15T13:23:26.517+01:00  INFO 3788 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 151 ms. Found 4 JPA repository interfaces.
+2023-11-15T13:23:27.590+01:00  INFO 3788 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 9.16.3 by Redgate
+2023-11-15T13:23:27.591+01:00  INFO 3788 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : See release notes here: https://rd.gt/416ObMi
+2023-11-15T13:23:27.591+01:00  INFO 3788 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : 
+2023-11-15T13:23:27.609+01:00  INFO 3788 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2023-11-15T13:23:28.279+01:00  INFO 3788 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@66a75eab
+2023-11-15T13:23:28.282+01:00  INFO 3788 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2023-11-15T13:23:28.353+01:00  INFO 3788 --- [    Test worker] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:mysql://127.17.0.2:3306/Filmates_DB (MySQL 8.2)
+2023-11-15T13:23:28.428+01:00  WARN 3788 --- [    Test worker] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.2 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.0.
+2023-11-15T13:23:28.524+01:00  INFO 3788 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.064s)
+2023-11-15T13:23:28.566+01:00  INFO 3788 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `Filmates_DB`: 6
+2023-11-15T13:23:28.569+01:00  INFO 3788 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `Filmates_DB` is up to date. No migration necessary.
+2023-11-15T13:23:28.846+01:00  INFO 3788 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2023-11-15T13:23:29.025+01:00  INFO 3788 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.7.Final
+2023-11-15T13:23:29.030+01:00  INFO 3788 --- [    Test worker] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
+2023-11-15T13:23:29.363+01:00  INFO 3788 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
+2023-11-15T13:23:29.637+01:00  INFO 3788 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2023-11-15T13:23:30.370+01:00  INFO 3788 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
+2023-11-15T13:23:31.855+01:00  INFO 3788 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2023-11-15T13:23:31.860+01:00  INFO 3788 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2023-11-15T13:23:34.183+01:00  INFO 3788 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Started FilmatesApplicationTests in 10.927 seconds (process running for 15.187)
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

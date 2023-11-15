@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 
 @RestController
@@ -31,6 +32,17 @@ public class UserController {
     public ResponseEntity<GetAllUsersResponse> getAllUsers() {
         List<UserResponse> response = UserConverter.mapListUsertoResponse(userService.getAllUsers());
         return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<UserResponse> getUser(@PathVariable(value = "id") final Long id)
+    {
+        Optional<User> userOptional = userService.getUserById(id);
+        Optional<UserResponse> userResponseOptional = userOptional.map(UserConverter::mapUserToResponse);
+        return userResponseOptional
+                .map(userResponse -> ResponseEntity.ok().body(userResponse))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+        //return userService.getUser(id);
     }
 
     /*@GetMapping("{id}")

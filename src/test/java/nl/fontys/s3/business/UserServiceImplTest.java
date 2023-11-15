@@ -2,6 +2,7 @@ package nl.fontys.s3.business;
 
 
 import nl.fontys.s3.business.Impl.UserServiceImpl;
+import nl.fontys.s3.business.Converters.UserConverter;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
@@ -15,7 +16,8 @@ import static org.mockito.Mockito.*;
 
 public class UserServiceImplTest {
     UserRepository userRepository = mock(UserRepository.class);
-    UserServiceImpl userServiceImpl = new UserServiceImpl(userRepository);
+    UserConverter userConverter = mock(UserConverter.class);
+    UserServiceImpl userServiceImpl = new UserServiceImpl(userConverter, userRepository);
     private final Long validId = 1L;
     private final Long invalidId = 99L;
     private final String validName = "Ana";
@@ -69,22 +71,23 @@ public class UserServiceImplTest {
         verify(userRepository).findById(invalidId);
     }
 
-/*    @Test
+    @Test
     public void create_CreateUserSuccessfully() {
         //arrange
         when(userRepository.save(userEntity)).thenReturn(userEntity);
+        when(userConverter.convert(userEntity)).thenReturn(exampleUser);
 
         //act
         User actualUser = userServiceImpl.saveUser(exampleUser);
 
         //assert
         Assertions.assertEquals(validId, actualUser.getId());
-        *//*Assertions.assertEquals(exampleUser.getId(), actualUser.getId());
+        Assertions.assertEquals(exampleUser.getId(), actualUser.getId());
         Assertions.assertEquals(exampleUser.getUsername(), actualUser.getUsername());
         Assertions.assertEquals(exampleUser.getPassword(), actualUser.getPassword());
-        Assertions.assertEquals(exampleUser.getName(), actualUser.getName());*//*
+        Assertions.assertEquals(exampleUser.getName(), actualUser.getName());
         verify(userRepository).save(userEntity);
-    }*/
+    }
 
     /*@Test
     public void create_CreateUserSuccessfully() {

@@ -7,6 +7,7 @@ import nl.fontys.s3.business.Interfaces.UserService;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -17,8 +18,8 @@ import java.util.Optional;
 @AllArgsConstructor
 public class UserServiceImpl implements UserService {
 
-    /*@Autowired*/
-
+    //@Autowired
+    UserConverter userConverter;
     private UserRepository userRepository;
 
     @Override
@@ -28,7 +29,7 @@ public class UserServiceImpl implements UserService {
         List<User> allUsers = new ArrayList<>();
         for (UserEntity entity : userRepository.findAll())
         {
-            allUsers.add(UserConverter.convert(entity));
+            allUsers.add(userConverter.convert(entity));
         }
         return allUsers;
     }
@@ -48,14 +49,15 @@ public class UserServiceImpl implements UserService {
         return userOptional.orElse(null);*/
         //return UserConverter.convert(userRepository.findById(id).orElse(null));
         Optional<UserEntity> entity = userRepository.findById(id);
-        return entity.map(UserConverter::convert);
+        return entity.map(userConverter::convert);
     }
+
 
     @Override
     public User saveUser(User user) {
         /*UserEntity savedUser = saveNewUser(user);
         return UserConverter.convert(savedUser);*/
-        return UserConverter.convert(userRepository.save(UserConverter.convert(user)));
+        return userConverter.convert(userRepository.save(UserConverter.convert(user)));
     }
 
     @Override

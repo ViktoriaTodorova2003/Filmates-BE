@@ -2,9 +2,11 @@ package nl.fontys.s3.business.Converters;
 
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.entity.UserEntity;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UserConverter {
-    public static User convert(UserEntity userEntity)
+    public User convert(UserEntity userEntity)
     {
         return User.builder()
                 .id(userEntity.getId())
