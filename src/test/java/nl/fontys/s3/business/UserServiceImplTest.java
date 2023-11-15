@@ -42,6 +42,7 @@ public class UserServiceImplTest {
     public void read_getUserByIdSuccessfully() {
         //arrange
         when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
+        when(userConverter.convert(userEntity)).thenReturn(exampleUser);
 
         //act
         Optional<User> actualUserOptional = userServiceImpl.getUserById(validId);
@@ -75,6 +76,7 @@ public class UserServiceImplTest {
     public void create_CreateUserSuccessfully() {
         //arrange
         when(userRepository.save(userEntity)).thenReturn(userEntity);
+        when(userConverter.convert(exampleUser)).thenReturn(userEntity);
         when(userConverter.convert(userEntity)).thenReturn(exampleUser);
 
         //act

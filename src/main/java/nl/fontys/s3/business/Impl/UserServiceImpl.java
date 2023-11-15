@@ -19,7 +19,7 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService {
 
     //@Autowired
-    UserConverter userConverter;
+    private UserConverter userConverter;
     private UserRepository userRepository;
 
     @Override
@@ -57,7 +57,7 @@ public class UserServiceImpl implements UserService {
     public User saveUser(User user) {
         /*UserEntity savedUser = saveNewUser(user);
         return UserConverter.convert(savedUser);*/
-        return userConverter.convert(userRepository.save(UserConverter.convert(user)));
+        return userConverter.convert(userRepository.save(userConverter.convert(user)));
     }
 
     @Override

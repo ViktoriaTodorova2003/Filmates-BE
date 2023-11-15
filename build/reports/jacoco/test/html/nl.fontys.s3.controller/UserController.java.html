@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 
 @RestController
@@ -23,14 +24,25 @@ public class UserController {
 
     @Autowired
     public UserController (UserService userService)
-<span class="fc" id="L26">    {</span>
-<span class="fc" id="L27">        this.userService = userService;</span>
-<span class="fc" id="L28">    }</span>
+<span class="fc" id="L27">    {</span>
+<span class="fc" id="L28">        this.userService = userService;</span>
+<span class="fc" id="L29">    }</span>
 
     @GetMapping
     public ResponseEntity&lt;GetAllUsersResponse&gt; getAllUsers() {
-<span class="nc" id="L32">        List&lt;UserResponse&gt; response = UserConverter.mapListUsertoResponse(userService.getAllUsers());</span>
-<span class="nc" id="L33">        return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());</span>
+<span class="nc" id="L33">        List&lt;UserResponse&gt; response = UserConverter.mapListUsertoResponse(userService.getAllUsers());</span>
+<span class="nc" id="L34">        return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());</span>
+    }
+
+    @GetMapping(&quot;{id}&quot;)
+    public ResponseEntity&lt;UserResponse&gt; getUser(@PathVariable(value = &quot;id&quot;) final Long id)
+    {
+<span class="nc" id="L40">        Optional&lt;User&gt; userOptional = userService.getUserById(id);</span>
+<span class="nc" id="L41">        Optional&lt;UserResponse&gt; userResponseOptional = userOptional.map(UserConverter::mapUserToResponse);</span>
+<span class="nc" id="L42">        return userResponseOptional</span>
+<span class="nc" id="L43">                .map(userResponse -&gt; ResponseEntity.ok().body(userResponse))</span>
+<span class="nc" id="L44">                .orElseGet(() -&gt; ResponseEntity.notFound().build());</span>
+        //return userService.getUser(id);
     }
 
     /*@GetMapping(&quot;{id}&quot;)
@@ -42,15 +54,15 @@ public class UserController {
 
     @PostMapping()
     public ResponseEntity&lt;UserResponse&gt; createUser(@RequestBody @Valid CreateUserRequest request) {
-<span class="nc" id="L45">        User newUser = userService.saveUser(UserConverter.mapRequestToUser(request));</span>
-<span class="nc" id="L46">        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));</span>
+<span class="nc" id="L57">        User newUser = userService.saveUser(UserConverter.mapRequestToUser(request));</span>
+<span class="nc" id="L58">        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));</span>
     }
 
     @DeleteMapping(&quot;{id}&quot;)
     public ResponseEntity&lt;Void&gt; deleteUser(@PathVariable Long id)
     {
-<span class="nc" id="L52">        userService.deleteUser(id);</span>
-<span class="nc" id="L53">        return ResponseEntity.noContent().build();</span>
+<span class="nc" id="L64">        userService.deleteUser(id);</span>
+<span class="nc" id="L65">        return ResponseEntity.noContent().build();</span>
     }
 
     /*@PutMapping

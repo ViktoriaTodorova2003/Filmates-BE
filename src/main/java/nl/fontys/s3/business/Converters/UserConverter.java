@@ -16,7 +16,7 @@ public class UserConverter {
                 .build();
     }
 
-    public static UserEntity convert(User user)
+    public UserEntity convert(User user)
     {
         return UserEntity.builder()
                 .id(user.getId())
