@@ -33,12 +33,12 @@ public class UserController {
         return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());
     }
 
-    @GetMapping("{id}")
+    /*@GetMapping("{id}")
     public UserResponse getUser(@PathVariable(value = "id") final Long id)
     {
         return UserConverter.mapUserToResponse(userService.getUserById(id));
         //return userService.getUser(id);
-    }
+    }*/
 
     @PostMapping()
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid CreateUserRequest request) {
@@ -53,11 +53,11 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping
+    /*@PutMapping
     public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid CreateUserRequest request, Long id)
     {
         User updatedUser = userService.editUser(UserConverter.mapRequestToUser(request), id);
         return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(updatedUser));
-    }
+    }*/
 
 }

@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -32,12 +33,22 @@ public class UserServiceImpl implements UserService {
         return allUsers;
     }
 
-    @Override
+    /*@Override
     public User getUserById(Long id)
+    {
+        *//*Optional<UserEntity> userOptional = userRepository.findById(id);
+        return userOptional.orElse(null);*//*
+        return UserConverter.convert(userRepository.findById(id).orElse(null));
+    }*/
+
+    @Override
+    public Optional<User> getUserById(Long id)
     {
         /*Optional<UserEntity> userOptional = userRepository.findById(id);
         return userOptional.orElse(null);*/
-        return UserConverter.convert(userRepository.findById(id).orElse(null));
+        //return UserConverter.convert(userRepository.findById(id).orElse(null));
+        Optional<UserEntity> entity = userRepository.findById(id);
+        return entity.map(UserConverter::convert);
     }
 
     @Override
@@ -53,7 +64,7 @@ public class UserServiceImpl implements UserService {
         userRepository.deleteById(id);
     }
 
-    @Override
+    /*@Override
     public User editUser(User user, Long id)
     {
         User updatedUser = this.getUserById(id);
@@ -61,7 +72,7 @@ public class UserServiceImpl implements UserService {
         updatedUser.setUsername(user.getUsername());
         updatedUser.setPassword(user.getPassword());
         return this.saveUser(updatedUser);
-    }
+    }*/
 
 
     /*@Override

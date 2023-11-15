@@ -33,12 +33,12 @@ public class UserController {
 <span class="nc" id="L33">        return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());</span>
     }
 
-    @GetMapping(&quot;{id}&quot;)
+    /*@GetMapping(&quot;{id}&quot;)
     public UserResponse getUser(@PathVariable(value = &quot;id&quot;) final Long id)
     {
-<span class="nc" id="L39">        return UserConverter.mapUserToResponse(userService.getUserById(id));</span>
+        return UserConverter.mapUserToResponse(userService.getUserById(id));
         //return userService.getUser(id);
-    }
+    }*/
 
     @PostMapping()
     public ResponseEntity&lt;UserResponse&gt; createUser(@RequestBody @Valid CreateUserRequest request) {
@@ -53,12 +53,12 @@ public class UserController {
 <span class="nc" id="L53">        return ResponseEntity.noContent().build();</span>
     }
 
-    @PutMapping
+    /*@PutMapping
     public ResponseEntity&lt;UserResponse&gt; updateUser(@RequestBody @Valid CreateUserRequest request, Long id)
     {
-<span class="nc" id="L59">        User updatedUser = userService.editUser(UserConverter.mapRequestToUser(request), id);</span>
-<span class="nc" id="L60">        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(updatedUser));</span>
-    }
+        User updatedUser = userService.editUser(UserConverter.mapRequestToUser(request), id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(updatedUser));
+    }*/
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

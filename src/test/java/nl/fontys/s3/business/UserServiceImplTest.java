@@ -42,15 +42,31 @@ public class UserServiceImplTest {
         when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
 
         //act
-        User actualUser = userServiceImpl.getUserById(validId);
+        Optional<User> actualUserOptional = userServiceImpl.getUserById(validId);
 
         //assert
+        Assertions.assertTrue(actualUserOptional.isPresent());
+        User actualUser = actualUserOptional.get();
+
         Assertions.assertEquals(validId, actualUser.getId());
         Assertions.assertEquals(validUsername, actualUser.getUsername());
         Assertions.assertEquals(validPassword, actualUser.getPassword());
         Assertions.assertEquals(validName, actualUser.getName());
         verify(userRepository).findById(validId);
+    }
 
+    @Test
+    public void read_getUserByIdNull() {
+        //arrange
+        when(userRepository.findById(invalidId)).thenReturn(Optional.empty());
+
+        //act
+        Optional<User> actualUserOptional = userServiceImpl.getUserById(invalidId);
+
+        //assert
+        //Assertions.assertNull(actualUserOptional);
+        Assertions.assertFalse(actualUserOptional.isPresent());
+        verify(userRepository).findById(invalidId);
     }
 
 /*    @Test

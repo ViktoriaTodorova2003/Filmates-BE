@@ -11,9 +11,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
-<span class="fc" id="L16">@AllArgsConstructor</span>
+<span class="fc" id="L17">@AllArgsConstructor</span>
 public class UserServiceImpl implements UserService {
 
     /*@Autowired*/
@@ -24,44 +25,54 @@ public class UserServiceImpl implements UserService {
     public List&lt;User&gt; getAllUsers()
     {
         //return userRepository.findAll();
-<span class="nc" id="L27">        List&lt;User&gt; allUsers = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L28" title="All 2 branches missed.">        for (UserEntity entity : userRepository.findAll())</span>
+<span class="nc" id="L28">        List&lt;User&gt; allUsers = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        for (UserEntity entity : userRepository.findAll())</span>
         {
-<span class="nc" id="L30">            allUsers.add(UserConverter.convert(entity));</span>
-<span class="nc" id="L31">        }</span>
-<span class="nc" id="L32">        return allUsers;</span>
+<span class="nc" id="L31">            allUsers.add(UserConverter.convert(entity));</span>
+<span class="nc" id="L32">        }</span>
+<span class="nc" id="L33">        return allUsers;</span>
     }
 
-    @Override
+    /*@Override
     public User getUserById(Long id)
+    {
+        *//*Optional&lt;UserEntity&gt; userOptional = userRepository.findById(id);
+        return userOptional.orElse(null);*//*
+        return UserConverter.convert(userRepository.findById(id).orElse(null));
+    }*/
+
+    @Override
+    public Optional&lt;User&gt; getUserById(Long id)
     {
         /*Optional&lt;UserEntity&gt; userOptional = userRepository.findById(id);
         return userOptional.orElse(null);*/
-<span class="fc" id="L40">        return UserConverter.convert(userRepository.findById(id).orElse(null));</span>
+        //return UserConverter.convert(userRepository.findById(id).orElse(null));
+<span class="fc" id="L50">        Optional&lt;UserEntity&gt; entity = userRepository.findById(id);</span>
+<span class="fc" id="L51">        return entity.map(UserConverter::convert);</span>
     }
 
     @Override
     public User saveUser(User user) {
         /*UserEntity savedUser = saveNewUser(user);
         return UserConverter.convert(savedUser);*/
-<span class="nc" id="L47">        return UserConverter.convert(userRepository.save(UserConverter.convert(user)));</span>
+<span class="nc" id="L58">        return UserConverter.convert(userRepository.save(UserConverter.convert(user)));</span>
     }
 
     @Override
     public void deleteUser(Long id)
     {
-<span class="nc" id="L53">        userRepository.deleteById(id);</span>
-<span class="nc" id="L54">    }</span>
+<span class="nc" id="L64">        userRepository.deleteById(id);</span>
+<span class="nc" id="L65">    }</span>
 
-    @Override
+    /*@Override
     public User editUser(User user, Long id)
     {
-<span class="nc" id="L59">        User updatedUser = this.getUserById(id);</span>
-<span class="nc" id="L60">        updatedUser.setName(user.getName());</span>
-<span class="nc" id="L61">        updatedUser.setUsername(user.getUsername());</span>
-<span class="nc" id="L62">        updatedUser.setPassword(user.getPassword());</span>
-<span class="nc" id="L63">        return this.saveUser(updatedUser);</span>
-    }
+        User updatedUser = this.getUserById(id);
+        updatedUser.setName(user.getName());
+        updatedUser.setUsername(user.getUsername());
+        updatedUser.setPassword(user.getPassword());
+        return this.saveUser(updatedUser);
+    }*/
 
 
     /*@Override
