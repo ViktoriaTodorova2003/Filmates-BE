@@ -17,15 +17,13 @@ import java.util.Optional;
 @Service
 @AllArgsConstructor
 public class UserServiceImpl implements UserService {
-
-    //@Autowired
+    
     private UserConverter userConverter;
     private UserRepository userRepository;
 
     @Override
     public List<User> getAllUsers()
     {
-        //return userRepository.findAll();
         List<User> allUsers = new ArrayList<>();
         for (UserEntity entity : userRepository.findAll())
         {
@@ -34,29 +32,17 @@ public class UserServiceImpl implements UserService {
         return allUsers;
     }
 
-    /*@Override
-    public User getUserById(Long id)
-    {
-        *//*Optional<UserEntity> userOptional = userRepository.findById(id);
-        return userOptional.orElse(null);*//*
-        return UserConverter.convert(userRepository.findById(id).orElse(null));
-    }*/
-
     @Override
     public Optional<User> getUserById(Long id)
     {
-        /*Optional<UserEntity> userOptional = userRepository.findById(id);
-        return userOptional.orElse(null);*/
-        //return UserConverter.convert(userRepository.findById(id).orElse(null));
         Optional<UserEntity> entity = userRepository.findById(id);
         return entity.map(userConverter::convert);
     }
 
 
     @Override
-    public User saveUser(User user) {
-        /*UserEntity savedUser = saveNewUser(user);
-        return UserConverter.convert(savedUser);*/
+    public User saveUser(User user)
+    {
         return userConverter.convert(userRepository.save(userConverter.convert(user)));
     }
 
