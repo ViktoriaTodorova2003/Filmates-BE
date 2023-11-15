@@ -4,29 +4,39 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import nl.fontys.s3.domain.Genre;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = &quot;movie&quot;)
 @Getter
-<span class="nc" id="L14">@Setter</span>
-<span class="nc" id="L15">@AllArgsConstructor</span>
-<span class="fc" id="L16">@NoArgsConstructor</span>
-<span class="nc" id="L17">@Builder</span>
+<span class="nc" id="L12">@Setter</span>
+<span class="nc" id="L13">@AllArgsConstructor</span>
+<span class="fc" id="L14">@NoArgsConstructor</span>
+<span class="nc" id="L15">@Builder</span>
 public class MovieEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = &quot;id&quot;)
-<span class="nc" id="L23">    private Long id;</span>
+<span class="nc" id="L21">    private Long id;</span>
 
-    @NotBlank
-<span class="nc" id="L26">    private String title;</span>
+    //@NotBlank
+<span class="nc" id="L24">    private String title;</span>
 
-    /*private List&lt;String&gt; actors = new ArrayList&lt;&gt;();
-    private Genre genre;
-    private List&lt;String&gt; hashtags = new ArrayList&lt;&gt;();*/
+    //@NotBlank
+<span class="nc" id="L27">    private Genre genre;</span>
+
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(name = &quot;movie_actor&quot;,
+            joinColumns = @JoinColumn(name = &quot;movie_id&quot;),
+            inverseJoinColumns = @JoinColumn(name = &quot;actor_id&quot;))
+<span class="nc" id="L33">    private List&lt;ActorEntity&gt; actors;</span>
+
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(name = &quot;movie_hashtag&quot;,
+            joinColumns = @JoinColumn(name = &quot;movie_id&quot;),
+            inverseJoinColumns = @JoinColumn(name = &quot;hashtag_id&quot;))
+<span class="nc" id="L39">    private List&lt;HashtagEntity&gt; hashtags;</span>
+
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

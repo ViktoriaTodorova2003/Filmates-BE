@@ -2,11 +2,13 @@ package nl.fontys.s3.business;
 
 
 import nl.fontys.s3.business.Impl.UserServiceImpl;
-import nl.fontys.s3.controller.RequestsAndResponses.User.CreateUserRequest;
+import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
-//import org.junit.Test;
-//import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import java.util.Optional;
 
 import static org.mockito.Mockito.*;
 
@@ -27,12 +29,46 @@ public class UserServiceImplTest {
             .name(validName)
             .build();
 
-        private final CreateUserRequest request = CreateUserRequest.builder()
-                .id(validId)
-                .username(validUsername)
-                .password(validPassword)
-                .name(validName)
-                .build();
+    private final User exampleUser = User.builder()
+            .id(validId)
+            .username(validUsername)
+            .password(validPassword)
+            .name(validName)
+            .build();
+
+    @Test
+    public void read_getUserByIdSuccessfully() {
+        //arrange
+        when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
+
+        //act
+        User actualUser = userServiceImpl.getUserById(validId);
+
+        //assert
+        Assertions.assertEquals(validId, actualUser.getId());
+        Assertions.assertEquals(validUsername, actualUser.getUsername());
+        Assertions.assertEquals(validPassword, actualUser.getPassword());
+        Assertions.assertEquals(validName, actualUser.getName());
+        verify(userRepository).findById(validId);
+
+    }
+
+/*    @Test
+    public void create_CreateUserSuccessfully() {
+        //arrange
+        when(userRepository.save(userEntity)).thenReturn(userEntity);
+
+        //act
+        User actualUser = userServiceImpl.saveUser(exampleUser);
+
+        //assert
+        Assertions.assertEquals(validId, actualUser.getId());
+        *//*Assertions.assertEquals(exampleUser.getId(), actualUser.getId());
+        Assertions.assertEquals(exampleUser.getUsername(), actualUser.getUsername());
+        Assertions.assertEquals(exampleUser.getPassword(), actualUser.getPassword());
+        Assertions.assertEquals(exampleUser.getName(), actualUser.getName());*//*
+        verify(userRepository).save(userEntity);
+    }*/
 
     /*@Test
     public void create_CreateUserSuccessfully() {

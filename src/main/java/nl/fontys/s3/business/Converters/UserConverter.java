@@ -4,13 +4,13 @@ import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.entity.UserEntity;
 
 public class UserConverter {
-    public static User convert(UserEntity user)
+    public static User convert(UserEntity userEntity)
     {
         return User.builder()
-                .id(user.getId())
-                .username(user.getUsername())
-                .name(user.getName())
-                .password(user.getPassword())
+                .id(userEntity.getId())
+                .username(userEntity.getUsername())
+                .name(userEntity.getName())
+                .password(userEntity.getPassword())
                 .build();
     }
 

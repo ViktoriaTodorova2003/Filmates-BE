@@ -2,8 +2,10 @@
 
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
-import nl.fontys.s3.controller.DTO.MovieDTO;
-import nl.fontys.s3.controller.RequestsAndResponses.CreateMovieRequest;
+import nl.fontys.s3.controller.Converters.MovieConverter;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetAllMoviesResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieResponse;
 import nl.fontys.s3.domain.Movie;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,37 +18,46 @@ import java.util.List;
 @RequestMapping(&quot;/movie&quot;)
 public class MovieController {
 
-    private MovieService movieService;
+
+    private final MovieService movieService;
 
     @Autowired
-<span class="fc" id="L22">    public MovieController(MovieService movieService) { this.movieService = movieService; }</span>
+<span class="fc" id="L25">    public MovieController(MovieService movieService) { this.movieService = movieService; }</span>
 
     @GetMapping()
-    public List&lt;Movie&gt; getAllMovies() {
-<span class="nc" id="L26">        return movieService.getAllMovies();</span>
+    public ResponseEntity&lt;GetAllMoviesResponse&gt; getAllMovies() {
+        //return movieServiceOld.getAllMovies();
+<span class="nc" id="L30">        List&lt;MovieResponse&gt; response = MovieConverter.mapListMovietoResponse(movieService.getAllMovies());</span>
+<span class="nc" id="L31">        return ResponseEntity.ok(GetAllMoviesResponse.builder().allMovieResponses(response).build());</span>
     }
 
-    @GetMapping(&quot;/search&quot;)
+    //TODO refactor searchbar
+    /*@GetMapping(&quot;/search&quot;)
     public List&lt;Movie&gt; searchBar(@RequestParam(&quot;input&quot;) String input) {
-<span class="nc" id="L31">        return movieService.searchBar(input);</span>
-    }
+        return movieServiceOld.searchBar(input);
+    }*/
 
     @GetMapping(&quot;{id}&quot;)
-    public MovieDTO getMovie(@PathVariable(value = &quot;id&quot;) final int id)
+    public MovieResponse getMovie(@PathVariable(value = &quot;id&quot;) final Long id)
     {
-<span class="nc" id="L37">        return movieService.getMovie(id);</span>
+        //return movieServiceOld.getMovie(id);
+<span class="nc" id="L44">        return MovieConverter.mapMovieToResponse(movieService.getMovieById(id));</span>
     }
 
     @DeleteMapping(&quot;{id}&quot;)
-    public boolean deleteMovie(@PathVariable(value = &quot;id&quot;) final int id)
+    public ResponseEntity&lt;Void&gt; deleteMovie(@PathVariable(value = &quot;id&quot;) final Long id)
     {
-<span class="nc" id="L43">        return movieService.deleteMovie(id);</span>
+        //return movieServiceOld.deleteMovie(id);
+<span class="nc" id="L51">        movieService.deleteMovie(id);</span>
+<span class="nc" id="L52">        return ResponseEntity.noContent().build();</span>
     }
 
     @PostMapping()
-    public ResponseEntity&lt;Movie&gt; createMovie(@RequestBody @Valid CreateMovieRequest request) {
-<span class="nc" id="L48">        Movie createdMovie = movieService.createMovie(request);</span>
-<span class="nc" id="L49">        return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);</span>
+    public ResponseEntity&lt;MovieResponse&gt; createMovie(@RequestBody @Valid MovieRequest request) {
+        /*Movie createdMovie = movieServiceOld.createMovie(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);*/
+<span class="nc" id="L59">        Movie newMovie = movieService.saveMovie(MovieConverter.mapRequestToMovie(request));</span>
+<span class="nc" id="L60">        return ResponseEntity.status(HttpStatus.CREATED).body(MovieConverter.mapMovieToResponse(newMovie));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

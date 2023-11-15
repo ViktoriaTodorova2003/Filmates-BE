@@ -12,104 +12,104 @@ import java.util.List;
 
 @Repository
 @Getter
-public class MovieRepoImpl implements MovieRepo {
+<span class="fc" id="L15">public class MovieRepoImpl implements MovieRepo {</span>
 
-<span class="nc" id="L17">    private List&lt;Movie&gt; movieList;</span>
+    /*private List&lt;Movie&gt; movieList;
     //KOMENTAR
-<span class="fc" id="L19">    public MovieRepoImpl() {</span>
+    public MovieRepoImpl() {
 
-<span class="fc" id="L21">        movieList = new ArrayList&lt;&gt;();</span>
+        movieList = new ArrayList&lt;&gt;();
 
-<span class="fc" id="L23">        List&lt;String&gt; movieOneActors = Arrays.asList(new String[]{&quot;Angelina Jolie&quot;, &quot;Al Pacino&quot;});</span>
-<span class="fc" id="L24">        List&lt;String&gt; movieOneHashtags = Arrays.asList(new String[]{&quot;blue&quot;, &quot;Earth&quot;});</span>
-<span class="fc" id="L25">        List&lt;String&gt; movieTwoActors = Arrays.asList(new String[]{&quot;Blake Lively&quot;, &quot;Brat Pitt&quot;});</span>
-<span class="fc" id="L26">        List&lt;String&gt; movieTwoHashtags = Arrays.asList(new String[]{&quot;pink&quot;, &quot;girls&quot;});</span>
-<span class="fc" id="L27">        List&lt;String&gt; movieThreeActors = Arrays.asList(new String[]{&quot;Cameron Diaz&quot;, &quot;Cillian Murphy&quot;});</span>
-<span class="fc" id="L28">        List&lt;String&gt; movieThreeHashtags = Arrays.asList(new String[]{&quot;race&quot;, &quot;boyish&quot;});</span>
+        List&lt;String&gt; movieOneActors = Arrays.asList(new String[]{&quot;Angelina Jolie&quot;, &quot;Al Pacino&quot;});
+        List&lt;String&gt; movieOneHashtags = Arrays.asList(new String[]{&quot;blue&quot;, &quot;Earth&quot;});
+        List&lt;String&gt; movieTwoActors = Arrays.asList(new String[]{&quot;Blake Lively&quot;, &quot;Brat Pitt&quot;});
+        List&lt;String&gt; movieTwoHashtags = Arrays.asList(new String[]{&quot;pink&quot;, &quot;girls&quot;});
+        List&lt;String&gt; movieThreeActors = Arrays.asList(new String[]{&quot;Cameron Diaz&quot;, &quot;Cillian Murphy&quot;});
+        List&lt;String&gt; movieThreeHashtags = Arrays.asList(new String[]{&quot;race&quot;, &quot;boyish&quot;});
 
-<span class="fc" id="L30">        Movie movie1 = Movie.builder()</span>
-<span class="fc" id="L31">                .id(1)</span>
-<span class="fc" id="L32">                .title(&quot;Avatar&quot;)</span>
-<span class="fc" id="L33">                .genre(Genre.ACTION)</span>
-<span class="fc" id="L34">                .actors(movieOneActors)</span>
-<span class="fc" id="L35">                .hashtags(movieOneHashtags).build();</span>
+        Movie movie1 = Movie.builder()
+                .id(1L)
+                .title(&quot;Avatar&quot;)
+                .genre(Genre.ACTION)
+                .actors(movieOneActors)
+                .hashtags(movieOneHashtags).build();
 
-<span class="fc" id="L37">        Movie movie2 = Movie.builder()</span>
-<span class="fc" id="L38">                .id(2)</span>
-<span class="fc" id="L39">                .title(&quot;Barbie&quot;)</span>
-<span class="fc" id="L40">                .genre(Genre.DRAMA)</span>
-<span class="fc" id="L41">                .actors(movieTwoActors)</span>
-<span class="fc" id="L42">                .hashtags(movieTwoHashtags).build();</span>
+        Movie movie2 = Movie.builder()
+                .id(2)
+                .title(&quot;Barbie&quot;)
+                .genre(Genre.DRAMA)
+                .actors(movieTwoActors)
+                .hashtags(movieTwoHashtags).build();
 
-<span class="fc" id="L44">        Movie movie3 = Movie.builder()</span>
-<span class="fc" id="L45">                .id(3)</span>
-<span class="fc" id="L46">                .title(&quot;Cars&quot;)</span>
-<span class="fc" id="L47">                .genre(Genre.ACTION)</span>
-<span class="fc" id="L48">                .actors(movieThreeActors)</span>
-<span class="fc" id="L49">                .hashtags(movieThreeHashtags).build();</span>
+        Movie movie3 = Movie.builder()
+                .id(3)
+                .title(&quot;Cars&quot;)
+                .genre(Genre.ACTION)
+                .actors(movieThreeActors)
+                .hashtags(movieThreeHashtags).build();
 
-<span class="fc" id="L51">        movieList.addAll(Arrays.asList(movie1,movie2,movie3));</span>
-<span class="fc" id="L52">    }</span>
+        movieList.addAll(Arrays.asList(movie1,movie2,movie3));
+    }
 
     @Override
     public List&lt;Movie&gt; getAllMovies() {
-<span class="nc" id="L56">        return movieList;</span>
+        return movieList;
     }
 
 
     @Override
     public Movie getMovieById(Integer id){
-<span class="nc bnc" id="L62" title="All 2 branches missed.">        for (Movie movie: movieList)</span>
+        for (Movie movie: movieList)
         {
-<span class="nc bnc" id="L64" title="All 2 branches missed.">            if (id.equals(movie.getId()))</span>
+            if (id.equals(movie.getId()))
             {
-<span class="nc" id="L66">                return movie;</span>
+                return movie;
             }
-<span class="nc" id="L68">        }</span>
-<span class="nc" id="L69">        return null;</span>
+        }
+        return null;
     }
 
-    /*public void addMovie(int id, String title, List&lt;String&gt; actors, Genre genre, List&lt;String&gt; hashtags){
+    *//*public void addMovie(int id, String title, List&lt;String&gt; actors, Genre genre, List&lt;String&gt; hashtags){
         Movie newMovie = Movie.builder().id(id).title(title).actors(actors).genre(genre).hashtags(hashtags).build();
         movieList.add(newMovie);
-    }*/
+    }*//*
 
     @Override
     public Movie addMovie(Movie newMovie) {
-<span class="nc" id="L79">        movieList.add(newMovie);</span>
-<span class="nc" id="L80">        return newMovie;</span>
+        movieList.add(newMovie);
+        return newMovie;
     }
 
     @Override
     public boolean deleteMovieById(Integer id){
-<span class="nc" id="L85">        boolean isDeleted = false;</span>
-<span class="nc bnc" id="L86" title="All 2 branches missed.">        for (Movie movie: movieList) {</span>
-<span class="nc bnc" id="L87" title="All 2 branches missed.">            if(id.equals(movie.getId())) {</span>
-<span class="nc" id="L88">                movieList.remove(movie);</span>
-<span class="nc" id="L89">                isDeleted = true;</span>
-<span class="nc" id="L90">                return isDeleted;</span>
+        boolean isDeleted = false;
+        for (Movie movie: movieList) {
+            if(id.equals(movie.getId())) {
+                movieList.remove(movie);
+                isDeleted = true;
+                return isDeleted;
             }
-<span class="nc" id="L92">        }</span>
-<span class="nc" id="L93">        return isDeleted;</span>
+        }
+        return isDeleted;
     }
 
     @Override
     public void editMovie(int id, String newTitle, List&lt;String&gt; newActors, Genre newGenre, List&lt;String&gt; newHashtags){
-<span class="nc" id="L98">        this.deleteMovieById(id);</span>
-<span class="nc" id="L99">        Movie editedMovie = Movie.builder().id(id).title(newTitle).actors(newActors).genre(newGenre).hashtags(newHashtags).build();</span>
-<span class="nc" id="L100">    }</span>
+        this.deleteMovieById(id);
+        Movie editedMovie = Movie.builder().id(id).title(newTitle).actors(newActors).genre(newGenre).hashtags(newHashtags).build();
+    }
 
 
     @Override
     public List&lt;Movie&gt; searchBar(String input){
-<span class="nc" id="L105">        List&lt;Movie&gt; results = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L106" title="All 2 branches missed.">        for (Movie movie : movieList) {</span>
-<span class="nc bnc" id="L107" title="All 2 branches missed.">            if(movie.getTitle().toLowerCase().contains(input.toLowerCase())){</span>
-<span class="nc" id="L108">                results.add(movie);</span>
+        List&lt;Movie&gt; results = new ArrayList&lt;&gt;();
+        for (Movie movie : movieList) {
+            if(movie.getTitle().toLowerCase().contains(input.toLowerCase())){
+                results.add(movie);
             }
-<span class="nc" id="L110">        }</span>
-<span class="nc" id="L111">        return results;</span>
-    }
+        }
+        return results;
+    }*/
 }
 
 

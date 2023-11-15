@@ -1,41 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ActorRepositoryImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Filmates</a> &gt; <a href="index.source.html" class="el_package">nl.fontys.s3.persistence.Impl</a> &gt; <span class="el_source">ActorRepositoryImpl.java</span></div><h1>ActorRepositoryImpl.java</h1><pre class="source lang-java linenums">package nl.fontys.s3.persistence.Impl;
 
-import nl.fontys.s3.persistence.Converters.ActorConverter;
-import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.persistence.Interfaces.ActorRepository;
-import nl.fontys.s3.persistence.entity.ActorEntity;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Repository
-<span class="fc" id="L13">public class ActorRepositoryImpl {</span>
+<span class="fc" id="L7">public class ActorRepositoryImpl {</span>
 
     private ActorRepository actorRepository;
-    public List&lt;Actor&gt; getAllActors() {
-<span class="nc" id="L17">        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L18" title="All 2 branches missed.">        for (ActorEntity entity : actorRepository.findAll())</span>
+    /*public List&lt;Actor&gt; getAllActors() {
+        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();
+        for (ActorEntity entity : actorRepository.findAll())
         {
-<span class="nc" id="L20">            allActors.add(ActorConverter.convert(entity));</span>
-<span class="nc" id="L21">        }</span>
-<span class="nc" id="L22">        return allActors;</span>
-    }
+            allActors.add(ActorConverter.convert(entity));
+        }
+        return allActors;
+    }*/
 
-    public Actor getActorById(Long id)
+    /*public Actor getActorById(Long id)
     {
-<span class="nc" id="L27">        return ActorConverter.convert(actorRepository.findById(id).orElse(null));</span>
-    }
+        return ActorConverter.convert(actorRepository.findById(id).orElse(null));
+    }*/
 
-    public Actor createActor(Actor actor)
+    /*public Actor createActor(Actor actor)
     {
-<span class="nc" id="L32">        return ActorConverter.convert(actorRepository.save(ActorConverter.convert(actor)));</span>
-    }
+        return ActorConverter.convert(actorRepository.save(ActorConverter.convert(actor)));
+    }*/
 
-    public void deleteActorById(Long id)
+    /*public void deleteActorById(Long id)
     {
-<span class="nc" id="L37">        actorRepository.deleteById(id);</span>
-<span class="nc" id="L38">    }</span>
+        actorRepository.deleteById(id);
+    }*/
 
 
 

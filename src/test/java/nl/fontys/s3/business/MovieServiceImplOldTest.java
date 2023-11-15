@@ -19,7 +19,7 @@ import static org.mockito.Mockito.when;
 
 public class MovieServiceImplOldTest {
 
-    private MovieRepoImpl movieRepoMock;
+    /*private MovieRepoImpl movieRepoMock;
     private MovieDTOMapper movieDTOMapper;
     private MovieServiceImplOld movieService;
     //MovieService movieService = new MovieService(new MovieRepo());
@@ -57,5 +57,5 @@ public class MovieServiceImplOldTest {
         int id = 999;
         MovieDTO actualMovie = movieService.getMovie(id);
         assertNull(actualMovie);
-    }
+    }*/
 }
