@@ -3,7 +3,7 @@ package nl.fontys.s3.controller;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.UserService;
 import nl.fontys.s3.controller.Converters.UserConverter;
-import nl.fontys.s3.controller.RequestsAndResponses.User.CreateUserRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.User.UserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.GetAllUsersResponse;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserResponse;
 import nl.fontys.s3.domain.User;
@@ -53,7 +53,7 @@ public class UserController {
     }*/
 
     @PostMapping()
-    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid CreateUserRequest request) {
+    public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
         User newUser = userService.saveUser(UserConverter.mapRequestToUser(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));
     }

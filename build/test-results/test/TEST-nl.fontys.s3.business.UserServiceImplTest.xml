@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.fontys.s3.business.UserServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2023-11-15T12:55:42" hostname="DESKTOP-0E75QOC" time="0.33">
+<testsuite name="nl.fontys.s3.business.UserServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2023-11-17T09:29:26" hostname="DESKTOP-0E75QOC" time="0.402">
   <properties/>
-  <testcase name="delete_DeleteUserSuccessfully()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.195"/>
-  <testcase name="create_CreateUserSuccessfully()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.103"/>
-  <testcase name="read_getUserByIdSuccessfully()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.013"/>
-  <testcase name="read_getUserByIdNull()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.006"/>
+  <testcase name="delete_DeleteUserSuccessfully()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.25"/>
+  <testcase name="create_CreateUserSuccessfully()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.115"/>
+  <testcase name="read_getUserByIdSuccessfully()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.014"/>
+  <testcase name="read_getUserByIdNull()" classname="nl.fontys.s3.business.UserServiceImplTest" time="0.007"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

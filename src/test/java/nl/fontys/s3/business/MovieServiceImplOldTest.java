@@ -1,21 +1,8 @@
 package nl.fontys.s3.business;
 
-import nl.fontys.s3.business.Impl.MovieServiceImplOld;
-import nl.fontys.s3.controller.DTO.MovieDTO;
-import nl.fontys.s3.controller.DTO.MovieDTOMapper;
-import nl.fontys.s3.domain.Genre;
-import nl.fontys.s3.domain.Movie;
-import nl.fontys.s3.persistence.Impl.MovieRepoImpl;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import java.util.Arrays;
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 public class MovieServiceImplOldTest {
 

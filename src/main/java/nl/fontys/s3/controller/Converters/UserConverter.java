@@ -1,6 +1,6 @@
 package nl.fontys.s3.controller.Converters;
 
-import nl.fontys.s3.controller.RequestsAndResponses.User.CreateUserRequest;
+import nl.fontys.s3.controller.RequestsAndResponses.User.UserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserResponse;
 import nl.fontys.s3.domain.User;
 
@@ -19,7 +19,7 @@ public class UserConverter {
                 .build();
     }
 
-    public static User mapRequestToUser(CreateUserRequest request)
+    public static User mapRequestToUser(UserRequest request)
     {
         return User.builder()
                 .id(request.getId())
