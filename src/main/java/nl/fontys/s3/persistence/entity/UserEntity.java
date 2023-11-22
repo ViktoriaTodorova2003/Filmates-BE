@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
+import java.util.Set;
+
 @Entity
 @Table(name = "application_user")
 @Getter
@@ -33,4 +35,8 @@ public class UserEntity {
     @Length(min = 2 ,max = 50)
     @Column(name = "name")
     private String name;
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "user_id")
+    private Set<RoleEntity> userRoles;
 }
