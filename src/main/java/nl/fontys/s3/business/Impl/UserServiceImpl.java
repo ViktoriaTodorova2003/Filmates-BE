@@ -8,6 +8,7 @@ import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -20,6 +21,7 @@ public class UserServiceImpl implements UserService {
 
     private UserConverter userConverter;
     private UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public List<User> getAllUsers()
@@ -43,6 +45,8 @@ public class UserServiceImpl implements UserService {
     @Override
     public User saveUser(User user)
     {
+        String encodedPassword = passwordEncoder.encode(user.getPassword());
+        user.setPassword(encodedPassword);
         return userConverter.convert(userRepository.save(userConverter.convert(user)));
     }
 
