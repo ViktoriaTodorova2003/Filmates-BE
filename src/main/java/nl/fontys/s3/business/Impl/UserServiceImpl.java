@@ -6,6 +6,8 @@ import nl.fontys.s3.business.Interfaces.UserService;
 
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
+import nl.fontys.s3.persistence.entity.RoleEntity;
+import nl.fontys.s3.persistence.entity.RoleEnum;
 import nl.fontys.s3.persistence.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,6 +16,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 @AllArgsConstructor
@@ -47,7 +50,15 @@ public class UserServiceImpl implements UserService {
     {
         String encodedPassword = passwordEncoder.encode(user.getPassword());
         user.setPassword(encodedPassword);
-        return userConverter.convert(userRepository.save(userConverter.convert(user)));
+
+        UserEntity userEntity = userConverter.convert(user);
+
+        userEntity.setUserRoles(Set.of(
+                RoleEntity.builder()
+                        .user(userEntity)
+                        .role(RoleEnum.CLIENT)
+                        .build()));
+        return userConverter.convert(userRepository.save(userEntity));
     }
 
     @Override
