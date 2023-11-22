@@ -25,7 +25,7 @@ public class UserEntity {
     private String username;
 
     @NotBlank
-    @Length(min = 2 ,max = 50)
+    @Length(min = 2)
     @Column(name = "password")
     private String password;
 

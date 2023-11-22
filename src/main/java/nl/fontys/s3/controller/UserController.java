@@ -52,7 +52,7 @@ public class UserController {
         //return userService.getUser(id);
     }*/
 
-    @PostMapping()
+    @PostMapping
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
         User newUser = userService.saveUser(UserConverter.mapRequestToUser(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));
