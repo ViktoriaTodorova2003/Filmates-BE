@@ -1,5 +1,6 @@
 package nl.fontys.s3.controller;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
 import nl.fontys.s3.controller.Converters.MovieConverter;
@@ -44,6 +45,7 @@ public class MovieController {
         return MovieConverter.mapMovieToResponse(movieService.getMovieById(id));
     }
 
+    @RolesAllowed({"ADMIN"})
     @DeleteMapping("{id}")
     public ResponseEntity<Void> deleteMovie(@PathVariable(value = "id") final Long id)
     {
