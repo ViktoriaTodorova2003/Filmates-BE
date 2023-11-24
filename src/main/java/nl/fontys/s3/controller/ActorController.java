@@ -38,6 +38,8 @@ public class ActorController {
     }
 
     //TODO refactor this return and add GetAll()
+
+
     @GetMapping("{id}")
     public ActorResponse getActor(@PathVariable Long id)
     {

@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import nl.fontys.s3.domain.Genre;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -26,16 +28,18 @@ public class MovieEntity {
     //@NotBlank
     private Genre genre;
 
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(name = "movie_actor",
             joinColumns = @JoinColumn(name = "movie_id"),
             inverseJoinColumns = @JoinColumn(name = "actor_id"))
-    private List<ActorEntity> actors;
+    private List<ActorEntity> actors = new ArrayList<>();
 
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(name = "movie_hashtag",
             joinColumns = @JoinColumn(name = "movie_id"),
             inverseJoinColumns = @JoinColumn(name = "hashtag_id"))
     private List<HashtagEntity> hashtags;
+
+
 
 }
