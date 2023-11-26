@@ -35,6 +35,7 @@ public class UserConverter {
                 .username(user.getUsername())
                 .name(user.getName())
                 .password(user.getPassword())
+                //.userRoles()
                 .build();
     }
 }

@@ -5,6 +5,7 @@ import nl.fontys.s3.controller.RequestsAndResponses.User.UpdateUserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserResponse;
 import nl.fontys.s3.domain.User;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -14,6 +15,12 @@ import java.util.List;
 public class UserConverterController {
 
     private UserService userService;
+
+    @Autowired
+    public UserConverterController (UserService userService)
+    {
+        this.userService = userService;
+    }
     public UserResponse mapUserToResponse(User user)
     {
         return UserResponse.builder()
