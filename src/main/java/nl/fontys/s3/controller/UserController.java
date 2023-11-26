@@ -1,8 +1,10 @@
 package nl.fontys.s3.controller;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.UserService;
-import nl.fontys.s3.controller.Converters.UserConverter;
+import nl.fontys.s3.controller.Converters.UserConverterController;
+import nl.fontys.s3.controller.RequestsAndResponses.User.UpdateUserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.GetAllUsersResponse;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserResponse;
@@ -21,24 +23,28 @@ import java.util.Optional;
 public class UserController {
 
     private UserService userService;
+    private UserConverterController userConverterController;
 
     @Autowired
-    public UserController (UserService userService)
+    public UserController (UserService userService, UserConverterController userConverterController)
     {
         this.userService = userService;
+        this.userConverterController = userConverterController;
     }
 
+    @RolesAllowed({"CLIENT", "ADMIN"})
     @GetMapping
     public ResponseEntity<GetAllUsersResponse> getAllUsers() {
-        List<UserResponse> response = UserConverter.mapListUsertoResponse(userService.getAllUsers());
+        List<UserResponse> response = userConverterController.mapListUsertoResponse(userService.getAllUsers());
         return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());
     }
 
+    @RolesAllowed({"ROLE_CLIENT", "ROLE_ADMIN"})
     @GetMapping("{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable(value = "id") final Long id)
     {
         Optional<User> userOptional = userService.getUserById(id);
-        Optional<UserResponse> userResponseOptional = userOptional.map(UserConverter::mapUserToResponse);
+        Optional<UserResponse> userResponseOptional = userOptional.map(userConverterController::mapUserToResponse);
         return userResponseOptional
                 .map(userResponse -> ResponseEntity.ok().body(userResponse))
                 .orElseGet(() -> ResponseEntity.notFound().build());
@@ -52,12 +58,14 @@ public class UserController {
         //return userService.getUser(id);
     }*/
 
+
     @PostMapping
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
-        User newUser = userService.saveClient(UserConverter.mapRequestToUser(request));
-        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));
+        User newUser = userService.saveAdmin(userConverterController.mapRequestToUser(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(userConverterController.mapUserToResponse(newUser));
     }
 
+    @RolesAllowed({"CLIENT", "ADMIN"})
     @DeleteMapping("{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id)
     {
@@ -65,11 +73,12 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping
-    public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid UserRequest request, Long id)
+    @RolesAllowed({"CLIENT", "ADMIN"})
+    @PutMapping("{id}")
+    public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid UpdateUserRequest request, @PathVariable Long id)
     {
-        User updatedUser = userService.editUser(id, UserConverter.mapRequestToUser(request));
-        return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(updatedUser));
+        User updatedUser = userService.editUser(id, userConverterController.mapRequestToUser(request, id));
+        return ResponseEntity.status(HttpStatus.CREATED).body(userConverterController.mapUserToResponse(updatedUser));
     }
 
 }

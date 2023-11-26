@@ -68,7 +68,7 @@ public class AccessTokenEncoderDecoderImpl implements AccessTokenEncoder, Access
 
             return new AccessTokenImpl(claims.getSubject(), userId, rolesEnum);
         } catch (JwtException e) {
-            throw new Exception("Unauthorized");
+            throw new Exception("Unauthorizeddd");
         }
     }
 

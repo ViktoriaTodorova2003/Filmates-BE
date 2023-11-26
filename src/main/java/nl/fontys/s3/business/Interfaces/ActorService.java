@@ -1,6 +1,6 @@
 package nl.fontys.s3.business.Interfaces;
 
-import nl.fontys.s3.controller.DTO.MovieDTO;
+
 import nl.fontys.s3.controller.RequestsAndResponses.CreateMovieRequest;
 import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.domain.Genre;

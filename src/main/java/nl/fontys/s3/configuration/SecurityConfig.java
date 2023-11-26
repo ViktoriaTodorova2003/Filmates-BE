@@ -37,7 +37,9 @@ public class SecurityConfig {
             "/swagger-ui.html",
             "/swagger-ui/**"};
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity httpSecurity,  AuthenticationRequestFilter authenticationRequestFilter) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity httpSecurity,
+                                           AuthenticationEntryPoint authenticationEntryPoint,
+                                           AuthenticationRequestFilter authenticationRequestFilter) throws Exception {
         httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
@@ -50,6 +52,7 @@ public class SecurityConfig {
                                 .requestMatchers(SWAGGER_UI_RESOURCES).permitAll()
                                 .anyRequest().authenticated()
                 )
+                .exceptionHandling(configure -> configure.authenticationEntryPoint(authenticationEntryPoint))
                 .addFilterBefore(authenticationRequestFilter, UsernamePasswordAuthenticationFilter.class);;
         return httpSecurity.build();
     }

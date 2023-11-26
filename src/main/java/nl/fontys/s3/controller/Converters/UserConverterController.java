@@ -1,15 +1,20 @@
 package nl.fontys.s3.controller.Converters;
 
+import nl.fontys.s3.business.Interfaces.UserService;
+import nl.fontys.s3.controller.RequestsAndResponses.User.UpdateUserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.User.UserResponse;
 import nl.fontys.s3.domain.User;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserConverter {
+@Service
+public class UserConverterController {
 
-    public static UserResponse mapUserToResponse(User user)
+    private UserService userService;
+    public UserResponse mapUserToResponse(User user)
     {
         return UserResponse.builder()
                 .id(user.getId())
@@ -19,7 +24,7 @@ public class UserConverter {
                 .build();
     }
 
-    public static User mapRequestToUser(UserRequest request)
+    public User mapRequestToUser(UserRequest request)
     {
         return User.builder()
                 .id(request.getId())
@@ -29,7 +34,14 @@ public class UserConverter {
                 .build();
     }
 
-    public static List<UserResponse> mapListUsertoResponse(List<User> users)
+    public User mapRequestToUser(UpdateUserRequest request, Long id)
+    {
+        User user = userService.getUserById(id).get();
+        user.setName(request.getName());
+        return user;
+    }
+
+    public List<UserResponse> mapListUsertoResponse(List<User> users)
     {
         List<UserResponse> responseList = new ArrayList<>();
         for( User user : users)
