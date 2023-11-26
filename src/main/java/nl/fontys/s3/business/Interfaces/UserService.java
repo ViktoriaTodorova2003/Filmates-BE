@@ -8,11 +8,14 @@ import java.util.Optional;
 public interface UserService {
     Optional<User> getUserById(Long id);
 
-    User saveUser(User user);
+    User saveClient(User user);
+
+    User saveAdmin(User user);
 
     void deleteUser(Long id);
 
-   //User editUser(User user, Long id);
+    User editUser(Long id, User user);
+
     List<User> getAllUsers();
 
 }

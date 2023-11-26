@@ -54,7 +54,6 @@ public class LoginServiceImpl implements LoginService {
         /*List<String> roles = user.getUserRoles().stream()
                 .map(userRole -> userRole.getRole().toString())
                 .toList();*/
-        //TODO fix
         List<String> roles = new ArrayList<>();
         return accessTokenEncoder.encode(
                 new AccessTokenImpl(user.getUsername(), userId, user.getRoles()));

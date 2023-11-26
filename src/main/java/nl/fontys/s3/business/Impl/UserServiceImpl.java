@@ -44,9 +44,7 @@ public class UserServiceImpl implements UserService {
         return entity.map(userConverter::convert);
     }
 
-
-    @Override
-    public User saveUser(User user)
+    private User saveUser(User user, RoleEnum role)
     {
         String encodedPassword = passwordEncoder.encode(user.getPassword());
         user.setPassword(encodedPassword);
@@ -56,9 +54,22 @@ public class UserServiceImpl implements UserService {
         userEntity.setUserRoles(Set.of(
                 RoleEntity.builder()
                         .user(userEntity)
-                        .role(RoleEnum.CLIENT)
+                        .role(role)
                         .build()));
         return userConverter.convert(userRepository.save(userEntity));
+    }
+
+    @Override
+    public User saveAdmin(User user)
+    {
+        return saveUser(user, RoleEnum.ADMIN);
+    }
+
+
+    @Override
+    public User saveClient(User user)
+    {
+        return saveUser(user, RoleEnum.CLIENT);
     }
 
     @Override
@@ -78,15 +89,13 @@ public class UserServiceImpl implements UserService {
     }*/
 
 
-    /*@Override
-    public void editUser(Long id, CreateUserRequest request){
+    @Override
+    public User editUser(Long id, User user){
         Optional<UserEntity> userEntityOptional = userRepository.findById(id);
-        if (userEntityOptional.isPresent()) {
-            UserEntity existingUser = userEntityOptional.get();
-            existingUser.setName(request.getName());
-            existingUser.setUsername(request.getUsername());
-            existingUser.setPassword(request.getPassword());
-            userRepository.save(existingUser);
-        }
-    }*/
+        User editUser = userConverter.convert(userEntityOptional.get());
+        editUser.setName(user.getName());
+        userRepository.save(userConverter.convert(editUser));
+        return  editUser;
+
+    }
 }

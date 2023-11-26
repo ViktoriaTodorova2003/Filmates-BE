@@ -54,7 +54,7 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
-        User newUser = userService.saveUser(UserConverter.mapRequestToUser(request));
+        User newUser = userService.saveClient(UserConverter.mapRequestToUser(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(newUser));
     }
 
@@ -65,11 +65,11 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
 
-    /*@PutMapping
-    public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid CreateUserRequest request, Long id)
+    @PutMapping
+    public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid UserRequest request, Long id)
     {
-        User updatedUser = userService.editUser(UserConverter.mapRequestToUser(request), id);
+        User updatedUser = userService.editUser(id, UserConverter.mapRequestToUser(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(UserConverter.mapUserToResponse(updatedUser));
-    }*/
+    }
 
 }
