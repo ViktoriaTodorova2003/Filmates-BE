@@ -14,7 +14,7 @@ public interface UserService {
 
     void deleteUser(Long id);
 
-    User editUser(Long id, User user);
+    User editUser(Long id, User user) throws Exception;
 
     List<User> getAllUsers();
 

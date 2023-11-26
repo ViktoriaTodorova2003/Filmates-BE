@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Converters.UserConverter;
 import nl.fontys.s3.business.Interfaces.UserService;
 
+import nl.fontys.s3.configuration.security.token.AccessToken;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.RoleEntity;
@@ -13,10 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 @Service
 @AllArgsConstructor
@@ -25,27 +23,24 @@ public class UserServiceImpl implements UserService {
     private UserConverter userConverter;
     private UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private AccessToken requestAccessToken;
 
     @Override
-    public List<User> getAllUsers()
-    {
+    public List<User> getAllUsers() {
         List<User> allUsers = new ArrayList<>();
-        for (UserEntity entity : userRepository.findAll())
-        {
+        for (UserEntity entity : userRepository.findAll()) {
             allUsers.add(userConverter.convert(entity));
         }
         return allUsers;
     }
 
     @Override
-    public Optional<User> getUserById(Long id)
-    {
+    public Optional<User> getUserById(Long id) {
         Optional<UserEntity> entity = userRepository.findById(id);
         return entity.map(userConverter::convert);
     }
 
-    private User saveUser(User user, RoleEnum role)
-    {
+    private User saveUser(User user, RoleEnum role) {
         String encodedPassword = passwordEncoder.encode(user.getPassword());
         user.setPassword(encodedPassword);
 
@@ -60,21 +55,18 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User saveAdmin(User user)
-    {
+    public User saveAdmin(User user) {
         return saveUser(user, RoleEnum.ADMIN);
     }
 
 
     @Override
-    public User saveClient(User user)
-    {
+    public User saveClient(User user) {
         return saveUser(user, RoleEnum.CLIENT);
     }
 
     @Override
-    public void deleteUser(Long id)
-    {
+    public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
 
@@ -90,14 +82,20 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public User editUser(Long id, User user){
-        Optional<UserEntity> userEntityOptional = userRepository.findById(id);
-        User editUser = userConverter.convert(userEntityOptional.get());
-        editUser.setName(user.getName());
-        UserEntity updatedUser = userConverter.convert(editUser);
-        updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());
-        userRepository.save(updatedUser);
-        return  editUser;
+    public User editUser(Long id, User user) throws Exception {
 
+            if (!requestAccessToken.hasRole(RoleEnum.ADMIN.name())) {
+                if (!Objects.equals(requestAccessToken.getUserId(), id)) {
+                    throw new Exception("STUDENT_ID_NOT_FROM_LOGGED_IN_USER");
+                }
+            }
+            Optional<UserEntity> userEntityOptional = userRepository.findById(id);
+            User editUser = userConverter.convert(userEntityOptional.get());
+            editUser.setName(user.getName());
+            UserEntity updatedUser = userConverter.convert(editUser);
+            updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());
+            userRepository.save(updatedUser);
+            return editUser;
+
+        }
     }
-}

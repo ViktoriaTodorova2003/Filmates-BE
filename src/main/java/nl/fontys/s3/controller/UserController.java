@@ -77,8 +77,13 @@ public class UserController {
     @PutMapping("{id}")
     public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid UpdateUserRequest request, @PathVariable Long id)
     {
-        User updatedUser = userService.editUser(id, userConverterController.mapRequestToUser(request, id));
-        return ResponseEntity.status(HttpStatus.CREATED).body(userConverterController.mapUserToResponse(updatedUser));
+        try {
+            User updatedUser = userService.editUser(id, userConverterController.mapRequestToUser(request, id));
+            return ResponseEntity.status(HttpStatus.CREATED).body(userConverterController.mapUserToResponse(updatedUser));
+        } catch(Exception e){
+            return (ResponseEntity<UserResponse>) ResponseEntity.status(HttpStatus.FORBIDDEN);
+        }
+
     }
 
 }
