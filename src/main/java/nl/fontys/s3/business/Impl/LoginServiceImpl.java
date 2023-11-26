@@ -56,9 +56,8 @@ public class LoginServiceImpl implements LoginService {
                 .toList();*/
         //TODO fix
         List<String> roles = new ArrayList<>();
-        roles.add("ADMIN");
         return accessTokenEncoder.encode(
-                new AccessTokenImpl(user.getUsername(), userId, roles));
+                new AccessTokenImpl(user.getUsername(), userId, user.getRoles()));
     }
 
 

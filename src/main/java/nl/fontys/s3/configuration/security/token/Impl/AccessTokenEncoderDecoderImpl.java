@@ -9,6 +9,7 @@ import io.jsonwebtoken.security.Keys;
 import nl.fontys.s3.configuration.security.token.AccessToken;
 import nl.fontys.s3.configuration.security.token.AccessTokenEncoder;
 import nl.fontys.s3.configuration.security.token.AccessTokenDecoder;
+import nl.fontys.s3.persistence.entity.RoleEnum;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -17,10 +18,7 @@ import org.springframework.util.CollectionUtils;
 import java.security.Key;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class AccessTokenEncoderDecoderImpl implements AccessTokenEncoder, AccessTokenDecoder{
@@ -62,7 +60,13 @@ public class AccessTokenEncoderDecoderImpl implements AccessTokenEncoder, Access
             List<String> roles = claims.get("roles", List.class);
             Long userId = claims.get("userId", Long.class);
 
-            return new AccessTokenImpl(claims.getSubject(), userId, roles);
+            Set<RoleEnum> rolesEnum = new HashSet<>();
+            for ( String roleString : roles)
+            {
+                rolesEnum.add(RoleEnum.valueOf(roleString));
+            }
+
+            return new AccessTokenImpl(claims.getSubject(), userId, rolesEnum);
         } catch (JwtException e) {
             throw new Exception("Unauthorized");
         }

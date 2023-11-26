@@ -1,5 +1,7 @@
 package nl.fontys.s3.configuration.security.token;
 
+import nl.fontys.s3.persistence.entity.RoleEnum;
+
 import java.util.Set;
 
 public interface AccessToken {
@@ -7,7 +9,7 @@ public interface AccessToken {
 
     Long getUserId();
 
-    Set<String> getRoles();
+    Set<RoleEnum> getRoles();
 
     boolean hasRole(String roleName);
 }

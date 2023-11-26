@@ -1,6 +1,10 @@
 package nl.fontys.s3.domain;
 
 import lombok.*;
+import nl.fontys.s3.persistence.entity.RoleEnum;
+
+import java.util.Set;
+
 
 @Getter
 @Setter
@@ -12,4 +16,5 @@ public class User {
     private String username;
     private String password;
     private String name;
+    private Set<RoleEnum> roles;
 }
