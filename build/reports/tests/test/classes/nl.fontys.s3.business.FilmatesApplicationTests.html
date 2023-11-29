@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">0.726s</div>
+<div class="counter">0.025s</div>
 <p>duration</p>
 </div>
 </td>
@@ -79,7 +79,7 @@
 </thead>
 <tr>
 <td class="success">contextLoads()</td>
-<td class="success">0.726s</td>
+<td class="success">0.025s</td>
 <td class="success">passed</td>
 </tr>
 </table>
@@ -87,8 +87,8 @@
 <div id="tab1" class="tab">
 <h2>Standard output</h2>
 <span class="code">
-<pre>18:36:44.830 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.fontys.s3.business.FilmatesApplicationTests]: FilmatesApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-18:36:45.355 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration nl.fontys.s3.FilmatesApplication for test class nl.fontys.s3.business.FilmatesApplicationTests
+<pre>18:53:55.619 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.fontys.s3.business.FilmatesApplicationTests]: FilmatesApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:53:56.114 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration nl.fontys.s3.FilmatesApplication for test class nl.fontys.s3.business.FilmatesApplicationTests
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -98,37 +98,37 @@
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v3.1.3)
 
-2023-11-29T18:36:47.003+01:00  INFO 15576 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Starting FilmatesApplicationTests using Java 17.0.8 with PID 15576 (started by bisse in D:\Fontys\s3\Filmates\Code\Filmates)
-2023-11-29T18:36:47.008+01:00  INFO 15576 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : No active profile set, falling back to 1 default profile: &quot;default&quot;
-2023-11-29T18:36:49.665+01:00  INFO 15576 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2023-11-29T18:36:49.907+01:00  INFO 15576 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 211 ms. Found 4 JPA repository interfaces.
-2023-11-29T18:36:51.508+01:00  INFO 15576 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 9.16.3 by Redgate
-2023-11-29T18:36:51.509+01:00  INFO 15576 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : See release notes here: https://rd.gt/416ObMi
-2023-11-29T18:36:51.509+01:00  INFO 15576 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : 
-2023-11-29T18:36:51.552+01:00  INFO 15576 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2023-11-29T18:36:52.266+01:00  INFO 15576 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2004e611
-2023-11-29T18:36:52.273+01:00  INFO 15576 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2023-11-29T18:36:52.322+01:00  INFO 15576 --- [    Test worker] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:mysql://127.17.0.2:3306/Filmates_DB (MySQL 8.2)
-2023-11-29T18:36:52.371+01:00  WARN 15576 --- [    Test worker] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.2 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.0.
-2023-11-29T18:36:52.455+01:00  INFO 15576 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.070s)
-2023-11-29T18:36:52.494+01:00  INFO 15576 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `Filmates_DB`: 7
-2023-11-29T18:36:52.497+01:00  INFO 15576 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `Filmates_DB` is up to date. No migration necessary.
-2023-11-29T18:36:52.784+01:00  INFO 15576 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2023-11-29T18:36:52.981+01:00  INFO 15576 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.7.Final
-2023-11-29T18:36:52.987+01:00  INFO 15576 --- [    Test worker] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
-2023-11-29T18:36:53.352+01:00  INFO 15576 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
-2023-11-29T18:36:53.646+01:00  INFO 15576 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2023-11-29T18:36:54.295+01:00  INFO 15576 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
-2023-11-29T18:36:55.539+01:00  INFO 15576 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
-2023-11-29T18:36:55.543+01:00  INFO 15576 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2023-11-29T18:36:57.177+01:00  WARN 15576 --- [    Test worker] .s.s.UserDetailsServiceAutoConfiguration : 
+2023-11-29T18:53:58.023+01:00  INFO 2508 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Starting FilmatesApplicationTests using Java 17.0.8 with PID 2508 (started by bisse in D:\Fontys\s3\Filmates\Code\Filmates)
+2023-11-29T18:53:58.029+01:00  INFO 2508 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : No active profile set, falling back to 1 default profile: &quot;default&quot;
+2023-11-29T18:54:01.126+01:00  INFO 2508 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2023-11-29T18:54:01.400+01:00  INFO 2508 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 236 ms. Found 4 JPA repository interfaces.
+2023-11-29T18:54:03.241+01:00  INFO 2508 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 9.16.3 by Redgate
+2023-11-29T18:54:03.241+01:00  INFO 2508 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : See release notes here: https://rd.gt/416ObMi
+2023-11-29T18:54:03.241+01:00  INFO 2508 --- [    Test worker] o.f.c.internal.license.VersionPrinter    : 
+2023-11-29T18:54:03.275+01:00  INFO 2508 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2023-11-29T18:54:03.794+01:00  INFO 2508 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@97b54ad
+2023-11-29T18:54:03.798+01:00  INFO 2508 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2023-11-29T18:54:03.855+01:00  INFO 2508 --- [    Test worker] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:mysql://127.17.0.2:3306/Filmates_DB (MySQL 8.2)
+2023-11-29T18:54:03.907+01:00  WARN 2508 --- [    Test worker] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.2 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.0.
+2023-11-29T18:54:04.012+01:00  INFO 2508 --- [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.083s)
+2023-11-29T18:54:04.057+01:00  INFO 2508 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `Filmates_DB`: 7
+2023-11-29T18:54:04.060+01:00  INFO 2508 --- [    Test worker] o.f.core.internal.command.DbMigrate      : Schema `Filmates_DB` is up to date. No migration necessary.
+2023-11-29T18:54:04.346+01:00  INFO 2508 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2023-11-29T18:54:04.572+01:00  INFO 2508 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.7.Final
+2023-11-29T18:54:04.580+01:00  INFO 2508 --- [    Test worker] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
+2023-11-29T18:54:05.048+01:00  INFO 2508 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
+2023-11-29T18:54:05.071+01:00  INFO 2508 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2023-11-29T18:54:05.599+01:00  INFO 2508 --- [    Test worker] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
+2023-11-29T18:54:06.582+01:00  INFO 2508 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2023-11-29T18:54:06.588+01:00  INFO 2508 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2023-11-29T18:54:07.960+01:00  WARN 2508 --- [    Test worker] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: c98f21a0-c648-4d34-9ebf-ff84187b71e8
+Using generated security password: c1a47b20-200b-477c-88ca-bd58563dd75a
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2023-11-29T18:36:57.392+01:00  INFO 15576 --- [    Test worker] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3a76d39, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@624bc592, org.springframework.security.web.context.SecurityContextHolderFilter@608e7e46, org.springframework.security.web.header.HeaderWriterFilter@219f9031, org.springframework.security.web.authentication.logout.LogoutFilter@e3c4681, nl.fontys.s3.configuration.security.auth.AuthenticationRequestFilter@79641072, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6f8922c0, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@d7d4fbc, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2614ede, org.springframework.security.web.session.SessionManagementFilter@29e0375f, org.springframework.security.web.access.ExceptionTranslationFilter@7385c2f0, org.springframework.security.web.access.intercept.AuthorizationFilter@72a265ea]
-2023-11-29T18:36:58.532+01:00  INFO 15576 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Started FilmatesApplicationTests in 12.429 seconds (process running for 17.069)
+2023-11-29T18:54:08.195+01:00  INFO 2508 --- [    Test worker] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7c1957b8, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3cb0a4fd, org.springframework.security.web.context.SecurityContextHolderFilter@49454830, org.springframework.security.web.header.HeaderWriterFilter@17317345, org.springframework.security.web.authentication.logout.LogoutFilter@c738b8d, nl.fontys.s3.configuration.security.auth.AuthenticationRequestFilter@57fa1c3f, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@457f64e2, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@5d0f80aa, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1d7639b2, org.springframework.security.web.session.SessionManagementFilter@4aefbf50, org.springframework.security.web.access.ExceptionTranslationFilter@1f87e610, org.springframework.security.web.access.intercept.AuthorizationFilter@78071dc3]
+2023-11-29T18:54:09.080+01:00  INFO 2508 --- [    Test worker] n.f.s.business.FilmatesApplicationTests  : Started FilmatesApplicationTests in 12.198 seconds (process running for 20.288)
 </pre>
 </span>
 </div>
@@ -140,7 +140,7 @@ This generated password is for development use only. Your security configuration
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="http://www.gradle.org">Gradle 8.2.1</a> at Nov 29, 2023, 6:37:01 PM</p>
+<a href="http://www.gradle.org">Gradle 8.2.1</a> at Nov 29, 2023, 6:54:10 PM</p>
 </div>
 </div>
 </body>

@@ -19,18 +19,18 @@ public class ActorServiceImpl implements ActorService {
     public List&lt;Actor&gt; getAllActors()
     {
        //return actorRepositoryImpl.getAllActors();
-<span class="nc" id="L22">        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L23" title="All 2 branches missed.">        for (ActorEntity entity : actorRepository.findAll())</span>
+<span class="fc" id="L22">        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        for (ActorEntity entity : actorRepository.findAll())</span>
         {
-<span class="nc" id="L25">            allActors.add(ActorConverter.convert(entity));</span>
-<span class="nc" id="L26">        }</span>
-<span class="nc" id="L27">        return allActors;</span>
+<span class="fc" id="L25">            allActors.add(ActorConverter.convert(entity));</span>
+<span class="fc" id="L26">        }</span>
+<span class="fc" id="L27">        return allActors;</span>
     }
 
    public Actor getActorById(Long id)
    {
        //return actorRepositoryImpl.getActorById(id);
-<span class="nc" id="L33">       return ActorConverter.convert(actorRepository.findById(id).orElse(null));</span>
+<span class="fc" id="L33">       return ActorConverter.convert(actorRepository.findById(id).orElse(null));</span>
    }
 
    public Actor createActor(Actor actor) {
