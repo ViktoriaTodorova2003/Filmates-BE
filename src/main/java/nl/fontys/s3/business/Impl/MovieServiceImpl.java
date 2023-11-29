@@ -17,6 +17,7 @@ import java.util.List;
 public class MovieServiceImpl implements MovieService {
 
     private MovieRepository movieRepository;
+    private MovieConverter movieConverter;
     //@Override
     @Override
     public List<Movie> getAllMovies()
@@ -24,7 +25,7 @@ public class MovieServiceImpl implements MovieService {
         List<Movie> allMovies = new ArrayList<>();
         for (MovieEntity entity : movieRepository.findAll())
         {
-            allMovies.add(MovieConverter.convert(entity));
+            allMovies.add(movieConverter.convert(entity));
         }
         return allMovies;
     }
@@ -32,12 +33,12 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public Movie getMovieById(Long id)
     {
-        return MovieConverter.convert(movieRepository.findById(id).orElse(null));
+        return movieConverter.convert(movieRepository.findById(id).orElse(null));
     }
 
     @Override
     public Movie saveMovie(Movie movie) {
-        return MovieConverter.convert(movieRepository.save(MovieConverter.convert(movie)));
+        return movieConverter.convert(movieRepository.save(movieConverter.convert(movie)));
     }
 
     @Override

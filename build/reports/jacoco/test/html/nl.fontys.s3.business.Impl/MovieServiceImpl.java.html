@@ -17,33 +17,34 @@ import java.util.List;
 public class MovieServiceImpl implements MovieService {
 
     private MovieRepository movieRepository;
+    private MovieConverter movieConverter;
     //@Override
     @Override
     public List&lt;Movie&gt; getAllMovies()
     {
-<span class="fc" id="L24">        List&lt;Movie&gt; allMovies = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L25" title="All 2 branches covered.">        for (MovieEntity entity : movieRepository.findAll())</span>
+<span class="fc" id="L25">        List&lt;Movie&gt; allMovies = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        for (MovieEntity entity : movieRepository.findAll())</span>
         {
-<span class="fc" id="L27">            allMovies.add(MovieConverter.convert(entity));</span>
-<span class="fc" id="L28">        }</span>
-<span class="fc" id="L29">        return allMovies;</span>
+<span class="fc" id="L28">            allMovies.add(movieConverter.convert(entity));</span>
+<span class="fc" id="L29">        }</span>
+<span class="fc" id="L30">        return allMovies;</span>
     }
 
     @Override
     public Movie getMovieById(Long id)
     {
-<span class="fc" id="L35">        return MovieConverter.convert(movieRepository.findById(id).orElse(null));</span>
+<span class="fc" id="L36">        return movieConverter.convert(movieRepository.findById(id).orElse(null));</span>
     }
 
     @Override
     public Movie saveMovie(Movie movie) {
-<span class="nc" id="L40">        return MovieConverter.convert(movieRepository.save(MovieConverter.convert(movie)));</span>
+<span class="fc" id="L41">        return movieConverter.convert(movieRepository.save(movieConverter.convert(movie)));</span>
     }
 
     @Override
     public void deleteMovie(Long id)
     {
-<span class="nc" id="L46">        movieRepository.deleteById(id);</span>
-<span class="nc" id="L47">    }</span>
+<span class="fc" id="L47">        movieRepository.deleteById(id);</span>
+<span class="fc" id="L48">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

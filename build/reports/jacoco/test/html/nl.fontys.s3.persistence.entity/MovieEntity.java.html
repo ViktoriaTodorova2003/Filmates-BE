@@ -20,25 +20,25 @@ public class MovieEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = &quot;id&quot;)
-<span class="fc" id="L23">    private Long id;</span>
+<span class="nc" id="L23">    private Long id;</span>
 
     //@NotBlank
-<span class="fc" id="L26">    private String title;</span>
+<span class="nc" id="L26">    private String title;</span>
 
     //@NotBlank
-<span class="fc" id="L29">    private Genre genre;</span>
+<span class="nc" id="L29">    private Genre genre;</span>
 
 <span class="fc" id="L31">    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)</span>
     @JoinTable(name = &quot;movie_actor&quot;,
             joinColumns = @JoinColumn(name = &quot;movie_id&quot;),
             inverseJoinColumns = @JoinColumn(name = &quot;actor_id&quot;))
-<span class="fc" id="L35">    private List&lt;ActorEntity&gt; actors = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L35">    private List&lt;ActorEntity&gt; actors = new ArrayList&lt;&gt;();</span>
 
     @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinTable(name = &quot;movie_hashtag&quot;,
             joinColumns = @JoinColumn(name = &quot;movie_id&quot;),
             inverseJoinColumns = @JoinColumn(name = &quot;hashtag_id&quot;))
-<span class="fc" id="L41">    private List&lt;HashtagEntity&gt; hashtags;</span>
+<span class="nc" id="L41">    private List&lt;HashtagEntity&gt; hashtags;</span>
 
 
 

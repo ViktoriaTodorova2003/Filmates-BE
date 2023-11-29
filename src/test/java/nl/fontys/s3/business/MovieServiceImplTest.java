@@ -25,6 +25,7 @@ import static org.mockito.Mockito.*;
 public class MovieServiceImplTest {
 
     private MovieRepository movieRepository;
+    private MovieConverter movieConverter;
     private MovieServiceImpl movieServiceImpl;
 
     private List<Actor> validActors;
@@ -45,7 +46,8 @@ public class MovieServiceImplTest {
     @BeforeEach
     public void setUp() {
         movieRepository = mock(MovieRepository.class);
-        movieServiceImpl = new MovieServiceImpl(movieRepository);
+        movieConverter = mock(MovieConverter.class);
+        movieServiceImpl = new MovieServiceImpl(movieRepository, movieConverter);
 
         validActors = new ArrayList<>();
         validActor = Actor.builder()
@@ -97,7 +99,7 @@ public class MovieServiceImplTest {
     public void read_getMovieByIdSuccessfully() {
         //arrange
         when(movieRepository.findById(validId)).thenReturn(Optional.of(exampleMovieEntity));
-        //when(movieConverter.convert(movieEntity)).thenReturn(exampleUser);
+        when(movieConverter.convert(exampleMovieEntity)).thenReturn(exampleMovie);
 
         //act
         Movie actualMovie = movieServiceImpl.getMovieById(validId);
@@ -111,7 +113,7 @@ public class MovieServiceImplTest {
     public void getAllMovies_ReturnsListOfMovies() {
         //arrange
         when(movieRepository.findAll()).thenReturn(movieEntities);
-        //when(movieConverter.convert(userEntity)).thenReturn(exampleUser);
+        when(movieConverter.convert(exampleMovieEntity)).thenReturn(exampleMovie);
 
         //act
         List<Movie> actualMovies = movieServiceImpl.getAllMovies();
@@ -126,6 +128,8 @@ public class MovieServiceImplTest {
     public void create_CreateMovieSuccessfully() {
         //arrange
         when(movieRepository.save(exampleMovieEntity)).thenReturn(exampleMovieEntity);
+        when(movieConverter.convert(exampleMovieEntity)).thenReturn(exampleMovie);
+        when(movieConverter.convert(exampleMovie)).thenReturn(exampleMovieEntity);
 
         //act
         Movie actualMovie = movieServiceImpl.saveMovie(exampleMovie);
@@ -136,6 +140,20 @@ public class MovieServiceImplTest {
         Assertions.assertEquals(exampleMovie.getTitle(), actualMovie.getTitle());
         Assertions.assertEquals(exampleMovie.getGenre(), actualMovie.getGenre());
         verify(movieRepository).save(exampleMovieEntity);
+        verify(movieConverter).convert(exampleMovieEntity);
+        verify(movieConverter).convert(exampleMovie);
     }
 
+    @Test
+    public void delete_DeleteMovieSuccessfully()
+    {
+        //arrange
+        Long movieIdToDelete = 1L;
+
+        //act
+        movieServiceImpl.deleteMovie(movieIdToDelete);
+
+        //assert
+        verify(movieRepository).deleteById(movieIdToDelete);
+    }
 }

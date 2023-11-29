@@ -8,13 +8,15 @@ import nl.fontys.s3.persistence.entity.ActorEntity;
 import nl.fontys.s3.persistence.entity.HashtagEntity;
 import nl.fontys.s3.persistence.entity.MovieEntity;
 import nl.fontys.s3.persistence.entity.UserEntity;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
 public class MovieConverter {
 
-    public static Movie convert(MovieEntity entity)
+    public Movie convert(MovieEntity entity)
     {
         List<Actor> domainActors = new ArrayList<>();
         List<Hashtag> domainHashtags = new ArrayList<>();
@@ -38,7 +40,7 @@ public class MovieConverter {
                 .build();
     }
 
-    public static MovieEntity convert(Movie movie)
+    public MovieEntity convert(Movie movie)
     {
         List<ActorEntity> actorEntities = new ArrayList<>();
         List<HashtagEntity> hashtagEntities = new ArrayList<>();

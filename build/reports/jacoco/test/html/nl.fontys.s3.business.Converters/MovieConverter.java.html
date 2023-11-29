@@ -8,58 +8,60 @@ import nl.fontys.s3.persistence.entity.ActorEntity;
 import nl.fontys.s3.persistence.entity.HashtagEntity;
 import nl.fontys.s3.persistence.entity.MovieEntity;
 import nl.fontys.s3.persistence.entity.UserEntity;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
-<span class="nc" id="L15">public class MovieConverter {</span>
+@Service
+<span class="fc" id="L17">public class MovieConverter {</span>
 
-    public static Movie convert(MovieEntity entity)
+    public Movie convert(MovieEntity entity)
     {
-<span class="fc" id="L19">        List&lt;Actor&gt; domainActors = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L20">        List&lt;Hashtag&gt; domainHashtags = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L21">        List&lt;Actor&gt; domainActors = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L22">        List&lt;Hashtag&gt; domainHashtags = new ArrayList&lt;&gt;();</span>
 
-<span class="fc bfc" id="L22" title="All 2 branches covered.">        for(ActorEntity actorEntity : entity.getActors())</span>
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        for(ActorEntity actorEntity : entity.getActors())</span>
         {
-<span class="fc" id="L24">            domainActors.add(ActorConverter.convert(actorEntity));</span>
-<span class="fc" id="L25">        }</span>
+<span class="nc" id="L26">            domainActors.add(ActorConverter.convert(actorEntity));</span>
+<span class="nc" id="L27">        }</span>
 
-<span class="fc bfc" id="L27" title="All 2 branches covered.">        for(HashtagEntity hashtagEntity : entity.getHashtags())</span>
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        for(HashtagEntity hashtagEntity : entity.getHashtags())</span>
         {
-<span class="fc" id="L29">            domainHashtags.add(HashtagConverter.convert(hashtagEntity));</span>
-<span class="fc" id="L30">        }</span>
+<span class="nc" id="L31">            domainHashtags.add(HashtagConverter.convert(hashtagEntity));</span>
+<span class="nc" id="L32">        }</span>
 
-<span class="fc" id="L32">        return Movie.builder()</span>
-<span class="fc" id="L33">                .id(entity.getId())</span>
-<span class="fc" id="L34">                .title(entity.getTitle())</span>
-<span class="fc" id="L35">                .genre(entity.getGenre())</span>
-<span class="fc" id="L36">                .actors(domainActors)</span>
-<span class="fc" id="L37">                .hashtags(domainHashtags)</span>
-<span class="fc" id="L38">                .build();</span>
+<span class="nc" id="L34">        return Movie.builder()</span>
+<span class="nc" id="L35">                .id(entity.getId())</span>
+<span class="nc" id="L36">                .title(entity.getTitle())</span>
+<span class="nc" id="L37">                .genre(entity.getGenre())</span>
+<span class="nc" id="L38">                .actors(domainActors)</span>
+<span class="nc" id="L39">                .hashtags(domainHashtags)</span>
+<span class="nc" id="L40">                .build();</span>
     }
 
-    public static MovieEntity convert(Movie movie)
+    public MovieEntity convert(Movie movie)
     {
-<span class="nc" id="L43">        List&lt;ActorEntity&gt; actorEntities = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L44">        List&lt;HashtagEntity&gt; hashtagEntities = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L45">        List&lt;ActorEntity&gt; actorEntities = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L46">        List&lt;HashtagEntity&gt; hashtagEntities = new ArrayList&lt;&gt;();</span>
 
-<span class="nc bnc" id="L46" title="All 2 branches missed.">        for(Actor actor : movie.getActors())</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        for(Actor actor : movie.getActors())</span>
         {
-<span class="nc" id="L48">            actorEntities.add(ActorConverter.convert(actor));</span>
-<span class="nc" id="L49">        }</span>
+<span class="nc" id="L50">            actorEntities.add(ActorConverter.convert(actor));</span>
+<span class="nc" id="L51">        }</span>
 
-<span class="nc bnc" id="L51" title="All 2 branches missed.">        for(Hashtag hashtag : movie.getHashtags())</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        for(Hashtag hashtag : movie.getHashtags())</span>
         {
-<span class="nc" id="L53">            hashtagEntities.add(HashtagConverter.convert(hashtag));</span>
-<span class="nc" id="L54">        }</span>
+<span class="nc" id="L55">            hashtagEntities.add(HashtagConverter.convert(hashtag));</span>
+<span class="nc" id="L56">        }</span>
 
-<span class="nc" id="L56">        return MovieEntity.builder()</span>
-<span class="nc" id="L57">                .id(movie.getId())</span>
-<span class="nc" id="L58">                .title(movie.getTitle())</span>
-<span class="nc" id="L59">                .genre(movie.getGenre())</span>
-<span class="nc" id="L60">                .actors(actorEntities)</span>
-<span class="nc" id="L61">                .hashtags(hashtagEntities)</span>
-<span class="nc" id="L62">                .build();</span>
+<span class="nc" id="L58">        return MovieEntity.builder()</span>
+<span class="nc" id="L59">                .id(movie.getId())</span>
+<span class="nc" id="L60">                .title(movie.getTitle())</span>
+<span class="nc" id="L61">                .genre(movie.getGenre())</span>
+<span class="nc" id="L62">                .actors(actorEntities)</span>
+<span class="nc" id="L63">                .hashtags(hashtagEntities)</span>
+<span class="nc" id="L64">                .build();</span>
     }
 
 
