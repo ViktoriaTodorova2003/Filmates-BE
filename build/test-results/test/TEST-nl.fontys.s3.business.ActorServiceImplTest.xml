@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.fontys.s3.business.ActorServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2023-11-29T19:04:06" hostname="DESKTOP-0E75QOC" time="0.309">
+<testsuite name="nl.fontys.s3.business.ActorServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2023-11-29T19:25:12" hostname="DESKTOP-0E75QOC" time="0.305">
   <properties/>
-  <testcase name="read_getActorByIdSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.287"/>
+  <testcase name="read_getActorByIdSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.279"/>
   <testcase name="delete_DeleteActorSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.002"/>
-  <testcase name="create_CreateActorSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.007"/>
+  <testcase name="create_CreateActorSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.009"/>
   <testcase name="getAllActors_ReturnsListOfActors()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

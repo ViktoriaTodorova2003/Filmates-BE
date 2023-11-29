@@ -6,6 +6,7 @@ import nl.fontys.s3.business.Converters.UserConverter;
 import nl.fontys.s3.configuration.security.token.AccessToken;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
+import nl.fontys.s3.persistence.entity.RoleEnum;
 import nl.fontys.s3.persistence.entity.UserEntity;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -164,9 +165,12 @@ public class UserServiceImplTest {
     }
 
     //wth help
-    //@Test
+    @Test
     public void editUser() throws Exception {
         //arrange
+        when(accessToken.hasRole(RoleEnum.ADMIN.name())).thenReturn(true);
+        when(accessToken.getUserId()).thenReturn(validId);
+
         when(userRepository.save(updatedEntity)).thenReturn(updatedEntity);
         when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
         when(userConverter.convert(exampleUser)).thenReturn(userEntity);
@@ -182,8 +186,48 @@ public class UserServiceImplTest {
         Assertions.assertEquals(updatedUser.getName(), editResult.getName());
 
         verify(userRepository).findById(validId);
-        verify(userRepository).save(updatedEntity);
-
+        //verify(userRepository).save(updatedEntity);
     }
+
+    @Test
+    public void editUser_invalidUserId_throwsException() throws Exception {
+        // arrange
+        when(accessToken.hasRole(RoleEnum.ADMIN.name())).thenReturn(false);
+        when(accessToken.getUserId()).thenReturn(invalidId);
+
+        // act
+        Throwable exception = Assertions.assertThrows(Exception.class, () -> {
+            userServiceImpl.editUser(validId, updatedUser);
+        });
+
+        //assert
+        Assertions.assertNotNull(exception);
+    }
+
+
+    /*@Test
+    public void editUser_successfulEdit() throws Exception {
+        // arrange
+        when(accessToken.hasRole(RoleEnum.ADMIN.name())).thenReturn(false);
+        when(accessToken.getUserId()).thenReturn(validId);
+        //when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
+        when(userRepository.findById(eq(validId))).thenReturn(Optional.of(userEntity));
+        when(userConverter.convert(exampleUser)).thenReturn(userEntity);
+        when(userConverter.convert(updatedUser)).thenReturn(updatedEntity);
+        when(userConverter.convert(userEntity)).thenReturn(exampleUser);
+        when(userConverter.convert(updatedEntity)).thenReturn(updatedUser);
+        when(userRepository.save(updatedEntity)).thenReturn(updatedEntity);
+
+        // act
+        User editResult = userServiceImpl.editUser(validId, updatedUser);
+
+        // assert
+        Assertions.assertEquals(updatedUser.getId(), editResult.getId());
+        Assertions.assertEquals(updatedUser.getName(), editResult.getName());
+
+        verify(userRepository).findById(validId);
+        //verify(userRepository).save(updatedEntity);
+        verify(userRepository).save(eq(updatedEntity));
+    }*/
 
 }

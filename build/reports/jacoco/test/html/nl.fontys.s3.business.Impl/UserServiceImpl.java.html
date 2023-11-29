@@ -84,18 +84,18 @@ public class UserServiceImpl implements UserService {
     @Override
     public User editUser(Long id, User user) throws Exception {
 
-<span class="nc bnc" id="L87" title="All 2 branches missed.">            if (!requestAccessToken.hasRole(RoleEnum.ADMIN.name())) {</span>
-<span class="nc bnc" id="L88" title="All 2 branches missed.">                if (!Objects.equals(requestAccessToken.getUserId(), id)) {</span>
-<span class="nc" id="L89">                    throw new Exception(&quot;STUDENT_ID_NOT_FROM_LOGGED_IN_USER&quot;);</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">            if (!requestAccessToken.hasRole(RoleEnum.ADMIN.name())) {</span>
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">                if (!Objects.equals(requestAccessToken.getUserId(), id)) {</span>
+<span class="fc" id="L89">                    throw new Exception(&quot;STUDENT_ID_NOT_FROM_LOGGED_IN_USER&quot;);</span>
                 }
             }
-<span class="nc" id="L92">            Optional&lt;UserEntity&gt; userEntityOptional = userRepository.findById(id);</span>
-<span class="nc" id="L93">            User editUser = userConverter.convert(userEntityOptional.get());</span>
-<span class="nc" id="L94">            editUser.setName(user.getName());</span>
-<span class="nc" id="L95">            UserEntity updatedUser = userConverter.convert(editUser);</span>
-<span class="nc" id="L96">            updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());</span>
-<span class="nc" id="L97">            userRepository.save(updatedUser);</span>
-<span class="nc" id="L98">            return editUser;</span>
+<span class="fc" id="L92">            Optional&lt;UserEntity&gt; userEntityOptional = userRepository.findById(id);</span>
+<span class="fc" id="L93">            User editUser = userConverter.convert(userEntityOptional.get());</span>
+<span class="fc" id="L94">            editUser.setName(user.getName());</span>
+<span class="fc" id="L95">            UserEntity updatedUser = userConverter.convert(editUser);</span>
+<span class="fc" id="L96">            updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());</span>
+<span class="fc" id="L97">            userRepository.save(updatedUser);</span>
+<span class="fc" id="L98">            return editUser;</span>
 
         }
     }
