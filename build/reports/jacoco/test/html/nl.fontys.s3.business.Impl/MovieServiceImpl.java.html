@@ -21,12 +21,12 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public List&lt;Movie&gt; getAllMovies()
     {
-<span class="nc" id="L24">        List&lt;Movie&gt; allMovies = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L25" title="All 2 branches missed.">        for (MovieEntity entity : movieRepository.findAll())</span>
+<span class="fc" id="L24">        List&lt;Movie&gt; allMovies = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        for (MovieEntity entity : movieRepository.findAll())</span>
         {
-<span class="nc" id="L27">            allMovies.add(MovieConverter.convert(entity));</span>
-<span class="nc" id="L28">        }</span>
-<span class="nc" id="L29">        return allMovies;</span>
+<span class="fc" id="L27">            allMovies.add(MovieConverter.convert(entity));</span>
+<span class="fc" id="L28">        }</span>
+<span class="fc" id="L29">        return allMovies;</span>
     }
 
     @Override

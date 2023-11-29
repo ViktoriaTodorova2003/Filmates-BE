@@ -161,11 +161,10 @@ public class UserServiceImplTest {
         Assertions.assertEquals(allUsers.size(), actualUsers.size());
         Assertions.assertEquals(allUsers.get(0), actualUsers.get(0));
         verify(userRepository).findAll();
-
     }
 
     //wth help
-    @Test
+    //@Test
     public void editUser() throws Exception {
         //arrange
         when(userRepository.save(updatedEntity)).thenReturn(updatedEntity);

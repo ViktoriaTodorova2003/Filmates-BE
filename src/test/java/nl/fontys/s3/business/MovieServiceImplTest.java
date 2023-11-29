@@ -39,6 +39,8 @@ public class MovieServiceImplTest {
     private List<ActorEntity> validActorEntities;
     private List<HashtagEntity> validHashtagEntities;
     private MovieEntity exampleMovieEntity;
+    private List<Movie> movies = new ArrayList<>();
+    private List<MovieEntity> movieEntities = new ArrayList<>();
 
     @BeforeEach
     public void setUp() {
@@ -86,6 +88,9 @@ public class MovieServiceImplTest {
                 .actors(validActorEntities)
                 .hashtags(validHashtagEntities)
                 .build();
+
+        movies.add(exampleMovie);
+        movieEntities.add(exampleMovieEntity);
     }
 
     @Test
@@ -100,6 +105,37 @@ public class MovieServiceImplTest {
         //assert
         Assertions.assertEquals(validId, actualMovie.getId());
         verify(movieRepository).findById(validId);
+    }
+
+    @Test
+    public void getAllMovies_ReturnsListOfMovies() {
+        //arrange
+        when(movieRepository.findAll()).thenReturn(movieEntities);
+        //when(movieConverter.convert(userEntity)).thenReturn(exampleUser);
+
+        //act
+        List<Movie> actualMovies = movieServiceImpl.getAllMovies();
+
+        //assert
+        Assertions.assertEquals(movies.size(), actualMovies.size());
+        Assertions.assertEquals(movies.get(0).getId(), actualMovies.get(0).getId());
+        verify(movieRepository).findAll();
+    }
+
+    @Test
+    public void create_CreateMovieSuccessfully() {
+        //arrange
+        when(movieRepository.save(exampleMovieEntity)).thenReturn(exampleMovieEntity);
+
+        //act
+        Movie actualMovie = movieServiceImpl.saveMovie(exampleMovie);
+
+        //assert
+        Assertions.assertEquals(validId, actualMovie.getId());
+        Assertions.assertEquals(exampleMovie.getId(), actualMovie.getId());
+        Assertions.assertEquals(exampleMovie.getTitle(), actualMovie.getTitle());
+        Assertions.assertEquals(exampleMovie.getGenre(), actualMovie.getGenre());
+        verify(movieRepository).save(exampleMovieEntity);
     }
 
 }
