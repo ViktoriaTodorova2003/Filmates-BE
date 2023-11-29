@@ -21,6 +21,7 @@ import java.util.List;
 public class MovieConverter {
 
     private ActorConverter actorConverter;
+    private HashtagConverter hashtagConverter;
 
     public Movie convert(MovieEntity entity)
     {
@@ -34,7 +35,7 @@ public class MovieConverter {
 
         for(HashtagEntity hashtagEntity : entity.getHashtags())
         {
-            domainHashtags.add(HashtagConverter.convert(hashtagEntity));
+            domainHashtags.add(hashtagConverter.convert(hashtagEntity));
         }
 
         return Movie.builder()
@@ -58,7 +59,7 @@ public class MovieConverter {
 
         for(Hashtag hashtag : movie.getHashtags())
         {
-            hashtagEntities.add(HashtagConverter.convert(hashtag));
+            hashtagEntities.add(hashtagConverter.convert(hashtag));
         }
 
         return MovieEntity.builder()

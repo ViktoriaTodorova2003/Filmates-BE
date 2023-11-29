@@ -14,6 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 public class HashtagServiceImpl implements HashtagService {
     private HashtagRepository hashtagRepository;
+    private HashtagConverter hashtagConverter;
 
     @Override
     public List<Hashtag> getAllHashtags()
@@ -21,7 +22,7 @@ public class HashtagServiceImpl implements HashtagService {
         List<Hashtag> allHashtags = new ArrayList<>();
         for (HashtagEntity entity : hashtagRepository.findAll())
         {
-            allHashtags.add(HashtagConverter.convert(entity));
+            allHashtags.add(hashtagConverter.convert(entity));
         }
         return allHashtags;
     }
@@ -29,13 +30,13 @@ public class HashtagServiceImpl implements HashtagService {
     @Override
     public Hashtag getHashtagById(Long id)
     {
-        return HashtagConverter.convert(hashtagRepository.findById(id).orElse(null));
+        return hashtagConverter.convert(hashtagRepository.findById(id).orElse(null));
     }
 
     @Override
     public Hashtag createHashtag(Hashtag hashtag)
     {
-        return HashtagConverter.convert(hashtagRepository.save(HashtagConverter.convert(hashtag)));
+        return hashtagConverter.convert(hashtagRepository.save(hashtagConverter.convert(hashtag)));
     }
 
     @Override
