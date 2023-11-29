@@ -1,5 +1,7 @@
 package nl.fontys.s3.business.Converters;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.domain.Hashtag;
 import nl.fontys.s3.domain.Movie;
@@ -14,7 +16,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@AllArgsConstructor
+@NoArgsConstructor
 public class MovieConverter {
+
+    private ActorConverter actorConverter;
 
     public Movie convert(MovieEntity entity)
     {
@@ -23,7 +29,7 @@ public class MovieConverter {
 
         for(ActorEntity actorEntity : entity.getActors())
         {
-            domainActors.add(ActorConverter.convert(actorEntity));
+            domainActors.add(actorConverter.convert(actorEntity));
         }
 
         for(HashtagEntity hashtagEntity : entity.getHashtags())
@@ -47,7 +53,7 @@ public class MovieConverter {
 
         for(Actor actor : movie.getActors())
         {
-            actorEntities.add(ActorConverter.convert(actor));
+            actorEntities.add(actorConverter.convert(actor));
         }
 
         for(Hashtag hashtag : movie.getHashtags())

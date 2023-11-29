@@ -15,6 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 public class ActorServiceImpl implements ActorService {
     private ActorRepository actorRepository;
+    private ActorConverter actorConverter;
 
     public List<Actor> getAllActors()
     {
@@ -22,7 +23,7 @@ public class ActorServiceImpl implements ActorService {
         List<Actor> allActors = new ArrayList<>();
         for (ActorEntity entity : actorRepository.findAll())
         {
-            allActors.add(ActorConverter.convert(entity));
+            allActors.add(actorConverter.convert(entity));
         }
         return allActors;
     }
@@ -30,12 +31,12 @@ public class ActorServiceImpl implements ActorService {
    public Actor getActorById(Long id)
    {
        //return actorRepositoryImpl.getActorById(id);
-       return ActorConverter.convert(actorRepository.findById(id).orElse(null));
+       return actorConverter.convert(actorRepository.findById(id).orElse(null));
    }
 
    public Actor createActor(Actor actor) {
         //return actorRepositoryImpl.createActor(actor);
-       return ActorConverter.convert(actorRepository.save(ActorConverter.convert(actor)));
+       return actorConverter.convert(actorRepository.save(actorConverter.convert(actor)));
    }
 
    public void deleteActorById(Long id)

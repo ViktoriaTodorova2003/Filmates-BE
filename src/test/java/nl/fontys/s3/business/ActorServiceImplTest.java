@@ -1,5 +1,6 @@
 package nl.fontys.s3.business;
 
+import nl.fontys.s3.business.Converters.ActorConverter;
 import nl.fontys.s3.business.Impl.ActorServiceImpl;
 import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.domain.User;
@@ -18,7 +19,8 @@ import static org.mockito.Mockito.*;
 public class ActorServiceImplTest {
 
     ActorRepository actorRepository = mock(ActorRepository.class);
-    ActorServiceImpl actorServiceImpl = new ActorServiceImpl(actorRepository);
+    ActorConverter actorConverter = mock(ActorConverter.class);
+    ActorServiceImpl actorServiceImpl = new ActorServiceImpl(actorRepository, actorConverter);
     private final Long validId = 1L;
     private final String validName = "Dove Cameron";
     private List<Actor> allActors = new ArrayList<>();
@@ -36,7 +38,7 @@ public class ActorServiceImplTest {
     public void read_getActorByIdSuccessfully() {
         //arrange
         when(actorRepository.findById(validId)).thenReturn(Optional.of(actorEntity));
-        //when(userConverter.convert(userEntity)).thenReturn(exampleUser);
+        when(actorConverter.convert(actorEntity)).thenReturn(exampleActor);
 
         //act
         Actor actualActor = actorServiceImpl.getActorById(validId);
@@ -53,7 +55,7 @@ public class ActorServiceImplTest {
         allActors.add(exampleActor);
         allActorEntities.add(actorEntity);
         when(actorRepository.findAll()).thenReturn(allActorEntities);
-        //when(userConverter.convert(userEntity)).thenReturn(exampleUser);
+        when(actorConverter.convert(actorEntity)).thenReturn(exampleActor);
 
         //act
         List<Actor> actualActors = actorServiceImpl.getAllActors();
@@ -69,8 +71,8 @@ public class ActorServiceImplTest {
     public void create_CreateActorSuccessfully() {
         //arrange
         when(actorRepository.save(actorEntity)).thenReturn(actorEntity);
-        /*when(userConverter.convert(exampleUser)).thenReturn(userEntity);
-        when(userConverter.convert(userEntity)).thenReturn(exampleUser);*/
+        when(actorConverter.convert(exampleActor)).thenReturn(actorEntity);
+        when(actorConverter.convert(actorEntity)).thenReturn(exampleActor);
 
         //act
         Actor actualActor = actorServiceImpl.createActor(exampleActor);
@@ -80,5 +82,18 @@ public class ActorServiceImplTest {
         Assertions.assertEquals(exampleActor.getId(), actualActor.getId());
         Assertions.assertEquals(exampleActor.getName(), actualActor.getName());
         verify(actorRepository).save(actorEntity);
+    }
+
+    @Test
+    public void delete_DeleteActorSuccessfully()
+    {
+        //arrange
+        Long actorIdToDelete = 1L;
+
+        //act
+        actorServiceImpl.deleteActorById(actorIdToDelete);
+
+        //assert
+        verify(actorRepository).deleteById(actorIdToDelete);
     }
 }
