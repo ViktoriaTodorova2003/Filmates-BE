@@ -3,26 +3,36 @@ package nl.fontys.s3.business;
 
 import nl.fontys.s3.business.Impl.UserServiceImpl;
 import nl.fontys.s3.business.Converters.UserConverter;
+import nl.fontys.s3.configuration.security.token.AccessToken;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.UserEntity;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static org.mockito.Mockito.*;
 
 
 public class UserServiceImplTest {
-    /*UserRepository userRepository = mock(UserRepository.class);
+    UserRepository userRepository = mock(UserRepository.class);
     UserConverter userConverter = mock(UserConverter.class);
-    UserServiceImpl userServiceImpl = new UserServiceImpl(userConverter, userRepository);
+    PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
+    AccessToken accessToken = mock(AccessToken.class);
+    UserServiceImpl userServiceImpl = new UserServiceImpl(userConverter, userRepository, passwordEncoder, accessToken);
     private final Long validId = 1L;
     private final Long invalidId = 99L;
     private final String validName = "Ana";
     private final String validUsername = "ana";
     private final String validPassword = "12345";
+
+    private List<User> allUsers = new ArrayList<>();
+    private List<UserEntity> allUserEntities = new ArrayList<>();
+
 
     private final UserEntity userEntity = UserEntity.builder()
             .id(validId)
@@ -36,6 +46,19 @@ public class UserServiceImplTest {
             .username(validUsername)
             .password(validPassword)
             .name(validName)
+            .build();
+
+    private final UserEntity updatedEntity = UserEntity.builder()
+            .id(userEntity.getId())
+            .username(userEntity.getUsername())
+            .password(userEntity.getPassword())
+            .name("Ana Smith")
+            .build();
+    private final User updatedUser = User.builder()
+            .id(userEntity.getId())
+            .username(userEntity.getUsername())
+            .password(userEntity.getPassword())
+            .name("Ana Smith")
             .build();
 
     @Test
@@ -73,14 +96,33 @@ public class UserServiceImplTest {
     }
 
     @Test
-    public void create_CreateUserSuccessfully() {
+    public void create_CreateClientSuccessfully() {
         //arrange
         when(userRepository.save(userEntity)).thenReturn(userEntity);
         when(userConverter.convert(exampleUser)).thenReturn(userEntity);
         when(userConverter.convert(userEntity)).thenReturn(exampleUser);
 
         //act
-        User actualUser = userServiceImpl.saveUser(exampleUser);
+        User actualUser = userServiceImpl.saveClient(exampleUser);
+
+        //assert
+        Assertions.assertEquals(validId, actualUser.getId());
+        Assertions.assertEquals(exampleUser.getId(), actualUser.getId());
+        Assertions.assertEquals(exampleUser.getUsername(), actualUser.getUsername());
+        Assertions.assertEquals(exampleUser.getPassword(), actualUser.getPassword());
+        Assertions.assertEquals(exampleUser.getName(), actualUser.getName());
+        verify(userRepository).save(userEntity);
+    }
+
+    @Test
+    public void create_CreateAdminSuccessfully() {
+        //arrange
+        when(userRepository.save(userEntity)).thenReturn(userEntity);
+        when(userConverter.convert(exampleUser)).thenReturn(userEntity);
+        when(userConverter.convert(userEntity)).thenReturn(exampleUser);
+
+        //act
+        User actualUser = userServiceImpl.saveAdmin(exampleUser);
 
         //assert
         Assertions.assertEquals(validId, actualUser.getId());
@@ -103,5 +145,46 @@ public class UserServiceImplTest {
         //assert
         verify(userRepository).deleteById(userIdToDelete);
     }
-*/
+
+    @Test
+    public void getAllUsers_ReturnsListOfUsers() {
+        //arrange
+        allUsers.add(exampleUser);
+        allUserEntities.add(userEntity);
+        when(userRepository.findAll()).thenReturn(allUserEntities);
+        when(userConverter.convert(userEntity)).thenReturn(exampleUser);
+        
+        //act
+        List<User> actualUsers = userServiceImpl.getAllUsers();
+        
+        //assert
+        Assertions.assertEquals(allUsers.size(), actualUsers.size());
+        Assertions.assertEquals(allUsers.get(0), actualUsers.get(0));
+        verify(userRepository).findAll();
+
+    }
+
+    //wth help
+    @Test
+    public void editUser() throws Exception {
+        //arrange
+        when(userRepository.save(updatedEntity)).thenReturn(updatedEntity);
+        when(userRepository.findById(validId)).thenReturn(Optional.of(userEntity));
+        when(userConverter.convert(exampleUser)).thenReturn(userEntity);
+        when(userConverter.convert(updatedUser)).thenReturn(updatedEntity);
+        when(userConverter.convert(userEntity)).thenReturn(exampleUser);
+        when(userConverter.convert(updatedEntity)).thenReturn(updatedUser);
+
+        //act
+        User editResult = userServiceImpl.editUser(validId, updatedUser);
+
+        //assert
+        Assertions.assertEquals(updatedUser.getId(), editResult.getId());
+        Assertions.assertEquals(updatedUser.getName(), editResult.getName());
+
+        verify(userRepository).findById(validId);
+        verify(userRepository).save(updatedEntity);
+
+    }
+
 }

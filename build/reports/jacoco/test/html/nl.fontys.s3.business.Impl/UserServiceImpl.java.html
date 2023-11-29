@@ -4,53 +4,71 @@ import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Converters.UserConverter;
 import nl.fontys.s3.business.Interfaces.UserService;
 
+import nl.fontys.s3.configuration.security.token.AccessToken;
 import nl.fontys.s3.domain.User;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
+import nl.fontys.s3.persistence.entity.RoleEntity;
+import nl.fontys.s3.persistence.entity.RoleEnum;
 import nl.fontys.s3.persistence.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
-<span class="fc" id="L18">@AllArgsConstructor</span>
+<span class="fc" id="L20">@AllArgsConstructor</span>
 public class UserServiceImpl implements UserService {
 
     private UserConverter userConverter;
     private UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private AccessToken requestAccessToken;
 
     @Override
-    public List&lt;User&gt; getAllUsers()
-    {
-<span class="nc" id="L27">        List&lt;User&gt; allUsers = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L28" title="All 2 branches missed.">        for (UserEntity entity : userRepository.findAll())</span>
-        {
-<span class="nc" id="L30">            allUsers.add(userConverter.convert(entity));</span>
-<span class="nc" id="L31">        }</span>
-<span class="nc" id="L32">        return allUsers;</span>
+    public List&lt;User&gt; getAllUsers() {
+<span class="fc" id="L30">        List&lt;User&gt; allUsers = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        for (UserEntity entity : userRepository.findAll()) {</span>
+<span class="fc" id="L32">            allUsers.add(userConverter.convert(entity));</span>
+<span class="fc" id="L33">        }</span>
+<span class="fc" id="L34">        return allUsers;</span>
     }
 
     @Override
-    public Optional&lt;User&gt; getUserById(Long id)
-    {
-<span class="fc" id="L38">        Optional&lt;UserEntity&gt; entity = userRepository.findById(id);</span>
-<span class="fc" id="L39">        return entity.map(userConverter::convert);</span>
+    public Optional&lt;User&gt; getUserById(Long id) {
+<span class="fc" id="L39">        Optional&lt;UserEntity&gt; entity = userRepository.findById(id);</span>
+<span class="fc" id="L40">        return entity.map(userConverter::convert);</span>
+    }
+
+    private User saveUser(User user, RoleEnum role) {
+<span class="fc" id="L44">        String encodedPassword = passwordEncoder.encode(user.getPassword());</span>
+<span class="fc" id="L45">        user.setPassword(encodedPassword);</span>
+
+<span class="fc" id="L47">        UserEntity userEntity = userConverter.convert(user);</span>
+
+<span class="fc" id="L49">        userEntity.setUserRoles(Set.of(</span>
+<span class="fc" id="L50">                RoleEntity.builder()</span>
+<span class="fc" id="L51">                        .user(userEntity)</span>
+<span class="fc" id="L52">                        .role(role)</span>
+<span class="fc" id="L53">                        .build()));</span>
+<span class="fc" id="L54">        return userConverter.convert(userRepository.save(userEntity));</span>
+    }
+
+    @Override
+    public User saveAdmin(User user) {
+<span class="fc" id="L59">        return saveUser(user, RoleEnum.ADMIN);</span>
     }
 
 
     @Override
-    public User saveUser(User user)
-    {
-<span class="fc" id="L46">        return userConverter.convert(userRepository.save(userConverter.convert(user)));</span>
+    public User saveClient(User user) {
+<span class="fc" id="L65">        return saveUser(user, RoleEnum.CLIENT);</span>
     }
 
     @Override
-    public void deleteUser(Long id)
-    {
-<span class="fc" id="L52">        userRepository.deleteById(id);</span>
-<span class="fc" id="L53">    }</span>
+    public void deleteUser(Long id) {
+<span class="fc" id="L70">        userRepository.deleteById(id);</span>
+<span class="fc" id="L71">    }</span>
 
     /*@Override
     public User editUser(User user, Long id)
@@ -63,16 +81,22 @@ public class UserServiceImpl implements UserService {
     }*/
 
 
-    /*@Override
-    public void editUser(Long id, CreateUserRequest request){
-        Optional&lt;UserEntity&gt; userEntityOptional = userRepository.findById(id);
-        if (userEntityOptional.isPresent()) {
-            UserEntity existingUser = userEntityOptional.get();
-            existingUser.setName(request.getName());
-            existingUser.setUsername(request.getUsername());
-            existingUser.setPassword(request.getPassword());
-            userRepository.save(existingUser);
+    @Override
+    public User editUser(Long id, User user) throws Exception {
+
+<span class="nc bnc" id="L87" title="All 2 branches missed.">            if (!requestAccessToken.hasRole(RoleEnum.ADMIN.name())) {</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">                if (!Objects.equals(requestAccessToken.getUserId(), id)) {</span>
+<span class="nc" id="L89">                    throw new Exception(&quot;STUDENT_ID_NOT_FROM_LOGGED_IN_USER&quot;);</span>
+                }
+            }
+<span class="nc" id="L92">            Optional&lt;UserEntity&gt; userEntityOptional = userRepository.findById(id);</span>
+<span class="nc" id="L93">            User editUser = userConverter.convert(userEntityOptional.get());</span>
+<span class="nc" id="L94">            editUser.setName(user.getName());</span>
+<span class="nc" id="L95">            UserEntity updatedUser = userConverter.convert(editUser);</span>
+<span class="nc" id="L96">            updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());</span>
+<span class="nc" id="L97">            userRepository.save(updatedUser);</span>
+<span class="nc" id="L98">            return editUser;</span>
+
         }
-    }*/
-}
+    }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

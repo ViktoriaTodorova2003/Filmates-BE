@@ -32,7 +32,7 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public Movie getMovieById(Long id)
     {
-<span class="nc" id="L35">        return MovieConverter.convert(movieRepository.findById(id).orElse(null));</span>
+<span class="fc" id="L35">        return MovieConverter.convert(movieRepository.findById(id).orElse(null));</span>
     }
 
     @Override

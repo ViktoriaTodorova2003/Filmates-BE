@@ -16,26 +16,26 @@ import java.util.List;
 
     public static Movie convert(MovieEntity entity)
     {
-<span class="nc" id="L19">        List&lt;Actor&gt; domainActors = new ArrayList&lt;&gt;();</span>
-<span class="nc" id="L20">        List&lt;Hashtag&gt; domainHashtags = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L19">        List&lt;Actor&gt; domainActors = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L20">        List&lt;Hashtag&gt; domainHashtags = new ArrayList&lt;&gt;();</span>
 
-<span class="nc bnc" id="L22" title="All 2 branches missed.">        for(ActorEntity actorEntity : entity.getActors())</span>
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        for(ActorEntity actorEntity : entity.getActors())</span>
         {
-<span class="nc" id="L24">            domainActors.add(ActorConverter.convert(actorEntity));</span>
-<span class="nc" id="L25">        }</span>
+<span class="fc" id="L24">            domainActors.add(ActorConverter.convert(actorEntity));</span>
+<span class="fc" id="L25">        }</span>
 
-<span class="nc bnc" id="L27" title="All 2 branches missed.">        for(HashtagEntity hashtagEntity : entity.getHashtags())</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        for(HashtagEntity hashtagEntity : entity.getHashtags())</span>
         {
-<span class="nc" id="L29">            domainHashtags.add(HashtagConverter.convert(hashtagEntity));</span>
-<span class="nc" id="L30">        }</span>
+<span class="fc" id="L29">            domainHashtags.add(HashtagConverter.convert(hashtagEntity));</span>
+<span class="fc" id="L30">        }</span>
 
-<span class="nc" id="L32">        return Movie.builder()</span>
-<span class="nc" id="L33">                .id(entity.getId())</span>
-<span class="nc" id="L34">                .title(entity.getTitle())</span>
-<span class="nc" id="L35">                .genre(entity.getGenre())</span>
-<span class="nc" id="L36">                .actors(domainActors)</span>
-<span class="nc" id="L37">                .hashtags(domainHashtags)</span>
-<span class="nc" id="L38">                .build();</span>
+<span class="fc" id="L32">        return Movie.builder()</span>
+<span class="fc" id="L33">                .id(entity.getId())</span>
+<span class="fc" id="L34">                .title(entity.getTitle())</span>
+<span class="fc" id="L35">                .genre(entity.getGenre())</span>
+<span class="fc" id="L36">                .actors(domainActors)</span>
+<span class="fc" id="L37">                .hashtags(domainHashtags)</span>
+<span class="fc" id="L38">                .build();</span>
     }
 
     public static MovieEntity convert(Movie movie)

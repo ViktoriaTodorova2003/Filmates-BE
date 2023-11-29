@@ -38,10 +38,12 @@ public class ActorController {
     }
 
     //TODO refactor this return and add GetAll()
+
+
     @GetMapping(&quot;{id}&quot;)
     public ActorResponse getActor(@PathVariable Long id)
     {
-<span class="nc" id="L44">        return ActorConverter.mapActorToResponse(actorService.getActorById(id));</span>
+<span class="nc" id="L46">        return ActorConverter.mapActorToResponse(actorService.getActorById(id));</span>
     }
 
     /*@PutMapping()

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MovieController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Filmates</a> &gt; <a href="index.source.html" class="el_package">nl.fontys.s3.controller</a> &gt; <span class="el_source">MovieController.java</span></div><h1>MovieController.java</h1><pre class="source lang-java linenums">package nl.fontys.s3.controller;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
 import nl.fontys.s3.controller.Converters.MovieConverter;
@@ -22,13 +23,13 @@ public class MovieController {
     private final MovieService movieService;
 
     @Autowired
-<span class="fc" id="L25">    public MovieController(MovieService movieService) { this.movieService = movieService; }</span>
+<span class="fc" id="L26">    public MovieController(MovieService movieService) { this.movieService = movieService; }</span>
 
     @GetMapping()
     public ResponseEntity&lt;GetAllMoviesResponse&gt; getAllMovies() {
         //return movieServiceOld.getAllMovies();
-<span class="nc" id="L30">        List&lt;MovieResponse&gt; response = MovieConverter.mapListMovietoResponse(movieService.getAllMovies());</span>
-<span class="nc" id="L31">        return ResponseEntity.ok(GetAllMoviesResponse.builder().allMovieResponses(response).build());</span>
+<span class="nc" id="L31">        List&lt;MovieResponse&gt; response = MovieConverter.mapListMovietoResponse(movieService.getAllMovies());</span>
+<span class="nc" id="L32">        return ResponseEntity.ok(GetAllMoviesResponse.builder().allMovieResponses(response).build());</span>
     }
 
     //TODO refactor searchbar
@@ -41,23 +42,24 @@ public class MovieController {
     public MovieResponse getMovie(@PathVariable(value = &quot;id&quot;) final Long id)
     {
         //return movieServiceOld.getMovie(id);
-<span class="nc" id="L44">        return MovieConverter.mapMovieToResponse(movieService.getMovieById(id));</span>
+<span class="nc" id="L45">        return MovieConverter.mapMovieToResponse(movieService.getMovieById(id));</span>
     }
 
+    @RolesAllowed({&quot;ADMIN&quot;})
     @DeleteMapping(&quot;{id}&quot;)
     public ResponseEntity&lt;Void&gt; deleteMovie(@PathVariable(value = &quot;id&quot;) final Long id)
     {
         //return movieServiceOld.deleteMovie(id);
-<span class="nc" id="L51">        movieService.deleteMovie(id);</span>
-<span class="nc" id="L52">        return ResponseEntity.noContent().build();</span>
+<span class="nc" id="L53">        movieService.deleteMovie(id);</span>
+<span class="nc" id="L54">        return ResponseEntity.noContent().build();</span>
     }
 
     @PostMapping()
     public ResponseEntity&lt;MovieResponse&gt; createMovie(@RequestBody @Valid MovieRequest request) {
         /*Movie createdMovie = movieServiceOld.createMovie(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);*/
-<span class="nc" id="L59">        Movie newMovie = movieService.saveMovie(MovieConverter.mapRequestToMovie(request));</span>
-<span class="nc" id="L60">        return ResponseEntity.status(HttpStatus.CREATED).body(MovieConverter.mapMovieToResponse(newMovie));</span>
+<span class="nc" id="L61">        Movie newMovie = movieService.saveMovie(MovieConverter.mapRequestToMovie(request));</span>
+<span class="nc" id="L62">        return ResponseEntity.status(HttpStatus.CREATED).body(MovieConverter.mapMovieToResponse(newMovie));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

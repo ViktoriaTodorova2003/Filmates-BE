@@ -5,33 +5,39 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.hibernate.validator.constraints.Length;
 
+import java.util.Set;
+
 @Entity
 @Table(name = &quot;application_user&quot;)
 @Getter
-<span class="nc" id="L11">@Setter</span>
-<span class="fc" id="L12">@AllArgsConstructor</span>
-<span class="fc" id="L13">@NoArgsConstructor</span>
-<span class="pc" id="L14">@Builder</span>
+<span class="pc" id="L13">@Setter</span>
+<span class="fc" id="L14">@AllArgsConstructor</span>
+<span class="fc" id="L15">@NoArgsConstructor</span>
+<span class="pc" id="L16">@Builder</span>
 public class UserEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = &quot;id&quot;)
-<span class="nc" id="L20">    private Long id;</span>
+<span class="fc" id="L22">    private Long id;</span>
 
     @NotBlank
     @Length(min = 2 ,max = 50)
     @Column(name = &quot;username&quot;)
-<span class="nc" id="L25">    private String username;</span>
+<span class="fc" id="L27">    private String username;</span>
 
     @NotBlank
-    @Length(min = 2 ,max = 50)
+    @Length(min = 2)
     @Column(name = &quot;password&quot;)
-<span class="nc" id="L30">    private String password;</span>
+<span class="fc" id="L32">    private String password;</span>
 
     @NotBlank
     @Length(min = 2 ,max = 50)
     @Column(name = &quot;name&quot;)
-<span class="nc" id="L35">    private String name;</span>
+<span class="nc" id="L37">    private String name;</span>
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = &quot;user_id&quot;)
+<span class="nc" id="L41">    private Set&lt;RoleEntity&gt; userRoles;</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
