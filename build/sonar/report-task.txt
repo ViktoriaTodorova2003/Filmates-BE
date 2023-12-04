@@ -2,5 +2,5 @@ projectKey=Filmates
 serverUrl=http://localhost:9000
 serverVersion=10.2.1.78527
 dashboardUrl=http://localhost:9000/dashboard?id=Filmates
-ceTaskId=AYwluvHAB5SYGL-e_cO2
-ceTaskUrl=http://localhost:9000/api/ce/task?id=AYwluvHAB5SYGL-e_cO2
+ceTaskId=AYw16XiQFa5ckAa6e7zz
+ceTaskUrl=http://localhost:9000/api/ce/task?id=AYw16XiQFa5ckAa6e7zz

@@ -24,7 +24,7 @@ public class AccessTokenImpl implements AccessToken {
     }
 
     @Override
-    public boolean hasRole(String roleName) {
+    public boolean hasRole(RoleEnum roleName) {
         return this.roles.contains(roleName);
     }
 

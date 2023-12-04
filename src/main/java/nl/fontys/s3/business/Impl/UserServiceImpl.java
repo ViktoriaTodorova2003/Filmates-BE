@@ -84,7 +84,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User editUser(Long id, User user) throws Exception {
 
-            if (!requestAccessToken.hasRole(RoleEnum.ADMIN.name())) {
+            if (!requestAccessToken.hasRole(RoleEnum.ADMIN)) {
                 if (!Objects.equals(requestAccessToken.getUserId(), id)) {
                     throw new Exception("STUDENT_ID_NOT_FROM_LOGGED_IN_USER");
                 }

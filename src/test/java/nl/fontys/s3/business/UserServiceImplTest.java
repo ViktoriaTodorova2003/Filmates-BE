@@ -168,7 +168,7 @@ public class UserServiceImplTest {
     @Test
     public void editUser() throws Exception {
         //arrange
-        when(accessToken.hasRole(RoleEnum.ADMIN.name())).thenReturn(true);
+        when(accessToken.hasRole(RoleEnum.ADMIN)).thenReturn(true);
         when(accessToken.getUserId()).thenReturn(validId);
 
         when(userRepository.save(updatedEntity)).thenReturn(updatedEntity);
@@ -192,7 +192,7 @@ public class UserServiceImplTest {
     @Test
     public void editUser_invalidUserId_throwsException() throws Exception {
         // arrange
-        when(accessToken.hasRole(RoleEnum.ADMIN.name())).thenReturn(false);
+        when(accessToken.hasRole(RoleEnum.ADMIN)).thenReturn(false);
         when(accessToken.getUserId()).thenReturn(invalidId);
 
         // act

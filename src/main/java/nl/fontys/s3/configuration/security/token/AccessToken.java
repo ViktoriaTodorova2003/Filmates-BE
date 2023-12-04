@@ -11,5 +11,5 @@ public interface AccessToken {
 
     Set<RoleEnum> getRoles();
 
-    boolean hasRole(String roleName);
+    boolean hasRole(RoleEnum roleName);
 }
