@@ -39,7 +39,7 @@ public class UserController {
         return ResponseEntity.ok(GetAllUsersResponse.builder().allUserResponses(response).build());
     }
 
-    @RolesAllowed({"ROLE_CLIENT", "ROLE_ADMIN"})
+    @RolesAllowed({"CLIENT", "ADMIN"})
     @GetMapping("{id}")
     public ResponseEntity<UserResponse> getUser(@PathVariable(value = "id") final Long id)
     {
@@ -61,7 +61,7 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
-        User newUser = userService.saveAdmin(userConverterController.mapRequestToUser(request));
+        User newUser = userService.saveClient(userConverterController.mapRequestToUser(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(userConverterController.mapUserToResponse(newUser));
     }
 

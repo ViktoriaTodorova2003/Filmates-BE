@@ -10,6 +10,7 @@ import nl.fontys.s3.persistence.entity.ActorEntity;
 import nl.fontys.s3.persistence.entity.HashtagEntity;
 import nl.fontys.s3.persistence.entity.MovieEntity;
 import nl.fontys.s3.persistence.entity.UserEntity;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -20,7 +21,9 @@ import java.util.List;
 @NoArgsConstructor
 public class MovieConverter {
 
+    @Autowired
     private ActorConverter actorConverter;
+    @Autowired
     private HashtagConverter hashtagConverter;
 
     public Movie convert(MovieEntity entity)

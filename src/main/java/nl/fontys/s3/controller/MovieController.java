@@ -25,6 +25,7 @@ public class MovieController {
     @Autowired
     public MovieController(MovieService movieService) { this.movieService = movieService; }
 
+    @RolesAllowed({"CLIENT", "ADMIN"})
     @GetMapping()
     public ResponseEntity<GetAllMoviesResponse> getAllMovies() {
         //return movieServiceOld.getAllMovies();

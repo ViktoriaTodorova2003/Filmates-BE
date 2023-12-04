@@ -1,4 +1,5 @@
 package nl.fontys.s3.configuration.security.auth;
+import nl.fontys.s3.business.Converters.ActorConverter;
 import nl.fontys.s3.configuration.security.token.AccessToken;
 import nl.fontys.s3.configuration.security.token.AccessTokenDecoder;
 import jakarta.servlet.FilterChain;
