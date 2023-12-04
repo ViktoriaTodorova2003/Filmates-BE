@@ -13,14 +13,18 @@
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/controller/UserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/controller/UserController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/sonar/report-task.txt" beforeDir="false" afterPath="$PROJECT_DIR$/build/sonar/report-task.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/HashtagConverter.class.uniqueId3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/HashtagServiceImpl.class.uniqueId1" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/business/Impl/MovieServiceImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/business/Impl/MovieServiceImpl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/business/Interfaces/MovieService.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/business/Interfaces/MovieService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/controller/MovieController.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/controller/MovieController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/persistence/Interfaces/MovieRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/main/nl/fontys/s3/persistence/Interfaces/MovieRepository.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/MovieConverter.class.uniqueId0" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/MovieServiceImpl.class.uniqueId2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/compileTransaction/stash-dir/MovieServiceImpl.class.uniqueId1" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Interfaces/MovieService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Interfaces/MovieService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/MovieController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/MovieController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Movie/GetAllMoviesResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/RequestsAndResponses/Movie/GetMoviesResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Interfaces/MovieRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/persistence/Interfaces/MovieRepository.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -312,6 +316,9 @@
       <workItem from="1701344940843" duration="2180000" />
       <workItem from="1701418329657" duration="1397000" />
       <workItem from="1701439889723" duration="789000" />
+      <workItem from="1701679867837" duration="2636000" />
+      <workItem from="1701700090908" duration="1369000" />
+      <workItem from="1701702433414" duration="1387000" />
     </task>
     <servers />
   </component>

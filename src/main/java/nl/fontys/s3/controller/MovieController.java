@@ -4,7 +4,7 @@ import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
 import nl.fontys.s3.controller.Converters.MovieConverter;
-import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetAllMoviesResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetMoviesResponse;
 import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieResponse;
 import nl.fontys.s3.domain.Movie;
@@ -27,17 +27,19 @@ public class MovieController {
 
     @RolesAllowed({"CLIENT", "ADMIN"})
     @GetMapping()
-    public ResponseEntity<GetAllMoviesResponse> getAllMovies() {
+    public ResponseEntity<GetMoviesResponse> getAllMovies() {
         //return movieServiceOld.getAllMovies();
         List<MovieResponse> response = MovieConverter.mapListMovietoResponse(movieService.getAllMovies());
-        return ResponseEntity.ok(GetAllMoviesResponse.builder().allMovieResponses(response).build());
+        return ResponseEntity.ok(GetMoviesResponse.builder().allMovieResponses(response).build());
     }
 
     //TODO refactor searchbar
-    /*@GetMapping("/search")
-    public List<Movie> searchBar(@RequestParam("input") String input) {
-        return movieServiceOld.searchBar(input);
-    }*/
+    @RolesAllowed({"CLIENT", "ADMIN"})
+    @GetMapping("/search")
+    public ResponseEntity<GetMoviesResponse> searchBar(@RequestParam("input") String input) {
+        List<MovieResponse> response = MovieConverter.mapListMovietoResponse(movieService.searchMovie(input));
+        return ResponseEntity.ok(GetMoviesResponse.builder().allMovieResponses(response).build());
+    }
 
     @GetMapping("{id}")
     public MovieResponse getMovie(@PathVariable(value = "id") final Long id)

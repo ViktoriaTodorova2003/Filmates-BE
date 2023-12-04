@@ -6,6 +6,8 @@ import java.util.List;
 
 public interface MovieService {
     //@Override
+    List<Movie> searchMovie(String input);
+
     List<Movie> getAllMovies();
 
     Movie getMovieById(Long id);

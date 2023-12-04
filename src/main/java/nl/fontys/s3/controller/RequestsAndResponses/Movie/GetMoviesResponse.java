@@ -11,6 +11,6 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class GetAllMoviesResponse {
+public class GetMoviesResponse {
     private List<MovieResponse> allMovieResponses;
 }

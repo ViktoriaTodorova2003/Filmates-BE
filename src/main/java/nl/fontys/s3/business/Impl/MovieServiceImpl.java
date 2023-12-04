@@ -46,4 +46,16 @@ public class MovieServiceImpl implements MovieService {
     {
         movieRepository.deleteById(id);
     }
+
+    @Override
+    public List<Movie> searchMovie(String input) {
+        List<Movie> searchResults = new ArrayList<>();
+
+        // You can customize the search logic based on your requirements
+        for (MovieEntity entity : movieRepository.findByTitleContainingIgnoreCase(input)) {
+            searchResults.add(movieConverter.convert(entity));
+        }
+
+        return searchResults;
+    }
 }
