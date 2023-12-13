@@ -57,6 +57,7 @@ public class MovieController {
         return ResponseEntity.noContent().build();
     }
 
+    @RolesAllowed({"CLIENT", "ADMIN"})
     @PostMapping()
     public ResponseEntity<MovieResponse> createMovie(@RequestBody @Valid MovieRequest request) {
         /*Movie createdMovie = movieServiceOld.createMovie(request);

@@ -84,7 +84,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public User editUser(Long id, User user) throws Exception {
 
-<span class="fc bfc" id="L87" title="All 2 branches covered.">            if (!requestAccessToken.hasRole(RoleEnum.ADMIN.name())) {</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">            if (!requestAccessToken.hasRole(RoleEnum.ADMIN)) {</span>
 <span class="pc bpc" id="L88" title="1 of 2 branches missed.">                if (!Objects.equals(requestAccessToken.getUserId(), id)) {</span>
 <span class="fc" id="L89">                    throw new Exception(&quot;STUDENT_ID_NOT_FROM_LOGGED_IN_USER&quot;);</span>
                 }

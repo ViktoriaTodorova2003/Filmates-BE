@@ -46,5 +46,17 @@ public class MovieServiceImpl implements MovieService {
     {
 <span class="fc" id="L47">        movieRepository.deleteById(id);</span>
 <span class="fc" id="L48">    }</span>
+
+    @Override
+    public List&lt;Movie&gt; searchMovie(String input) {
+<span class="nc" id="L52">        List&lt;Movie&gt; searchResults = new ArrayList&lt;&gt;();</span>
+
+        // You can customize the search logic based on your requirements
+<span class="nc bnc" id="L55" title="All 2 branches missed.">        for (MovieEntity entity : movieRepository.findByTitleContainingIgnoreCase(input)) {</span>
+<span class="nc" id="L56">            searchResults.add(movieConverter.convert(entity));</span>
+<span class="nc" id="L57">        }</span>
+
+<span class="nc" id="L59">        return searchResults;</span>
+    }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -81,6 +81,7 @@ public class UserController {
             User updatedUser = userService.editUser(id, userConverterController.mapRequestToUser(request, id));
             return ResponseEntity.status(HttpStatus.CREATED).body(userConverterController.mapUserToResponse(updatedUser));
         } catch(Exception e){
+            System.out.println(e.toString());
             return (ResponseEntity<UserResponse>) ResponseEntity.status(HttpStatus.FORBIDDEN);
         }
 

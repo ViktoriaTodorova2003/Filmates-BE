@@ -37,6 +37,7 @@ public class UserEntity {
     private String name;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    //@OneToMany(cascade = CascadeType.ALL, mappedBy = "user", orphanRemoval = true)
     @JoinColumn(name = "user_id")
     private Set<RoleEntity> userRoles;
 }

@@ -1,5 +1,6 @@
 package nl.fontys.s3.business.Impl;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Converters.UserConverter;
 import nl.fontys.s3.business.Interfaces.UserService;
@@ -65,7 +66,9 @@ public class UserServiceImpl implements UserService {
         return saveUser(user, RoleEnum.CLIENT);
     }
 
+
     @Override
+    //@Transactional
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }

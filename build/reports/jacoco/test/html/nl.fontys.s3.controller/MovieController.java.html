@@ -4,7 +4,7 @@ import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
 import nl.fontys.s3.controller.Converters.MovieConverter;
-import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetAllMoviesResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetMoviesResponse;
 import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieResponse;
 import nl.fontys.s3.domain.Movie;
@@ -25,24 +25,27 @@ public class MovieController {
     @Autowired
 <span class="fc" id="L26">    public MovieController(MovieService movieService) { this.movieService = movieService; }</span>
 
+    @RolesAllowed({&quot;CLIENT&quot;, &quot;ADMIN&quot;})
     @GetMapping()
-    public ResponseEntity&lt;GetAllMoviesResponse&gt; getAllMovies() {
+    public ResponseEntity&lt;GetMoviesResponse&gt; getAllMovies() {
         //return movieServiceOld.getAllMovies();
-<span class="nc" id="L31">        List&lt;MovieResponse&gt; response = MovieConverter.mapListMovietoResponse(movieService.getAllMovies());</span>
-<span class="nc" id="L32">        return ResponseEntity.ok(GetAllMoviesResponse.builder().allMovieResponses(response).build());</span>
+<span class="nc" id="L32">        List&lt;MovieResponse&gt; response = MovieConverter.mapListMovietoResponse(movieService.getAllMovies());</span>
+<span class="nc" id="L33">        return ResponseEntity.ok(GetMoviesResponse.builder().allMovieResponses(response).build());</span>
     }
 
     //TODO refactor searchbar
-    /*@GetMapping(&quot;/search&quot;)
-    public List&lt;Movie&gt; searchBar(@RequestParam(&quot;input&quot;) String input) {
-        return movieServiceOld.searchBar(input);
-    }*/
+    @RolesAllowed({&quot;CLIENT&quot;, &quot;ADMIN&quot;})
+    @GetMapping(&quot;/search&quot;)
+    public ResponseEntity&lt;GetMoviesResponse&gt; searchBar(@RequestParam(&quot;input&quot;) String input) {
+<span class="nc" id="L40">        List&lt;MovieResponse&gt; response = MovieConverter.mapListMovietoResponse(movieService.searchMovie(input));</span>
+<span class="nc" id="L41">        return ResponseEntity.ok(GetMoviesResponse.builder().allMovieResponses(response).build());</span>
+    }
 
     @GetMapping(&quot;{id}&quot;)
     public MovieResponse getMovie(@PathVariable(value = &quot;id&quot;) final Long id)
     {
         //return movieServiceOld.getMovie(id);
-<span class="nc" id="L45">        return MovieConverter.mapMovieToResponse(movieService.getMovieById(id));</span>
+<span class="nc" id="L48">        return MovieConverter.mapMovieToResponse(movieService.getMovieById(id));</span>
     }
 
     @RolesAllowed({&quot;ADMIN&quot;})
@@ -50,16 +53,16 @@ public class MovieController {
     public ResponseEntity&lt;Void&gt; deleteMovie(@PathVariable(value = &quot;id&quot;) final Long id)
     {
         //return movieServiceOld.deleteMovie(id);
-<span class="nc" id="L53">        movieService.deleteMovie(id);</span>
-<span class="nc" id="L54">        return ResponseEntity.noContent().build();</span>
+<span class="nc" id="L56">        movieService.deleteMovie(id);</span>
+<span class="nc" id="L57">        return ResponseEntity.noContent().build();</span>
     }
 
     @PostMapping()
     public ResponseEntity&lt;MovieResponse&gt; createMovie(@RequestBody @Valid MovieRequest request) {
         /*Movie createdMovie = movieServiceOld.createMovie(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);*/
-<span class="nc" id="L61">        Movie newMovie = movieService.saveMovie(MovieConverter.mapRequestToMovie(request));</span>
-<span class="nc" id="L62">        return ResponseEntity.status(HttpStatus.CREATED).body(MovieConverter.mapMovieToResponse(newMovie));</span>
+<span class="nc" id="L64">        Movie newMovie = movieService.saveMovie(MovieConverter.mapRequestToMovie(request));</span>
+<span class="nc" id="L65">        return ResponseEntity.status(HttpStatus.CREATED).body(MovieConverter.mapMovieToResponse(newMovie));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

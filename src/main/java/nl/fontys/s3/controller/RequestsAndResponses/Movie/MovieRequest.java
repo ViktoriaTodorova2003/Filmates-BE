@@ -18,7 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MovieRequest {
-    @NotNull
+
     private Long id;
     @NotBlank
     private String title;
