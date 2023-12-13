@@ -1,12 +1,15 @@
 package nl.fontys.s3.business.Impl;
 
-import jakarta.transaction.Transactional;
+//import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.AllArgsConstructor;
 import nl.fontys.s3.business.Converters.UserConverter;
+import nl.fontys.s3.business.Interfaces.RoleService;
 import nl.fontys.s3.business.Interfaces.UserService;
 
 import nl.fontys.s3.configuration.security.token.AccessToken;
 import nl.fontys.s3.domain.User;
+import nl.fontys.s3.persistence.Interfaces.RoleRepository;
 import nl.fontys.s3.persistence.Interfaces.UserRepository;
 import nl.fontys.s3.persistence.entity.RoleEntity;
 import nl.fontys.s3.persistence.entity.RoleEnum;
@@ -23,6 +26,7 @@ public class UserServiceImpl implements UserService {
 
     private UserConverter userConverter;
     private UserRepository userRepository;
+    private RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private AccessToken requestAccessToken;
 
@@ -68,8 +72,9 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    //@Transactional
+    @Transactional
     public void deleteUser(Long id) {
+        roleRepository.deleteByUserId(id);
         userRepository.deleteById(id);
     }
 
