@@ -9,8 +9,9 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                /*.allowedOrigins("*")*/
+                //.allowedOrigins("*");
                 .allowedOrigins("http://localhost:5173") // Adjust the origin to match your React app's URL
                 .allowedMethods("GET", "POST", "PUT", "DELETE");
+
     }
 }

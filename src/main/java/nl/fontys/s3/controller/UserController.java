@@ -59,6 +59,7 @@ public class UserController {
     }*/
 
 
+
     @PostMapping
     public ResponseEntity<UserResponse> createUser(@RequestBody @Valid UserRequest request) {
         User newUser = userService.saveClient(userConverterController.mapRequestToUser(request));
@@ -66,6 +67,7 @@ public class UserController {
     }
 
     @RolesAllowed({"CLIENT", "ADMIN"})
+    @CrossOrigin(origins = "http://localhost:5173", methods = {RequestMethod.DELETE, RequestMethod.OPTIONS})
     @DeleteMapping("{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id)
     {
