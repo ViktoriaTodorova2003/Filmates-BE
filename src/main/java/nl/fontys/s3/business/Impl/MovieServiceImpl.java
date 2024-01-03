@@ -78,4 +78,14 @@ public class MovieServiceImpl implements MovieService {
 
         return searchResults;
     }
+
+    @Override
+    public List<Movie> getMostPopularMovies() {
+        List<Movie> mostPopularMovies = new ArrayList<>();
+        for (Long id : movieRepository.findPopularMoviesIds(actorRepository.findMostPopularActorsIds())) {
+            Movie newMovie = movieConverter.convert(movieRepository.findById(id).get());
+            mostPopularMovies.add(newMovie);
+        }
+        return mostPopularMovies;
+    }
 }

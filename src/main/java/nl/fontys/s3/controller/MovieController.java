@@ -3,7 +3,10 @@ package nl.fontys.s3.controller;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.MovieService;
+import nl.fontys.s3.controller.Converters.ActorConverter;
 import nl.fontys.s3.controller.Converters.MovieConverter;
+import nl.fontys.s3.controller.RequestsAndResponses.Actor.ActorResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Actor.PopularActorsResponse;
 import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetMoviesResponse;
 import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieResponse;
@@ -64,5 +67,15 @@ public class MovieController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdMovie);*/
         Movie newMovie = movieService.saveMovie(MovieConverter.mapRequestToMovie(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(MovieConverter.mapMovieToResponse(newMovie));
+    }
+
+    @GetMapping("/popular")
+    public  ResponseEntity<GetMoviesResponse> getMostPopularMovies()
+    {
+        List<MovieResponse> response = MovieConverter.mapListMovietoResponse(movieService.getMostPopularMovies());
+        GetMoviesResponse popularMoviesResponse = GetMoviesResponse.builder()
+                .allMovieResponses(response)
+                .build();
+        return ResponseEntity.ok(popularMoviesResponse);
     }
 }

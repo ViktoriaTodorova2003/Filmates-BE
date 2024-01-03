@@ -53,7 +53,6 @@ public class ActorController {
         return ActorConverter.mapActorToResponse(actorService.getActorById(id));
     }
 
-    //TODO finish
     @GetMapping("/popular")
     public  ResponseEntity<PopularActorsResponse> getMostPopularActors()
     {

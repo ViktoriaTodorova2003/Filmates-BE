@@ -15,4 +15,6 @@ public interface MovieService {
     Movie saveMovie(Movie movie);
 
     void deleteMovie(Long id);
+
+    List<Movie> getMostPopularMovies();
 }
