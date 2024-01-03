@@ -14,5 +14,6 @@ public interface ActorService {
     public Actor getActorById(Long id);
     public Actor createActor(Actor actor);
     public void deleteActorById(Long id);
+    List<Actor> getMostPopularActors();
     //public Actor updateActor(Actor updatedActor, Long id);
 }

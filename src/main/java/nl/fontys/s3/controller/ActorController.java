@@ -4,17 +4,24 @@ package nl.fontys.s3.controller;
 import jakarta.validation.Valid;
 import nl.fontys.s3.business.Interfaces.ActorService;
 import nl.fontys.s3.controller.Converters.ActorConverter;
+import nl.fontys.s3.controller.Converters.MovieConverter;
 import nl.fontys.s3.controller.RequestsAndResponses.Actor.ActorRequest;
 import nl.fontys.s3.controller.RequestsAndResponses.Actor.ActorResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Actor.PopularActorsResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.GetMoviesResponse;
+import nl.fontys.s3.controller.RequestsAndResponses.Movie.MovieResponse;
 import nl.fontys.s3.domain.Actor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/actor")
 public class ActorController {
+
 
     private ActorService actorService;
     @Autowired
@@ -45,6 +52,18 @@ public class ActorController {
     {
         return ActorConverter.mapActorToResponse(actorService.getActorById(id));
     }
+
+    //TODO finish
+    @GetMapping("/popular")
+    public  ResponseEntity<PopularActorsResponse> getMostPopularActors()
+    {
+        List<ActorResponse> response = ActorConverter.mapListActorToResponse(actorService.getMostPopularActors());
+        PopularActorsResponse popularActorsResponse = PopularActorsResponse.builder()
+                .allPopularActorsResponse(response)
+                .build();
+        return ResponseEntity.ok(popularActorsResponse);
+    }
+
 
     /*@PutMapping()
     public ResponseEntity<ActorResponse> updateActor(@RequestBody @Valid CreateActorRequest request, @PathVariable Long id)

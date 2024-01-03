@@ -45,6 +45,23 @@ public class ActorServiceImpl implements ActorService {
        actorRepository.deleteById(id);
    }
 
+   public List<Actor> getMostPopularActors()
+   {
+       List<Actor> mostPopularActors = new ArrayList<>();
+       for (Long id : actorRepository.findMostPopularActorsIds())
+       {
+           Actor newActor = actorConverter.convert(actorRepository.findById(id).get());
+           mostPopularActors.add(newActor);
+       }
+       return mostPopularActors;
+       /*List<Actor> mostPopularActors = new ArrayList<>();
+       for (ActorEntity actorEntity : actorRepository.findMostPopularActors())
+       {
+           mostPopularActors.add(actorConverter.convert(actorEntity));
+       }
+       return mostPopularActors;*/
+   }
+
    /*public Actor updateActor(Actor updatedActor, Long id)
    {
        Actor actor = actorRepository.findById(id).orElse();
