@@ -2,22 +2,28 @@ package nl.fontys.s3.business.Impl;
 
 
 import lombok.AllArgsConstructor;
+import nl.fontys.s3.business.Converters.ActorConverter;
 import nl.fontys.s3.business.Converters.MovieConverter;
 import nl.fontys.s3.business.Interfaces.MovieService;
+import nl.fontys.s3.domain.Actor;
 import nl.fontys.s3.domain.Movie;
+import nl.fontys.s3.persistence.Interfaces.ActorRepository;
 import nl.fontys.s3.persistence.Interfaces.MovieRepository;
 import nl.fontys.s3.persistence.entity.MovieEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
 public class MovieServiceImpl implements MovieService {
 
     private MovieRepository movieRepository;
+    private ActorRepository actorRepository;
     private MovieConverter movieConverter;
+    private ActorConverter actorConverter;
     //@Override
     @Override
     public List<Movie> getAllMovies()
@@ -38,6 +44,19 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public Movie saveMovie(Movie movie) {
+
+        List<Actor> newMovieActors = movie.getActors();
+
+        for (int i = 0; i < newMovieActors.size(); i++) {
+            Actor actor = newMovieActors.get(i);
+            Actor retrievedActor = actorConverter.convert(actorRepository.findByName(actor.getName()));
+
+            if (retrievedActor != null) {
+                // Replace the specific actor in newMovieActors with retrievedActor
+                //newMovieActors.set(i, retrievedActor);
+                movie.getActors().set(i, retrievedActor);
+            }
+        }
 
         return movieConverter.convert(movieRepository.save(movieConverter.convert(movie)));
     }

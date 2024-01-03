@@ -7,4 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface ActorRepository extends JpaRepository<ActorEntity, Long>
 {
     boolean existsById(Long id);
+
+    ActorEntity findByName (String name);
 }
