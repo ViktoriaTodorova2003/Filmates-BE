@@ -76,7 +76,7 @@ public class UserController {
     }
 
     @RolesAllowed({"CLIENT", "ADMIN"})
-    @CrossOrigin(origins = "http://localhost:5173", methods = {RequestMethod.POST, RequestMethod.OPTIONS})
+    @CrossOrigin(origins = "http://localhost:5173", methods = {RequestMethod.PUT, RequestMethod.OPTIONS})
     @PutMapping("{id}")
     public ResponseEntity<UserResponse> updateUser(@RequestBody @Valid UpdateUserRequest request, @PathVariable Long id)
     {
