@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-<span class="fc" id="L15">@AllArgsConstructor</span>
+<span class="nc" id="L15">@AllArgsConstructor</span>
 public class ActorServiceImpl implements ActorService {
     private ActorRepository actorRepository;
     private ActorConverter actorConverter;
@@ -20,30 +20,30 @@ public class ActorServiceImpl implements ActorService {
     public List&lt;Actor&gt; getAllActors()
     {
        //return actorRepositoryImpl.getAllActors();
-<span class="fc" id="L23">        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L24" title="All 2 branches covered.">        for (ActorEntity entity : actorRepository.findAll())</span>
+<span class="nc" id="L23">        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        for (ActorEntity entity : actorRepository.findAll())</span>
         {
-<span class="fc" id="L26">            allActors.add(actorConverter.convert(entity));</span>
-<span class="fc" id="L27">        }</span>
-<span class="fc" id="L28">        return allActors;</span>
+<span class="nc" id="L26">            allActors.add(actorConverter.convert(entity));</span>
+<span class="nc" id="L27">        }</span>
+<span class="nc" id="L28">        return allActors;</span>
     }
 
    public Actor getActorById(Long id)
    {
        //return actorRepositoryImpl.getActorById(id);
-<span class="fc" id="L34">       return actorConverter.convert(actorRepository.findById(id).orElse(null));</span>
+<span class="nc" id="L34">       return actorConverter.convert(actorRepository.findById(id).orElse(null));</span>
    }
 
    public Actor createActor(Actor actor) {
         //return actorRepositoryImpl.createActor(actor);
-<span class="fc" id="L39">       return actorConverter.convert(actorRepository.save(actorConverter.convert(actor)));</span>
+<span class="nc" id="L39">       return actorConverter.convert(actorRepository.save(actorConverter.convert(actor)));</span>
    }
 
    public void deleteActorById(Long id)
    {
        //actorRepositoryImpl.deleteActorById(id);
-<span class="fc" id="L45">       actorRepository.deleteById(id);</span>
-<span class="fc" id="L46">   }</span>
+<span class="nc" id="L45">       actorRepository.deleteById(id);</span>
+<span class="nc" id="L46">   }</span>
 
    public List&lt;Actor&gt; getMostPopularActors()
    {

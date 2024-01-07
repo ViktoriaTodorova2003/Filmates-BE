@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 
 @Service
-<span class="fc" id="L24">@AllArgsConstructor</span>
+<span class="nc" id="L24">@AllArgsConstructor</span>
 public class UserServiceImpl implements UserService {
 
     private UserConverter userConverter;
@@ -32,51 +32,51 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List&lt;User&gt; getAllUsers() {
-<span class="fc" id="L35">        List&lt;User&gt; allUsers = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (UserEntity entity : userRepository.findAll()) {</span>
-<span class="fc" id="L37">            allUsers.add(userConverter.convert(entity));</span>
-<span class="fc" id="L38">        }</span>
-<span class="fc" id="L39">        return allUsers;</span>
+<span class="nc" id="L35">        List&lt;User&gt; allUsers = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">        for (UserEntity entity : userRepository.findAll()) {</span>
+<span class="nc" id="L37">            allUsers.add(userConverter.convert(entity));</span>
+<span class="nc" id="L38">        }</span>
+<span class="nc" id="L39">        return allUsers;</span>
     }
 
     @Override
     public Optional&lt;User&gt; getUserById(Long id) {
-<span class="fc" id="L44">        Optional&lt;UserEntity&gt; entity = userRepository.findById(id);</span>
-<span class="fc" id="L45">        return entity.map(userConverter::convert);</span>
+<span class="nc" id="L44">        Optional&lt;UserEntity&gt; entity = userRepository.findById(id);</span>
+<span class="nc" id="L45">        return entity.map(userConverter::convert);</span>
     }
 
     private User saveUser(User user, RoleEnum role) {
-<span class="fc" id="L49">        String encodedPassword = passwordEncoder.encode(user.getPassword());</span>
-<span class="fc" id="L50">        user.setPassword(encodedPassword);</span>
+<span class="nc" id="L49">        String encodedPassword = passwordEncoder.encode(user.getPassword());</span>
+<span class="nc" id="L50">        user.setPassword(encodedPassword);</span>
 
-<span class="fc" id="L52">        UserEntity userEntity = userConverter.convert(user);</span>
+<span class="nc" id="L52">        UserEntity userEntity = userConverter.convert(user);</span>
 
-<span class="fc" id="L54">        userEntity.setUserRoles(Set.of(</span>
-<span class="fc" id="L55">                RoleEntity.builder()</span>
-<span class="fc" id="L56">                        .user(userEntity)</span>
-<span class="fc" id="L57">                        .role(role)</span>
-<span class="fc" id="L58">                        .build()));</span>
-<span class="fc" id="L59">        return userConverter.convert(userRepository.save(userEntity));</span>
+<span class="nc" id="L54">        userEntity.setUserRoles(Set.of(</span>
+<span class="nc" id="L55">                RoleEntity.builder()</span>
+<span class="nc" id="L56">                        .user(userEntity)</span>
+<span class="nc" id="L57">                        .role(role)</span>
+<span class="nc" id="L58">                        .build()));</span>
+<span class="nc" id="L59">        return userConverter.convert(userRepository.save(userEntity));</span>
     }
 
     @Override
     public User saveAdmin(User user) {
-<span class="fc" id="L64">        return saveUser(user, RoleEnum.ADMIN);</span>
+<span class="nc" id="L64">        return saveUser(user, RoleEnum.ADMIN);</span>
     }
 
 
     @Override
     public User saveClient(User user) {
-<span class="fc" id="L70">        return saveUser(user, RoleEnum.CLIENT);</span>
+<span class="nc" id="L70">        return saveUser(user, RoleEnum.CLIENT);</span>
     }
 
 
     @Override
     @Transactional
     public void deleteUser(Long id) {
-<span class="fc" id="L77">        roleRepository.deleteByUserId(id);</span>
-<span class="fc" id="L78">        userRepository.deleteById(id);</span>
-<span class="fc" id="L79">    }</span>
+<span class="nc" id="L77">        roleRepository.deleteByUserId(id);</span>
+<span class="nc" id="L78">        userRepository.deleteById(id);</span>
+<span class="nc" id="L79">    }</span>
 
     /*@Override
     public User editUser(User user, Long id)
@@ -92,18 +92,18 @@ public class UserServiceImpl implements UserService {
     @Override
     public User editUser(Long id, User user) throws Exception {
 
-<span class="fc bfc" id="L95" title="All 2 branches covered.">            if (!requestAccessToken.hasRole(RoleEnum.ADMIN)) {</span>
-<span class="pc bpc" id="L96" title="1 of 2 branches missed.">                if (!Objects.equals(requestAccessToken.getUserId(), id)) {</span>
-<span class="fc" id="L97">                    throw new Exception(&quot;STUDENT_ID_NOT_FROM_LOGGED_IN_USER&quot;);</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">            if (!requestAccessToken.hasRole(RoleEnum.ADMIN)) {</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">                if (!Objects.equals(requestAccessToken.getUserId(), id)) {</span>
+<span class="nc" id="L97">                    throw new Exception(&quot;STUDENT_ID_NOT_FROM_LOGGED_IN_USER&quot;);</span>
                 }
             }
-<span class="fc" id="L100">            Optional&lt;UserEntity&gt; userEntityOptional = userRepository.findById(id);</span>
-<span class="fc" id="L101">            User editUser = userConverter.convert(userEntityOptional.get());</span>
-<span class="fc" id="L102">            editUser.setName(user.getName());</span>
-<span class="fc" id="L103">            UserEntity updatedUser = userConverter.convert(editUser);</span>
-<span class="fc" id="L104">            updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());</span>
-<span class="fc" id="L105">            userRepository.save(updatedUser);</span>
-<span class="fc" id="L106">            return editUser;</span>
+<span class="nc" id="L100">            Optional&lt;UserEntity&gt; userEntityOptional = userRepository.findById(id);</span>
+<span class="nc" id="L101">            User editUser = userConverter.convert(userEntityOptional.get());</span>
+<span class="nc" id="L102">            editUser.setName(user.getName());</span>
+<span class="nc" id="L103">            UserEntity updatedUser = userConverter.convert(editUser);</span>
+<span class="nc" id="L104">            updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());</span>
+<span class="nc" id="L105">            userRepository.save(updatedUser);</span>
+<span class="nc" id="L106">            return editUser;</span>
 
         }
     }

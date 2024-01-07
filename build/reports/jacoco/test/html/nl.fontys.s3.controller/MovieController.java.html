@@ -26,7 +26,7 @@ public class MovieController {
     private final MovieService movieService;
 
     @Autowired
-<span class="fc" id="L29">    public MovieController(MovieService movieService) { this.movieService = movieService; }</span>
+<span class="nc" id="L29">    public MovieController(MovieService movieService) { this.movieService = movieService; }</span>
 
     @RolesAllowed({&quot;CLIENT&quot;, &quot;ADMIN&quot;})
     @GetMapping()

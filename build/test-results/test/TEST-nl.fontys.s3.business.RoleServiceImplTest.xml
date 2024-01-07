@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.fontys.s3.business.RoleServiceImplTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-01-07T17:51:51" hostname="DESKTOP-0E75QOC" time="0.204">
+  <properties/>
+  <testcase name="delete_DeleteRoleSuccessfully()" classname="nl.fontys.s3.business.RoleServiceImplTest" time="0.204"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

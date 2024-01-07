@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-<span class="fc" id="L20">@AllArgsConstructor</span>
+<span class="nc" id="L20">@AllArgsConstructor</span>
 public class MovieServiceImpl implements MovieService {
 
     private MovieRepository movieRepository;
@@ -28,44 +28,44 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public List&lt;Movie&gt; getAllMovies()
     {
-<span class="fc" id="L31">        List&lt;Movie&gt; allMovies = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L32" title="All 2 branches covered.">        for (MovieEntity entity : movieRepository.findAll())</span>
+<span class="nc" id="L31">        List&lt;Movie&gt; allMovies = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L32" title="All 2 branches missed.">        for (MovieEntity entity : movieRepository.findAll())</span>
         {
-<span class="fc" id="L34">            allMovies.add(movieConverter.convert(entity));</span>
-<span class="fc" id="L35">        }</span>
-<span class="fc" id="L36">        return allMovies;</span>
+<span class="nc" id="L34">            allMovies.add(movieConverter.convert(entity));</span>
+<span class="nc" id="L35">        }</span>
+<span class="nc" id="L36">        return allMovies;</span>
     }
 
     @Override
     public Movie getMovieById(Long id)
     {
-<span class="fc" id="L42">        return movieConverter.convert(movieRepository.findById(id).orElse(null));</span>
+<span class="nc" id="L42">        return movieConverter.convert(movieRepository.findById(id).orElse(null));</span>
     }
 
     @Override
     public Movie saveMovie(Movie movie) {
 
-<span class="fc" id="L48">        List&lt;Actor&gt; newMovieActors = movie.getActors();</span>
+<span class="nc" id="L48">        List&lt;Actor&gt; newMovieActors = movie.getActors();</span>
 
-<span class="fc bfc" id="L50" title="All 2 branches covered.">        for (int i = 0; i &lt; newMovieActors.size(); i++) {</span>
-<span class="fc" id="L51">            Actor actor = newMovieActors.get(i);</span>
-<span class="fc" id="L52">            Actor retrievedActor = actorConverter.convert(actorRepository.findByName(actor.getName()));</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        for (int i = 0; i &lt; newMovieActors.size(); i++) {</span>
+<span class="nc" id="L51">            Actor actor = newMovieActors.get(i);</span>
+<span class="nc" id="L52">            Actor retrievedActor = actorConverter.convert(actorRepository.findByName(actor.getName()));</span>
 
-<span class="pc bpc" id="L54" title="1 of 2 branches missed.">            if (retrievedActor != null) {</span>
+<span class="nc bnc" id="L54" title="All 2 branches missed.">            if (retrievedActor != null) {</span>
                 // Replace the specific actor in newMovieActors with retrievedActor
                 //newMovieActors.set(i, retrievedActor);
 <span class="nc" id="L57">                movie.getActors().set(i, retrievedActor);</span>
             }
         }
 
-<span class="fc" id="L61">        return movieConverter.convert(movieRepository.save(movieConverter.convert(movie)));</span>
+<span class="nc" id="L61">        return movieConverter.convert(movieRepository.save(movieConverter.convert(movie)));</span>
     }
 
     @Override
     public void deleteMovie(Long id)
     {
-<span class="fc" id="L67">        movieRepository.deleteById(id);</span>
-<span class="fc" id="L68">    }</span>
+<span class="nc" id="L67">        movieRepository.deleteById(id);</span>
+<span class="nc" id="L68">    }</span>
 
     @Override
     public List&lt;Movie&gt; searchMovie(String input) {

@@ -21,9 +21,9 @@ public class HashtagController {
     private HashtagService hashtagService;
     @Autowired
     public HashtagController (HashtagService hashtagService)
-<span class="fc" id="L24">    {</span>
-<span class="fc" id="L25">        this.hashtagService = hashtagService;</span>
-<span class="fc" id="L26">    }</span>
+<span class="nc" id="L24">    {</span>
+<span class="nc" id="L25">        this.hashtagService = hashtagService;</span>
+<span class="nc" id="L26">    }</span>
 
     @PostMapping()
     public ResponseEntity&lt;HashtagResponse&gt; createHashtag(@RequestBody @Valid HashtagRequest request)

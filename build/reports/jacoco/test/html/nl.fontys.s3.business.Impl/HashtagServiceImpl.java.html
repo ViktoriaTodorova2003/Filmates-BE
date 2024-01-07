@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-<span class="fc" id="L14">@AllArgsConstructor</span>
+<span class="nc" id="L14">@AllArgsConstructor</span>
 public class HashtagServiceImpl implements HashtagService {
     private HashtagRepository hashtagRepository;
     private HashtagConverter hashtagConverter;
@@ -19,31 +19,31 @@ public class HashtagServiceImpl implements HashtagService {
     @Override
     public List&lt;Hashtag&gt; getAllHashtags()
     {
-<span class="fc" id="L22">        List&lt;Hashtag&gt; allHashtags = new ArrayList&lt;&gt;();</span>
-<span class="fc bfc" id="L23" title="All 2 branches covered.">        for (HashtagEntity entity : hashtagRepository.findAll())</span>
+<span class="nc" id="L22">        List&lt;Hashtag&gt; allHashtags = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L23" title="All 2 branches missed.">        for (HashtagEntity entity : hashtagRepository.findAll())</span>
         {
-<span class="fc" id="L25">            allHashtags.add(hashtagConverter.convert(entity));</span>
-<span class="fc" id="L26">        }</span>
-<span class="fc" id="L27">        return allHashtags;</span>
+<span class="nc" id="L25">            allHashtags.add(hashtagConverter.convert(entity));</span>
+<span class="nc" id="L26">        }</span>
+<span class="nc" id="L27">        return allHashtags;</span>
     }
 
     @Override
     public Hashtag getHashtagById(Long id)
     {
-<span class="fc" id="L33">        return hashtagConverter.convert(hashtagRepository.findById(id).orElse(null));</span>
+<span class="nc" id="L33">        return hashtagConverter.convert(hashtagRepository.findById(id).orElse(null));</span>
     }
 
     @Override
     public Hashtag createHashtag(Hashtag hashtag)
     {
-<span class="fc" id="L39">        return hashtagConverter.convert(hashtagRepository.save(hashtagConverter.convert(hashtag)));</span>
+<span class="nc" id="L39">        return hashtagConverter.convert(hashtagRepository.save(hashtagConverter.convert(hashtag)));</span>
     }
 
     @Override
     public void deleteHashtag(Long id)
     {
-<span class="fc" id="L45">        hashtagRepository.deleteById(id);</span>
-<span class="fc" id="L46">    }</span>
+<span class="nc" id="L45">        hashtagRepository.deleteById(id);</span>
+<span class="nc" id="L46">    }</span>
 
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
