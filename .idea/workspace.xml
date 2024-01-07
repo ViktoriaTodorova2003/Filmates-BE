@@ -5,7 +5,6 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e7e04323-46f1-439f-9aea-bb4fe5756032" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/RoleServiceImplTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" afterDir="false" />
@@ -34,8 +33,6 @@
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/LoginServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/LoginServiceImpl.java.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.java.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.java.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.java.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/index.html" afterDir="false" />
@@ -129,24 +126,16 @@
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.source.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/jacocoTestReport.xml" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/jacocoTestReport.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.ActorServiceImplTest.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.FilmatesApplicationTests.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.HashtagServiceImplTest.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.MovieServiceImplTest.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.UserServiceImplTest.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.RoleServiceImplTest.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.RoleServiceImplTest.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/reports/tests/test/packages/nl.fontys.s3.business.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/packages/nl.fontys.s3.business.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.ActorServiceImplTest.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.FilmatesApplicationTests.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.HashtagServiceImplTest.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.MovieServiceImplTest.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.UserServiceImplTest.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.RoleServiceImplTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.RoleServiceImplTest.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/output.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/output.bin.idx" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin.idx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/compileTransaction/stash-dir/MovieServiceImplTest.class.uniqueId0" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/compileTransaction/stash-dir/RoleServiceImplTest.class.uniqueId0" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/RoleServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/RoleServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/ActorServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/ActorServiceImplTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -244,7 +233,7 @@
       <recent name="nl.fontys.s3.configuration.security.auth" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.FilmatesApplication">
+  <component name="RunManager" selected="Gradle.Tests in 'Filmates.test'">
     <configuration name="Filmates [jacocoTestReport]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -467,7 +456,7 @@
       <workItem from="1704314998445" duration="639000" />
       <workItem from="1704391972086" duration="1961000" />
       <workItem from="1704394331821" duration="2342000" />
-      <workItem from="1704648058869" duration="1901000" />
+      <workItem from="1704648058869" duration="3090000" />
     </task>
     <servers />
   </component>

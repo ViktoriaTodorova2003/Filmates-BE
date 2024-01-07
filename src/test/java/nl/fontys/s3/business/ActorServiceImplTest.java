@@ -24,6 +24,8 @@ public class ActorServiceImplTest {
     private final Long validId = 1L;
     private final String validName = "Dove Cameron";
     private List<Actor> allActors = new ArrayList<>();
+    private List<Long> mostPopularActorsIds = new ArrayList<>();
+    private List<Actor> actualMostPopularActors = new ArrayList<>();
     private List<ActorEntity> allActorEntities = new ArrayList<>();
     private final Actor exampleActor = Actor.builder()
             .id(validId)
@@ -33,6 +35,28 @@ public class ActorServiceImplTest {
             .id(validId)
             .name(validName)
             .build();
+
+    @Test
+    public void get_MostPopularActors() {
+        //arrange
+        mostPopularActorsIds.add(exampleActor.getId());
+        actualMostPopularActors.add(exampleActor);
+        when(actorRepository.findMostPopularActorsIds()).thenReturn(mostPopularActorsIds);
+        when(actorRepository.findById(validId)).thenReturn(Optional.of(actorEntity));
+        when(actorConverter.convert(actorEntity)).thenReturn(exampleActor);
+
+        //act
+        List<Actor> expectedMostPopularActors = actorServiceImpl.getMostPopularActors();
+
+        //assert
+        Assertions.assertEquals(expectedMostPopularActors.size(), actualMostPopularActors.size());
+        Assertions.assertEquals(expectedMostPopularActors.get(0).getId(), actualMostPopularActors.get(0).getId());
+        Assertions.assertEquals(expectedMostPopularActors.get(0).getName(), actualMostPopularActors.get(0).getName());
+        verify(actorRepository).findMostPopularActorsIds();
+        verify(actorRepository).findById(validId);
+
+
+    }
 
     @Test
     public void read_getActorByIdSuccessfully() {

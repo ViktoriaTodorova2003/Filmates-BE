@@ -25,10 +25,10 @@ public class AccessTokenEncoderDecoderImpl implements AccessTokenEncoder, Access
 
     private final Key key;
 
-<span class="nc" id="L28">    public AccessTokenEncoderDecoderImpl(@Value(&quot;${jwt.secret}&quot;) String secretKey) {</span>
-<span class="nc" id="L29">        byte[] keyBytes = Decoders.BASE64.decode(secretKey);</span>
-<span class="nc" id="L30">        this.key = Keys.hmacShaKeyFor(keyBytes);</span>
-<span class="nc" id="L31">    }</span>
+<span class="fc" id="L28">    public AccessTokenEncoderDecoderImpl(@Value(&quot;${jwt.secret}&quot;) String secretKey) {</span>
+<span class="fc" id="L29">        byte[] keyBytes = Decoders.BASE64.decode(secretKey);</span>
+<span class="fc" id="L30">        this.key = Keys.hmacShaKeyFor(keyBytes);</span>
+<span class="fc" id="L31">    }</span>
 
     @Override
     public String encode(AccessToken accessToken) {
