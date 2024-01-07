@@ -2,10 +2,12 @@ package nl.fontys.s3.business;
 
 
 
+import nl.fontys.s3.business.Converters.ActorConverter;
 import nl.fontys.s3.business.Converters.MovieConverter;
 import nl.fontys.s3.business.Impl.MovieServiceImpl;
 import nl.fontys.s3.business.Impl.UserServiceImpl;
 import nl.fontys.s3.domain.*;
+import nl.fontys.s3.persistence.Interfaces.ActorRepository;
 import nl.fontys.s3.persistence.Interfaces.MovieRepository;
 import nl.fontys.s3.persistence.entity.ActorEntity;
 import nl.fontys.s3.persistence.entity.HashtagEntity;
@@ -25,7 +27,9 @@ import static org.mockito.Mockito.*;
 public class MovieServiceImplTest {
 
     private MovieRepository movieRepository;
+    private ActorRepository actorRepository;
     private MovieConverter movieConverter;
+    private ActorConverter actorConverter;
     private MovieServiceImpl movieServiceImpl;
 
     private List<Actor> validActors;
@@ -46,8 +50,10 @@ public class MovieServiceImplTest {
     @BeforeEach
     public void setUp() {
         movieRepository = mock(MovieRepository.class);
+        actorRepository = mock(ActorRepository.class);
         movieConverter = mock(MovieConverter.class);
-        movieServiceImpl = new MovieServiceImpl(movieRepository, movieConverter);
+        actorConverter = mock(ActorConverter.class);
+        movieServiceImpl = new MovieServiceImpl(movieRepository, actorRepository, movieConverter, actorConverter);
 
         validActors = new ArrayList<>();
         validActor = Actor.builder()
@@ -130,6 +136,7 @@ public class MovieServiceImplTest {
         when(movieRepository.save(exampleMovieEntity)).thenReturn(exampleMovieEntity);
         when(movieConverter.convert(exampleMovieEntity)).thenReturn(exampleMovie);
         when(movieConverter.convert(exampleMovie)).thenReturn(exampleMovieEntity);
+        when(actorConverter.convert(validActorEntity)).thenReturn(validActor);
 
         //act
         Movie actualMovie = movieServiceImpl.saveMovie(exampleMovie);

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MovieServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Filmates</a> &gt; <a href="index.source.html" class="el_package">nl.fontys.s3.business.Impl</a> &gt; <span class="el_source">MovieServiceImpl.java</span></div><h1>MovieServiceImpl.java</h1><pre class="source lang-java linenums">package nl.fontys.s3.business.Impl;
+
+
+import lombok.AllArgsConstructor;
+import nl.fontys.s3.business.Converters.ActorConverter;
+import nl.fontys.s3.business.Converters.MovieConverter;
+import nl.fontys.s3.business.Interfaces.MovieService;
+import nl.fontys.s3.domain.Actor;
+import nl.fontys.s3.domain.Movie;
+import nl.fontys.s3.persistence.Interfaces.ActorRepository;
+import nl.fontys.s3.persistence.Interfaces.MovieRepository;
+import nl.fontys.s3.persistence.entity.MovieEntity;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+<span class="fc" id="L20">@AllArgsConstructor</span>
+public class MovieServiceImpl implements MovieService {
+
+    private MovieRepository movieRepository;
+    private ActorRepository actorRepository;
+    private MovieConverter movieConverter;
+    private ActorConverter actorConverter;
+    //@Override
+    @Override
+    public List&lt;Movie&gt; getAllMovies()
+    {
+<span class="fc" id="L31">        List&lt;Movie&gt; allMovies = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        for (MovieEntity entity : movieRepository.findAll())</span>
+        {
+<span class="fc" id="L34">            allMovies.add(movieConverter.convert(entity));</span>
+<span class="fc" id="L35">        }</span>
+<span class="fc" id="L36">        return allMovies;</span>
+    }
+
+    @Override
+    public Movie getMovieById(Long id)
+    {
+<span class="fc" id="L42">        return movieConverter.convert(movieRepository.findById(id).orElse(null));</span>
+    }
+
+    @Override
+    public Movie saveMovie(Movie movie) {
+
+<span class="fc" id="L48">        List&lt;Actor&gt; newMovieActors = movie.getActors();</span>
+
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        for (int i = 0; i &lt; newMovieActors.size(); i++) {</span>
+<span class="fc" id="L51">            Actor actor = newMovieActors.get(i);</span>
+<span class="fc" id="L52">            Actor retrievedActor = actorConverter.convert(actorRepository.findByName(actor.getName()));</span>
+
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">            if (retrievedActor != null) {</span>
+                // Replace the specific actor in newMovieActors with retrievedActor
+                //newMovieActors.set(i, retrievedActor);
+<span class="nc" id="L57">                movie.getActors().set(i, retrievedActor);</span>
+            }
+        }
+
+<span class="fc" id="L61">        return movieConverter.convert(movieRepository.save(movieConverter.convert(movie)));</span>
+    }
+
+    @Override
+    public void deleteMovie(Long id)
+    {
+<span class="fc" id="L67">        movieRepository.deleteById(id);</span>
+<span class="fc" id="L68">    }</span>
+
+    @Override
+    public List&lt;Movie&gt; searchMovie(String input) {
+<span class="nc" id="L72">        List&lt;Movie&gt; searchResults = new ArrayList&lt;&gt;();</span>
+
+        // You can customize the search logic based on your requirements
+<span class="nc bnc" id="L75" title="All 2 branches missed.">        for (MovieEntity entity : movieRepository.findByTitleContainingIgnoreCase(input)) {</span>
+<span class="nc" id="L76">            searchResults.add(movieConverter.convert(entity));</span>
+<span class="nc" id="L77">        }</span>
+
+<span class="nc" id="L79">        return searchResults;</span>
+    }
+
+    @Override
+    public List&lt;Movie&gt; getMostPopularMovies() {
+<span class="nc" id="L84">        List&lt;Movie&gt; mostPopularMovies = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">        for (Long id : movieRepository.findPopularMoviesIds(actorRepository.findMostPopularActorsIds())) {</span>
+<span class="nc" id="L86">            Movie newMovie = movieConverter.convert(movieRepository.findById(id).get());</span>
+<span class="nc" id="L87">            mostPopularMovies.add(newMovie);</span>
+<span class="nc" id="L88">        }</span>
+<span class="nc" id="L89">        return mostPopularMovies;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
