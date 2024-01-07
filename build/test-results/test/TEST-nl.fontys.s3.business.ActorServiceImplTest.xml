@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.fontys.s3.business.ActorServiceImplTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-01-07T18:12:05" hostname="DESKTOP-0E75QOC" time="0.346">
+<testsuite name="nl.fontys.s3.business.ActorServiceImplTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2024-01-07T19:32:13" hostname="DESKTOP-0E75QOC" time="0.355">
   <properties/>
-  <testcase name="read_getActorByIdSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.312"/>
-  <testcase name="get_MostPopularActors()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.006"/>
+  <testcase name="read_getActorByIdSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.329"/>
+  <testcase name="get_MostPopularActors()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.005"/>
   <testcase name="delete_DeleteActorSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.002"/>
-  <testcase name="create_CreateActorSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.009"/>
+  <testcase name="create_CreateActorSuccessfully()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.007"/>
   <testcase name="getAllActors_ReturnsListOfActors()" classname="nl.fontys.s3.business.ActorServiceImplTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

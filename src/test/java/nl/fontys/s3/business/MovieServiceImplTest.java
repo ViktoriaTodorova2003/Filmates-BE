@@ -37,6 +37,8 @@ public class MovieServiceImplTest {
     private Actor validActor;
     private Hashtag validHashtag;
     private Long validId = 1L;
+
+    private String validTitle = "Descendants";
     private Movie exampleMovie;
 
     private ActorEntity validActorEntity;
@@ -45,6 +47,9 @@ public class MovieServiceImplTest {
     private List<HashtagEntity> validHashtagEntities;
     private MovieEntity exampleMovieEntity;
     private List<Movie> movies = new ArrayList<>();
+    private List<Long> mostPopularMoviesIds = new ArrayList<>();
+    private List<Movie> expectedlMostPopularMovies = new ArrayList<>();
+    private List<Long> mostPopularActorsIds = new ArrayList<>();
     private List<MovieEntity> movieEntities = new ArrayList<>();
 
     @BeforeEach
@@ -85,6 +90,7 @@ public class MovieServiceImplTest {
 
         exampleMovie = Movie.builder()
                 .id(validId)
+                .title(validTitle)
                 .genre(Genre.valueOf("ACTION"))
                 .actors(validActors)
                 .hashtags(validHashtags)
@@ -92,6 +98,7 @@ public class MovieServiceImplTest {
 
         exampleMovieEntity = MovieEntity.builder()
                 .id(validId)
+                .title(validTitle)
                 .genre(Genre.valueOf("ACTION"))
                 .actors(validActorEntities)
                 .hashtags(validHashtagEntities)
@@ -152,6 +159,29 @@ public class MovieServiceImplTest {
     }
 
     @Test
+    public void create_CreateMovieSuccessfully_ActorExistsAlready() {
+        //arrange
+        when(movieRepository.save(exampleMovieEntity)).thenReturn(exampleMovieEntity);
+        when(movieConverter.convert(exampleMovieEntity)).thenReturn(exampleMovie);
+        when(movieConverter.convert(exampleMovie)).thenReturn(exampleMovieEntity);
+        when(actorConverter.convert(validActorEntity)).thenReturn(validActor);
+        when(actorRepository.findByName(validActor.getName())).thenReturn(validActorEntity);
+
+        //act
+        Movie actualMovie = movieServiceImpl.saveMovie(exampleMovie);
+
+        //assert
+        Assertions.assertEquals(validId, actualMovie.getId());
+        Assertions.assertEquals(exampleMovie.getId(), actualMovie.getId());
+        Assertions.assertEquals(exampleMovie.getTitle(), actualMovie.getTitle());
+        Assertions.assertEquals(exampleMovie.getGenre(), actualMovie.getGenre());
+        Assertions.assertEquals(exampleMovie.getActors().get(0), actualMovie.getActors().get(0));
+        verify(movieRepository).save(exampleMovieEntity);
+        verify(movieConverter).convert(exampleMovieEntity);
+        verify(movieConverter).convert(exampleMovie);
+    }
+
+    @Test
     public void delete_DeleteMovieSuccessfully()
     {
         //arrange
@@ -162,5 +192,47 @@ public class MovieServiceImplTest {
 
         //assert
         verify(movieRepository).deleteById(movieIdToDelete);
+    }
+
+    @Test
+    public void read_SearchMovie() {
+        //arrange
+        String input = "desc";
+        List<MovieEntity> exampleSearchResults = new ArrayList<>();
+        exampleSearchResults.add(exampleMovieEntity);
+        when(movieRepository.findByTitleContainingIgnoreCase(input)).thenReturn(exampleSearchResults);
+        when(movieConverter.convert(exampleMovieEntity)).thenReturn(exampleMovie);
+
+        //act
+        List<Movie> actualSearchResults = movieServiceImpl.searchMovie(input);
+
+        //assert
+        Assertions.assertEquals(exampleSearchResults.size(), actualSearchResults.size());
+        Assertions.assertEquals(exampleSearchResults.get(0).getId(), actualSearchResults.get(0).getId());
+        Assertions.assertEquals(exampleSearchResults.get(0).getTitle(), actualSearchResults.get(0).getTitle());
+        verify(movieRepository).findByTitleContainingIgnoreCase(input);
+        verify(movieConverter).convert(exampleMovieEntity);
+    }
+
+    @Test
+    public void read_GetMostPopularMovies() {
+        //arrange
+        mostPopularActorsIds.add(validActor.getId());
+        mostPopularMoviesIds.add(exampleMovie.getId());
+        expectedlMostPopularMovies.add(exampleMovie);
+        when(movieRepository.findPopularMoviesIds(mostPopularActorsIds)).thenReturn(mostPopularMoviesIds);
+        when(actorRepository.findMostPopularActorsIds()).thenReturn(mostPopularActorsIds);
+        when(movieRepository.findById(exampleMovie.getId())).thenReturn(Optional.of(exampleMovieEntity));
+        when(movieConverter.convert(exampleMovieEntity)).thenReturn(exampleMovie);
+
+        //act
+        List<Movie> actualMostPopularMovies = movieServiceImpl.getMostPopularMovies();
+
+        //arrange
+        Assertions.assertEquals(expectedlMostPopularMovies.size(), actualMostPopularMovies.size());
+        Assertions.assertEquals(expectedlMostPopularMovies.get(0).getId(), actualMostPopularMovies.get(0).getId());
+        Assertions.assertEquals(expectedlMostPopularMovies.get(0).getTitle(), actualMostPopularMovies.get(0).getTitle());
+        verify(movieRepository).findPopularMoviesIds(mostPopularActorsIds);
+        verify(movieRepository).findById(exampleMovie.getId());
     }
 }

@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.fontys.s3.business.MovieServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-01-07T18:12:19" hostname="DESKTOP-0E75QOC" time="0.191">
+<testsuite name="nl.fontys.s3.business.MovieServiceImplTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2024-01-07T19:32:27" hostname="DESKTOP-0E75QOC" time="0.16">
   <properties/>
-  <testcase name="delete_DeleteMovieSuccessfully()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.175"/>
-  <testcase name="create_CreateMovieSuccessfully()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.006"/>
-  <testcase name="getAllMovies_ReturnsListOfMovies()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.003"/>
-  <testcase name="read_getMovieByIdSuccessfully()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.002"/>
+  <testcase name="read_GetMostPopularMovies()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.134"/>
+  <testcase name="delete_DeleteMovieSuccessfully()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.003"/>
+  <testcase name="read_SearchMovie()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.004"/>
+  <testcase name="create_CreateMovieSuccessfully()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.004"/>
+  <testcase name="getAllMovies_ReturnsListOfMovies()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.002"/>
+  <testcase name="create_CreateMovieSuccessfully_ActorExistsAlready()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.003"/>
+  <testcase name="read_getMovieByIdSuccessfully()" classname="nl.fontys.s3.business.MovieServiceImplTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

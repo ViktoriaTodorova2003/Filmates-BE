@@ -51,10 +51,10 @@ public class MovieServiceImpl implements MovieService {
 <span class="fc" id="L51">            Actor actor = newMovieActors.get(i);</span>
 <span class="fc" id="L52">            Actor retrievedActor = actorConverter.convert(actorRepository.findByName(actor.getName()));</span>
 
-<span class="pc bpc" id="L54" title="1 of 2 branches missed.">            if (retrievedActor != null) {</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">            if (retrievedActor != null) {</span>
                 // Replace the specific actor in newMovieActors with retrievedActor
                 //newMovieActors.set(i, retrievedActor);
-<span class="nc" id="L57">                movie.getActors().set(i, retrievedActor);</span>
+<span class="fc" id="L57">                movie.getActors().set(i, retrievedActor);</span>
             }
         }
 
@@ -69,24 +69,24 @@ public class MovieServiceImpl implements MovieService {
 
     @Override
     public List&lt;Movie&gt; searchMovie(String input) {
-<span class="nc" id="L72">        List&lt;Movie&gt; searchResults = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L72">        List&lt;Movie&gt; searchResults = new ArrayList&lt;&gt;();</span>
 
         // You can customize the search logic based on your requirements
-<span class="nc bnc" id="L75" title="All 2 branches missed.">        for (MovieEntity entity : movieRepository.findByTitleContainingIgnoreCase(input)) {</span>
-<span class="nc" id="L76">            searchResults.add(movieConverter.convert(entity));</span>
-<span class="nc" id="L77">        }</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        for (MovieEntity entity : movieRepository.findByTitleContainingIgnoreCase(input)) {</span>
+<span class="fc" id="L76">            searchResults.add(movieConverter.convert(entity));</span>
+<span class="fc" id="L77">        }</span>
 
-<span class="nc" id="L79">        return searchResults;</span>
+<span class="fc" id="L79">        return searchResults;</span>
     }
 
     @Override
     public List&lt;Movie&gt; getMostPopularMovies() {
-<span class="nc" id="L84">        List&lt;Movie&gt; mostPopularMovies = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L85" title="All 2 branches missed.">        for (Long id : movieRepository.findPopularMoviesIds(actorRepository.findMostPopularActorsIds())) {</span>
-<span class="nc" id="L86">            Movie newMovie = movieConverter.convert(movieRepository.findById(id).get());</span>
-<span class="nc" id="L87">            mostPopularMovies.add(newMovie);</span>
-<span class="nc" id="L88">        }</span>
-<span class="nc" id="L89">        return mostPopularMovies;</span>
+<span class="fc" id="L84">        List&lt;Movie&gt; mostPopularMovies = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        for (Long id : movieRepository.findPopularMoviesIds(actorRepository.findMostPopularActorsIds())) {</span>
+<span class="fc" id="L86">            Movie newMovie = movieConverter.convert(movieRepository.findById(id).get());</span>
+<span class="fc" id="L87">            mostPopularMovies.add(newMovie);</span>
+<span class="fc" id="L88">        }</span>
+<span class="fc" id="L89">        return mostPopularMovies;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
