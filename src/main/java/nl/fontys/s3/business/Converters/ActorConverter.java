@@ -11,10 +11,14 @@ public class ActorConverter {
 
     public Actor convert(ActorEntity actor)
     {
-        return Actor.builder()
-                .id(actor.getId())
-                .name(actor.getName())
-                .build();
+        if (actor != null) {
+            return Actor.builder()
+                    .id(actor.getId())
+                    .name(actor.getName())
+                    .build();
+        } else {
+            return null;
+        }
     }
 
     public ActorEntity convert(Actor actor)

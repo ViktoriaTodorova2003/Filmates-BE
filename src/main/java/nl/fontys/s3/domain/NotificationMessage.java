@@ -1,4 +1,4 @@
-package nl.fontys.s3.controller;
+package nl.fontys.s3.domain;
 
 import lombok.Data;
 

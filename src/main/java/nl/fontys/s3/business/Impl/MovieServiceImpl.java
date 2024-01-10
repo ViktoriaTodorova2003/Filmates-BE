@@ -45,6 +45,7 @@ public class MovieServiceImpl implements MovieService {
     @Override
     public Movie saveMovie(Movie movie) {
 
+        movie.setId(0L);
         List<Actor> newMovieActors = movie.getActors();
 
         for (int i = 0; i < newMovieActors.size(); i++) {
