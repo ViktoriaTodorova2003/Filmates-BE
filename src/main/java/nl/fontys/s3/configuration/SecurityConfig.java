@@ -49,6 +49,8 @@ public class SecurityConfig {
                         registry.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/tokens").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/user").permitAll()
+                               // .requestMatchers(HttpMethod.POST, "/user").permitAll()
+                                .requestMatchers("/ws/**").permitAll()
                                 .requestMatchers(SWAGGER_UI_RESOURCES).permitAll()
                                 .anyRequest().authenticated()
                 )

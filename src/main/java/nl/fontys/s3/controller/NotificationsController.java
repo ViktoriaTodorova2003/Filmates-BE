@@ -1,6 +1,7 @@
 package nl.fontys.s3.controller;
 
 import lombok.AllArgsConstructor;
+import nl.fontys.s3.domain.NotificationMessage;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
