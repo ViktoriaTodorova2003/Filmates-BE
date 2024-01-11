@@ -49,21 +49,22 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 <span class="fc" id="L49">                        registry.requestMatchers(HttpMethod.OPTIONS, &quot;/**&quot;).permitAll()</span>
 <span class="fc" id="L50">                                .requestMatchers(HttpMethod.POST, &quot;/tokens&quot;).permitAll()</span>
 <span class="fc" id="L51">                                .requestMatchers(HttpMethod.POST, &quot;/user&quot;).permitAll()</span>
-<span class="fc" id="L52">                                .requestMatchers(SWAGGER_UI_RESOURCES).permitAll()</span>
-<span class="fc" id="L53">                                .anyRequest().authenticated()</span>
+<span class="fc" id="L52">                                .requestMatchers(&quot;/ws/**&quot;).permitAll()</span>
+<span class="fc" id="L53">                                .requestMatchers(SWAGGER_UI_RESOURCES).permitAll()</span>
+<span class="fc" id="L54">                                .anyRequest().authenticated()</span>
                 )
-<span class="fc" id="L55">                .exceptionHandling(configure -&gt; configure.authenticationEntryPoint(authenticationEntryPoint))</span>
-<span class="fc" id="L56">                .addFilterBefore(authenticationRequestFilter, UsernamePasswordAuthenticationFilter.class);;</span>
-<span class="fc" id="L57">        return httpSecurity.build();</span>
+<span class="fc" id="L56">                .exceptionHandling(configure -&gt; configure.authenticationEntryPoint(authenticationEntryPoint))</span>
+<span class="fc" id="L57">                .addFilterBefore(authenticationRequestFilter, UsernamePasswordAuthenticationFilter.class);;</span>
+<span class="fc" id="L58">        return httpSecurity.build();</span>
     }
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {
-<span class="fc" id="L62">        return new WebMvcConfigurer() {</span>
+<span class="fc" id="L63">        return new WebMvcConfigurer() {</span>
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-<span class="fc" id="L65">                registry.addMapping(&quot;/**&quot;).allowedOrigins(&quot;http://localhost:5173&quot;);</span>
-<span class="fc" id="L66">            }</span>
+<span class="fc" id="L66">                registry.addMapping(&quot;/**&quot;).allowedOrigins(&quot;http://localhost:5173&quot;);</span>
+<span class="fc" id="L67">            }</span>
         };
     }
 }

@@ -5,13 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e7e04323-46f1-439f-9aea-bb4fe5756032" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/ActorConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/ActorConverter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/configuration/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/configuration/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/NotificationMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/domain/NotificationMessage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/NotificationsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/NotificationsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/MovieServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/MovieServiceImplTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -109,7 +108,7 @@
       <recent name="nl.fontys.s3.configuration.security.auth" />
     </key>
   </component>
-  <component name="RunManager" selected="Spring Boot.FilmatesApplication">
+  <component name="RunManager" selected="Gradle.Tests in 'Filmates.test'">
     <configuration name="Filmates [jacocoTestReport]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -334,6 +333,8 @@
       <workItem from="1704394331821" duration="2342000" />
       <workItem from="1704648058869" duration="6842000" />
       <workItem from="1704905903405" duration="3386000" />
+      <workItem from="1704913156906" duration="1881000" />
+      <workItem from="1704982280412" duration="3859000" />
     </task>
     <servers />
   </component>

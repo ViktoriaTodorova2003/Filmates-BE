@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.fontys.s3.business.HashtagServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-01-07T19:32:27" hostname="DESKTOP-0E75QOC" time="0.016">
+<testsuite name="nl.fontys.s3.business.HashtagServiceImplTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2024-01-11T15:15:45" hostname="DESKTOP-0E75QOC" time="0.02">
   <properties/>
   <testcase name="delete_DeleteHashtagSuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.001"/>
-  <testcase name="create_CreateHashtagSuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.006"/>
-  <testcase name="getAllActors_ReturnsListOfActors()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.003"/>
+  <testcase name="create_CreateHashtagSuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.007"/>
+  <testcase name="getAllActors_ReturnsListOfActors()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.002"/>
   <testcase name="read_getHashtagByIdSuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

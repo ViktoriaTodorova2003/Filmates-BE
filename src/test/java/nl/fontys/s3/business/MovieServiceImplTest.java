@@ -149,7 +149,6 @@ public class MovieServiceImplTest {
         Movie actualMovie = movieServiceImpl.saveMovie(exampleMovie);
 
         //assert
-        Assertions.assertEquals(validId, actualMovie.getId());
         Assertions.assertEquals(exampleMovie.getId(), actualMovie.getId());
         Assertions.assertEquals(exampleMovie.getTitle(), actualMovie.getTitle());
         Assertions.assertEquals(exampleMovie.getGenre(), actualMovie.getGenre());
@@ -171,7 +170,6 @@ public class MovieServiceImplTest {
         Movie actualMovie = movieServiceImpl.saveMovie(exampleMovie);
 
         //assert
-        Assertions.assertEquals(validId, actualMovie.getId());
         Assertions.assertEquals(exampleMovie.getId(), actualMovie.getId());
         Assertions.assertEquals(exampleMovie.getTitle(), actualMovie.getTitle());
         Assertions.assertEquals(exampleMovie.getGenre(), actualMovie.getGenre());

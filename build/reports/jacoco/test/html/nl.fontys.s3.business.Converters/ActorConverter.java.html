@@ -11,18 +11,22 @@ import org.springframework.stereotype.Service;
 
     public Actor convert(ActorEntity actor)
     {
-<span class="nc" id="L14">        return Actor.builder()</span>
-<span class="nc" id="L15">                .id(actor.getId())</span>
-<span class="nc" id="L16">                .name(actor.getName())</span>
-<span class="nc" id="L17">                .build();</span>
+<span class="nc bnc" id="L14" title="All 2 branches missed.">        if (actor != null) {</span>
+<span class="nc" id="L15">            return Actor.builder()</span>
+<span class="nc" id="L16">                    .id(actor.getId())</span>
+<span class="nc" id="L17">                    .name(actor.getName())</span>
+<span class="nc" id="L18">                    .build();</span>
+        } else {
+<span class="nc" id="L20">            return null;</span>
+        }
     }
 
     public ActorEntity convert(Actor actor)
     {
-<span class="nc" id="L22">        return ActorEntity.builder()</span>
-<span class="nc" id="L23">                .id(actor.getId())</span>
-<span class="nc" id="L24">                .name(actor.getName())</span>
-<span class="nc" id="L25">                .build();</span>
+<span class="nc" id="L26">        return ActorEntity.builder()</span>
+<span class="nc" id="L27">                .id(actor.getId())</span>
+<span class="nc" id="L28">                .name(actor.getName())</span>
+<span class="nc" id="L29">                .build();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
