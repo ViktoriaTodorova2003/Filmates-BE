@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -50,8 +51,11 @@ public class ActorServiceImpl implements ActorService {
        List<Actor> mostPopularActors = new ArrayList<>();
        for (Long id : actorRepository.findMostPopularActorsIds())
        {
-           Actor newActor = actorConverter.convert(actorRepository.findById(id).get());
-           mostPopularActors.add(newActor);
+           Optional<ActorEntity> optionalActorEntity = actorRepository.findById(id);
+           if (optionalActorEntity.isPresent()) {
+               Actor actor = actorConverter.convert(optionalActorEntity.get());
+               mostPopularActors.add(actor);
+           }
        }
        return mostPopularActors;
        /*List<Actor> mostPopularActors = new ArrayList<>();

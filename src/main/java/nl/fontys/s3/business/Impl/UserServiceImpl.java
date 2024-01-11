@@ -98,12 +98,15 @@ public class UserServiceImpl implements UserService {
                 }
             }
             Optional<UserEntity> userEntityOptional = userRepository.findById(id);
-            User editUser = userConverter.convert(userEntityOptional.get());
-            editUser.setName(user.getName());
-            UserEntity updatedUser = userConverter.convert(editUser);
-            updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());
-            userRepository.save(updatedUser);
-            return editUser;
+            if (userEntityOptional.isPresent()) {
+                User editUser = userConverter.convert(userEntityOptional.get());
+                editUser.setName(user.getName());
+                UserEntity updatedUser = userConverter.convert(editUser);
+                updatedUser.setUserRoles(userEntityOptional.get().getUserRoles());
+                userRepository.save(updatedUser);
+                return editUser;
+            }
+            return null;
 
         }
     }

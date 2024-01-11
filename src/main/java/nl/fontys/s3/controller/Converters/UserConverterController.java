@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserConverterController {
@@ -43,9 +44,13 @@ public class UserConverterController {
 
     public User mapRequestToUser(UpdateUserRequest request, Long id)
     {
-        User user = userService.getUserById(id).get();
-        user.setName(request.getName());
-        return user;
+        Optional<User> userOptional = userService.getUserById(id);
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            user.setName(request.getName());
+            return user;
+        }
+        return null;
     }
 
     public List<UserResponse> mapListUsertoResponse(List<User> users)
