@@ -8,11 +8,11 @@
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/ActorServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/ActorServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/MovieServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Impl/UserServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/UserConverterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/controller/Converters/UserConverterController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/HashtagConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/HashtagConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/HashtagServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/HashtagServiceImplTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,7 +76,7 @@
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Fontys/s3/Filmates/Code/FeFilmates&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Fontys/s3/Kit/KITbackend&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -110,49 +110,101 @@
       <recent name="nl.fontys.s3.configuration.security.auth" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'Filmates.test'">
-    <configuration name="Filmates [jacocoTestReport]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully">
+    <configuration name="HashtagServiceImplTest.create_CreateHashtagUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
+        <option name="scriptParameters" value="" />
         <option name="taskDescriptions">
           <list />
         </option>
         <option name="taskNames">
           <list>
-            <option value="jacocoTestReport" />
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.create_CreateHashtagUnsuccessfully&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
+      <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="Filmates [sonar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
+        <option name="scriptParameters" value="" />
         <option name="taskDescriptions">
           <list />
         </option>
         <option name="taskNames">
           <list>
-            <option value="sonar" />
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="HashtagServiceImplTest.getAllActors_ReturnsListOfHashtagsUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.getAllActors_ReturnsListOfHashtagsUnsuccessfully&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="HashtagServiceImplTest.read_getHashtagByIdUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.read_getHashtagByIdUnsuccessfully&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
     <configuration name="Tests in 'Filmates.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
@@ -167,30 +219,6 @@
         <option name="taskNames">
           <list>
             <option value=":test" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="UserServiceImplTest.create_CreateUserSuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;nl.fontys.s3.business.UserServiceImplTest.create_CreateUserSuccessfully&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -219,10 +247,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully" />
+        <item itemvalue="Gradle.HashtagServiceImplTest.create_CreateHashtagUnsuccessfully" />
+        <item itemvalue="Gradle.HashtagServiceImplTest.getAllActors_ReturnsListOfHashtagsUnsuccessfully" />
+        <item itemvalue="Gradle.HashtagServiceImplTest.read_getHashtagByIdUnsuccessfully" />
         <item itemvalue="Gradle.Tests in 'Filmates.test'" />
-        <item itemvalue="Gradle.UserServiceImplTest.create_CreateUserSuccessfully" />
-        <item itemvalue="Gradle.Filmates [sonar]" />
-        <item itemvalue="Gradle.Filmates [jacocoTestReport]" />
       </list>
     </recent_temporary>
   </component>
@@ -336,7 +365,10 @@
       <workItem from="1704648058869" duration="6842000" />
       <workItem from="1704905903405" duration="3386000" />
       <workItem from="1704913156906" duration="1881000" />
-      <workItem from="1704982280412" duration="6224000" />
+      <workItem from="1704982280412" duration="6817000" />
+      <workItem from="1705047593011" duration="1814000" />
+      <workItem from="1705154135069" duration="207000" />
+      <workItem from="1705225887788" duration="5451000" />
     </task>
     <servers />
   </component>

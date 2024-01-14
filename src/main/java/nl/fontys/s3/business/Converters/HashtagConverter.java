@@ -9,10 +9,15 @@ public class HashtagConverter {
 
     public Hashtag convert(HashtagEntity hashtag)
     {
-        return Hashtag.builder()
-                .id(hashtag.getId())
-                .name(hashtag.getName())
-                .build();
+        if (hashtag != null){
+            return Hashtag.builder()
+                    .id(hashtag.getId())
+                    .name(hashtag.getName())
+                    .build();
+        } else {
+            return null;
+        }
+
     }
 
     public HashtagEntity convert(Hashtag hashtag)

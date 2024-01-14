@@ -12,6 +12,8 @@ import nl.fontys.s3.persistence.entity.ActorEntity;
 import nl.fontys.s3.persistence.entity.HashtagEntity;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.dao.EmptyResultDataAccessException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +27,7 @@ public class HashtagServiceImplTest {
     HashtagConverter hashtagConverter = mock(HashtagConverter.class);
     HashtagServiceImpl hashtagServiceImpl = new HashtagServiceImpl(hashtagRepository, hashtagConverter);
     private final Long validId = 1L;
+    private final Long invalidId = 999L;
     private final String validName = "cars";
     private List<Hashtag> allHashtags = new ArrayList<>();
     private List<HashtagEntity> allHashtagEntities = new ArrayList<>();
@@ -36,6 +39,12 @@ public class HashtagServiceImplTest {
             .id(validId)
             .name(validName)
             .build();
+
+    HashtagEntity nullEntity = null;
+    Hashtag expectedNull = null;
+
+    List<HashtagEntity> nullEntityList = new ArrayList<>();
+    List<Hashtag> nullHashtagList = new ArrayList<>();
 
     @Test
     public void read_getHashtagByIdSuccessfully() {
@@ -53,7 +62,22 @@ public class HashtagServiceImplTest {
     }
 
     @Test
-    public void getAllActors_ReturnsListOfActors() {
+    public void read_getHashtagByIdUnsuccessfully() {
+        //arrange
+        when(hashtagRepository.findById(invalidId)).thenReturn(Optional.empty());
+        when(hashtagConverter.convert(nullEntity)).thenReturn(expectedNull);
+
+        //act
+        Hashtag actualHashtag = hashtagServiceImpl.getHashtagById(invalidId);
+
+        //assert
+        Assertions.assertNull(actualHashtag);
+        verify(hashtagRepository).findById(invalidId);
+        verify(hashtagConverter).convert(nullEntity);
+    }
+
+    @Test
+    public void getAllActors_ReturnsListOfHashtags() {
         //arrange
         allHashtags.add(exampleHashtag);
         allHashtagEntities.add(hashtagEntity);
@@ -67,6 +91,19 @@ public class HashtagServiceImplTest {
         Assertions.assertEquals(allHashtags.size(), actualHashtags.size());
         Assertions.assertEquals(allHashtags.get(0).getId(), actualHashtags.get(0).getId());
         Assertions.assertEquals(allHashtags.get(0).getName(), actualHashtags.get(0).getName());
+        verify(hashtagRepository).findAll();
+    }
+
+    @Test
+    public void getAllActors_ReturnsListOfHashtagsUnsuccessfully() {
+        //arrange
+        when(hashtagRepository.findAll()).thenReturn(nullEntityList);
+
+        //act
+        List<Hashtag> actualHashtags = hashtagServiceImpl.getAllHashtags();
+
+        //assert
+        Assertions.assertEquals(nullHashtagList.size(), actualHashtags.size());
         verify(hashtagRepository).findAll();
     }
 
@@ -88,6 +125,19 @@ public class HashtagServiceImplTest {
     }
 
     @Test
+    public void create_CreateHashtagUnsuccessfully() {
+        // arrange
+        when(hashtagRepository.save(nullEntity)).thenThrow(new IllegalArgumentException("Entity cannot be null"));
+
+        // act and assert
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            hashtagServiceImpl.createHashtag(expectedNull);
+        });
+        verify(hashtagRepository).save(nullEntity);
+    }
+
+
+    @Test
     public void delete_DeleteHashtagSuccessfully()
     {
         //arrange
@@ -98,5 +148,14 @@ public class HashtagServiceImplTest {
 
         //assert
         verify(hashtagRepository).deleteById(hashtagIdToDelete);
+    }
+
+    @Test
+    public void delete_DeleteHashtagUnsuccessfully() {
+        // act
+        hashtagServiceImpl.deleteHashtag(invalidId);
+
+        //assert
+        Mockito.verify(hashtagRepository).deleteById(invalidId);
     }
 }

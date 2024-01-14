@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserConverterController {
@@ -18,44 +19,48 @@ public class UserConverterController {
 
     @Autowired
     public UserConverterController (UserService userService)
-<span class="fc" id="L21">    {</span>
-<span class="fc" id="L22">        this.userService = userService;</span>
-<span class="fc" id="L23">    }</span>
+<span class="nc" id="L22">    {</span>
+<span class="nc" id="L23">        this.userService = userService;</span>
+<span class="nc" id="L24">    }</span>
     public UserResponse mapUserToResponse(User user)
     {
-<span class="nc" id="L26">        return UserResponse.builder()</span>
-<span class="nc" id="L27">                .id(user.getId())</span>
-<span class="nc" id="L28">                .username(user.getUsername())</span>
-<span class="nc" id="L29">                .password(user.getPassword())</span>
-<span class="nc" id="L30">                .name(user.getName())</span>
-<span class="nc" id="L31">                .build();</span>
+<span class="nc" id="L27">        return UserResponse.builder()</span>
+<span class="nc" id="L28">                .id(user.getId())</span>
+<span class="nc" id="L29">                .username(user.getUsername())</span>
+<span class="nc" id="L30">                .password(user.getPassword())</span>
+<span class="nc" id="L31">                .name(user.getName())</span>
+<span class="nc" id="L32">                .build();</span>
     }
 
     public User mapRequestToUser(UserRequest request)
     {
-<span class="nc" id="L36">        return User.builder()</span>
-<span class="nc" id="L37">                .id(request.getId())</span>
-<span class="nc" id="L38">                .username(request.getUsername())</span>
-<span class="nc" id="L39">                .name(request.getName())</span>
-<span class="nc" id="L40">                .password(request.getPassword())</span>
-<span class="nc" id="L41">                .build();</span>
+<span class="nc" id="L37">        return User.builder()</span>
+<span class="nc" id="L38">                .id(request.getId())</span>
+<span class="nc" id="L39">                .username(request.getUsername())</span>
+<span class="nc" id="L40">                .name(request.getName())</span>
+<span class="nc" id="L41">                .password(request.getPassword())</span>
+<span class="nc" id="L42">                .build();</span>
     }
 
     public User mapRequestToUser(UpdateUserRequest request, Long id)
     {
-<span class="nc" id="L46">        User user = userService.getUserById(id).get();</span>
-<span class="nc" id="L47">        user.setName(request.getName());</span>
-<span class="nc" id="L48">        return user;</span>
+<span class="nc" id="L47">        Optional&lt;User&gt; userOptional = userService.getUserById(id);</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        if (userOptional.isPresent()) {</span>
+<span class="nc" id="L49">            User user = userOptional.get();</span>
+<span class="nc" id="L50">            user.setName(request.getName());</span>
+<span class="nc" id="L51">            return user;</span>
+        }
+<span class="nc" id="L53">        return null;</span>
     }
 
     public List&lt;UserResponse&gt; mapListUsertoResponse(List&lt;User&gt; users)
     {
-<span class="nc" id="L53">        List&lt;UserResponse&gt; responseList = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L54" title="All 2 branches missed.">        for( User user : users)</span>
+<span class="nc" id="L58">        List&lt;UserResponse&gt; responseList = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        for( User user : users)</span>
         {
-<span class="nc" id="L56">           responseList.add(mapUserToResponse(user));</span>
-<span class="nc" id="L57">        }</span>
-<span class="nc" id="L58">        return responseList;</span>
+<span class="nc" id="L61">           responseList.add(mapUserToResponse(user));</span>
+<span class="nc" id="L62">        }</span>
+<span class="nc" id="L63">        return responseList;</span>
     }
 
 

@@ -5,22 +5,27 @@ import org.springframework.stereotype.Service;
 
 
 @Service
-<span class="fc" id="L8">public class HashtagConverter {</span>
+<span class="nc" id="L8">public class HashtagConverter {</span>
 
     public Hashtag convert(HashtagEntity hashtag)
     {
-<span class="nc" id="L12">        return Hashtag.builder()</span>
-<span class="nc" id="L13">                .id(hashtag.getId())</span>
-<span class="nc" id="L14">                .name(hashtag.getName())</span>
-<span class="nc" id="L15">                .build();</span>
+<span class="nc bnc" id="L12" title="All 2 branches missed.">        if (hashtag != null){</span>
+<span class="nc" id="L13">            return Hashtag.builder()</span>
+<span class="nc" id="L14">                    .id(hashtag.getId())</span>
+<span class="nc" id="L15">                    .name(hashtag.getName())</span>
+<span class="nc" id="L16">                    .build();</span>
+        } else {
+<span class="nc" id="L18">            return null;</span>
+        }
+
     }
 
     public HashtagEntity convert(Hashtag hashtag)
     {
-<span class="nc" id="L20">        return HashtagEntity.builder()</span>
-<span class="nc" id="L21">                .id(hashtag.getId())</span>
-<span class="nc" id="L22">                .name(hashtag.getName())</span>
-<span class="nc" id="L23">                .build();</span>
+<span class="nc" id="L25">        return HashtagEntity.builder()</span>
+<span class="nc" id="L26">                .id(hashtag.getId())</span>
+<span class="nc" id="L27">                .name(hashtag.getName())</span>
+<span class="nc" id="L28">                .build();</span>
     }
 
 
