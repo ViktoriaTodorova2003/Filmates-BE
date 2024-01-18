@@ -61,13 +61,19 @@ sonar {
         property "sonar.token", "sqp_05100b9c9b5434665790190495e07baec2a1de30"
         property "sonar.qualitygate.wait", true
         property "sonar.scm.disabled", true
+        property "sonar.sources", "src/main/java/nl/fontys/s3/business/Impl"
+
+
     }
+
 }
+
 
 
 
 test {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
 }
 
 tasks.named('test') {

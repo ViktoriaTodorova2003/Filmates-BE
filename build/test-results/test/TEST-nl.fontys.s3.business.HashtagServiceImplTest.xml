@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="nl.fontys.s3.business.HashtagServiceImplTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2024-01-14T13:48:23" hostname="DESKTOP-0E75QOC" time="0.36">
+<testsuite name="nl.fontys.s3.business.HashtagServiceImplTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2024-01-18T09:22:59" hostname="DESKTOP-0E75QOC" time="0.038">
   <properties/>
-  <testcase name="delete_DeleteHashtagUnsuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.36"/>
+  <testcase name="create_CreateHashtagUnsuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.011"/>
+  <testcase name="delete_DeleteHashtagSuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.001"/>
+  <testcase name="create_CreateHashtagSuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.004"/>
+  <testcase name="getAllActors_ReturnsListOfHashtags()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.002"/>
+  <testcase name="getAllActors_ReturnsListOfHashtagsUnsuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.001"/>
+  <testcase name="read_getHashtagByIdUnsuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.003"/>
+  <testcase name="delete_DeleteHashtagUnsuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.003"/>
+  <testcase name="read_getHashtagByIdSuccessfully()" classname="nl.fontys.s3.business.HashtagServiceImplTest" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -29,9 +29,9 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 @EnableMethodSecurity(jsr250Enabled = true)
 @EnableWebSecurity
 //@EnableSwagger2
-<span class="nc" id="L32">public class SecurityConfig {</span>
+<span class="fc" id="L32">public class SecurityConfig {</span>
 
-<span class="nc" id="L34">    private static final String[] SWAGGER_UI_RESOURCES = {</span>
+<span class="fc" id="L34">    private static final String[] SWAGGER_UI_RESOURCES = {</span>
             &quot;/v3/api-docs/**&quot;,
             &quot;/swagger-resources/**&quot;,
             &quot;/swagger-ui.html&quot;,
@@ -40,31 +40,31 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity,
                                            AuthenticationEntryPoint authenticationEntryPoint,
                                            AuthenticationRequestFilter authenticationRequestFilter) throws Exception {
-<span class="nc" id="L43">        httpSecurity</span>
-<span class="nc" id="L44">                .csrf(AbstractHttpConfigurer::disable)</span>
-<span class="nc" id="L45">                .formLogin(AbstractHttpConfigurer::disable)</span>
-<span class="nc" id="L46">                .sessionManagement(configurer -&gt;</span>
-<span class="nc" id="L47">                        configurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span>
-<span class="nc" id="L48">                .authorizeHttpRequests(registry -&gt;</span>
-<span class="nc" id="L49">                        registry.requestMatchers(HttpMethod.OPTIONS, &quot;/**&quot;).permitAll()</span>
-<span class="nc" id="L50">                                .requestMatchers(HttpMethod.POST, &quot;/tokens&quot;).permitAll()</span>
-<span class="nc" id="L51">                                .requestMatchers(HttpMethod.POST, &quot;/user&quot;).permitAll()</span>
-<span class="nc" id="L52">                                .requestMatchers(&quot;/ws/**&quot;).permitAll()</span>
-<span class="nc" id="L53">                                .requestMatchers(SWAGGER_UI_RESOURCES).permitAll()</span>
-<span class="nc" id="L54">                                .anyRequest().authenticated()</span>
+<span class="fc" id="L43">        httpSecurity</span>
+<span class="fc" id="L44">                .csrf(AbstractHttpConfigurer::disable)</span>
+<span class="fc" id="L45">                .formLogin(AbstractHttpConfigurer::disable)</span>
+<span class="fc" id="L46">                .sessionManagement(configurer -&gt;</span>
+<span class="fc" id="L47">                        configurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span>
+<span class="fc" id="L48">                .authorizeHttpRequests(registry -&gt;</span>
+<span class="fc" id="L49">                        registry.requestMatchers(HttpMethod.OPTIONS, &quot;/**&quot;).permitAll()</span>
+<span class="fc" id="L50">                                .requestMatchers(HttpMethod.POST, &quot;/tokens&quot;).permitAll()</span>
+<span class="fc" id="L51">                                .requestMatchers(HttpMethod.POST, &quot;/user&quot;).permitAll()</span>
+<span class="fc" id="L52">                                .requestMatchers(&quot;/ws/**&quot;).permitAll()</span>
+<span class="fc" id="L53">                                .requestMatchers(SWAGGER_UI_RESOURCES).permitAll()</span>
+<span class="fc" id="L54">                                .anyRequest().authenticated()</span>
                 )
-<span class="nc" id="L56">                .exceptionHandling(configure -&gt; configure.authenticationEntryPoint(authenticationEntryPoint))</span>
-<span class="nc" id="L57">                .addFilterBefore(authenticationRequestFilter, UsernamePasswordAuthenticationFilter.class);;</span>
-<span class="nc" id="L58">        return httpSecurity.build();</span>
+<span class="fc" id="L56">                .exceptionHandling(configure -&gt; configure.authenticationEntryPoint(authenticationEntryPoint))</span>
+<span class="fc" id="L57">                .addFilterBefore(authenticationRequestFilter, UsernamePasswordAuthenticationFilter.class);;</span>
+<span class="fc" id="L58">        return httpSecurity.build();</span>
     }
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {
-<span class="nc" id="L63">        return new WebMvcConfigurer() {</span>
+<span class="fc" id="L63">        return new WebMvcConfigurer() {</span>
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-<span class="nc" id="L66">                registry.addMapping(&quot;/**&quot;).allowedOrigins(&quot;http://localhost:5173&quot;);</span>
-<span class="nc" id="L67">            }</span>
+<span class="fc" id="L66">                registry.addMapping(&quot;/**&quot;).allowedOrigins(&quot;http://localhost:5173&quot;);</span>
+<span class="fc" id="L67">            }</span>
         };
     }
 }

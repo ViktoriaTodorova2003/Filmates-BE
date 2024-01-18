@@ -5,14 +5,148 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e7e04323-46f1-439f-9aea-bb4fe5756032" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/checksums/sha1-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.2.1/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/HashtagConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/nl/fontys/s3/business/Converters/HashtagConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/java/test/nl/fontys/s3/business/HashtagServiceImplTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/java/test/nl/fontys/s3/business/HashtagServiceImplTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/jacoco/test.exec" beforeDir="false" afterPath="$PROJECT_DIR$/build/jacoco/test.exec" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/libs/Filmates-0.0.1-SNAPSHOT-plain.jar" beforeDir="false" afterPath="$PROJECT_DIR$/build/libs/Filmates-0.0.1-SNAPSHOT-plain.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/libs/Filmates-0.0.1-SNAPSHOT.jar" beforeDir="false" afterPath="$PROJECT_DIR$/build/libs/Filmates-0.0.1-SNAPSHOT.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/jacoco-sessions.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/jacoco-sessions.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/ActorConverter.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/ActorConverter.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/ActorConverter.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/ActorConverter.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/HashtagConverter.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/HashtagConverter.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/HashtagConverter.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/HashtagConverter.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/MovieConverter.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/MovieConverter.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/MovieConverter.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/MovieConverter.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/UserConverter.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/UserConverter.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/UserConverter.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/UserConverter.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Converters/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/ActorServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/ActorServiceImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/ActorServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/ActorServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/HashtagServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/HashtagServiceImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/HashtagServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/HashtagServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/LoginServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/LoginServiceImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/LoginServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/LoginServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/MovieServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/RoleServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/UserServiceImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.business.Impl/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/AuthenticationRequestFilter.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/AuthenticationRequestFilter.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/AuthenticationRequestFilter.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/AuthenticationRequestFilter.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/Http401UnauthorizedEntryPoint.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/Http401UnauthorizedEntryPoint.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/Http401UnauthorizedEntryPoint.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/Http401UnauthorizedEntryPoint.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/RequestAuthenticatedUserProvider.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/RequestAuthenticatedUserProvider.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/RequestAuthenticatedUserProvider.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/RequestAuthenticatedUserProvider.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.auth/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/AccessTokenEncoderDecoderImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/AccessTokenEncoderDecoderImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/AccessTokenEncoderDecoderImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/AccessTokenEncoderDecoderImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration.security.token.Impl/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/CorsConfig.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/CorsConfig.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/CorsConfig.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/CorsConfig.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/PasswordEncoderConfig.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/PasswordEncoderConfig.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/PasswordEncoderConfig.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/PasswordEncoderConfig.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/SecurityConfig$1.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/SecurityConfig$1.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/SecurityConfig.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/SecurityConfig.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/SecurityConfig.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/SecurityConfig.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/WebSocketConfig.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/WebSocketConfig.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/WebSocketConfig.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/WebSocketConfig.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.configuration/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/UserConverterController.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/UserConverterController.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/UserConverterController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/UserConverterController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller.Converters/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/ActorController.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/ActorController.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/ActorController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/ActorController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/HashtagController.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/HashtagController.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/HashtagController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/HashtagController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/LoginController.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/LoginController.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/LoginController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/LoginController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/MovieController.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/MovieController.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/MovieController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/MovieController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/NotificationsController.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/NotificationsController.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/NotificationsController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/NotificationsController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/UserController.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/UserController.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/UserController.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/UserController.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.controller/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Actor$ActorBuilder.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Actor$ActorBuilder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Actor.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Actor.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Actor.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Actor.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Genre.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Genre.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Genre.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Genre.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Hashtag.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Hashtag.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Hashtag.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Hashtag.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Movie$MovieBuilder.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Movie$MovieBuilder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Movie.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Movie.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Movie.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/Movie.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/User$UserBuilder.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/User$UserBuilder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/User.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/User.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/User.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/User.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.domain/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/ActorRepositoryImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/ActorRepositoryImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/ActorRepositoryImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/ActorRepositoryImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/MovieRepoImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/MovieRepoImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/MovieRepoImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/MovieRepoImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/UserRepoImpl.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/UserRepoImpl.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/UserRepoImpl.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/UserRepoImpl.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.Impl/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/ActorEntity$ActorEntityBuilder.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/ActorEntity$ActorEntityBuilder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/ActorEntity.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/ActorEntity.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/ActorEntity.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/ActorEntity.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/HashtagEntity.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/HashtagEntity.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/HashtagEntity.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/HashtagEntity.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/MovieEntity$MovieEntityBuilder.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/MovieEntity$MovieEntityBuilder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/MovieEntity.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/MovieEntity.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/MovieEntity.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/MovieEntity.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEntity$RoleEntityBuilder.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEntity$RoleEntityBuilder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEntity.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEntity.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEntity.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEntity.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEnum.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEnum.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEnum.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/RoleEnum.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/UserEntity$UserEntityBuilder.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/UserEntity$UserEntityBuilder.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/UserEntity.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/UserEntity.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/UserEntity.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/UserEntity.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3.persistence.entity/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/FilmatesApplication.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/FilmatesApplication.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/FilmatesApplication.java.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/FilmatesApplication.java.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.source.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/html/nl.fontys.s3/index.source.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/jacoco/test/jacocoTestReport.xml" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/jacoco/test/jacocoTestReport.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.HashtagServiceImplTest.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/classes/nl.fontys.s3.business.HashtagServiceImplTest.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/tests/test/packages/nl.fontys.s3.business.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/tests/test/packages/nl.fontys.s3.business.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/resources/main/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/build/resources/main/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/sonar/report-task.txt" beforeDir="false" afterPath="$PROJECT_DIR$/build/sonar/report-task.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.HashtagServiceImplTest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/TEST-nl.fontys.s3.business.HashtagServiceImplTest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/output.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/output.bin.idx" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/output.bin.idx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/test-results/test/binary/results.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/bootJar/MANIFEST.MF" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/bootJar/MANIFEST.MF" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/compileTransaction/stash-dir/HashtagServiceImplTest.class.uniqueId0" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileTestJava/compileTransaction/stash-dir/HashtagServiceImplTest.class.uniqueId0" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/tmp/compileTestJava/previous-compilation-data.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/HashtagServiceImplTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/nl/fontys/s3/business/HashtagServiceImplTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,33 +198,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Fontys/s3/Kit/KITbackend&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;spring.configuration.checksum&quot;: &quot;1b6960b3d71142e2202b9f0e5800c6e3&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "D:/Fontys/s3/Filmates/Code/FeFilmates",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "spring.configuration.checksum": "1b6960b3d71142e2202b9f0e5800c6e3",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mysql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
@@ -110,29 +244,71 @@
       <recent name="nl.fontys.s3.configuration.security.auth" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully">
-    <configuration name="HashtagServiceImplTest.create_CreateHashtagUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.Tests in 'Filmates.test'">
+    <configuration name="Filmates [jacocoTestCoverageVerification]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
+        <option name="scriptParameters" />
         <option name="taskDescriptions">
           <list />
         </option>
         <option name="taskNames">
           <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.create_CreateHashtagUnsuccessfully&quot;" />
+            <option value="jacocoTestCoverageVerification" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="Filmates [jacocoTestReport]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="jacocoTestReport" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="Filmates [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="test" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
     <configuration name="HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
@@ -149,54 +325,6 @@
             <option value=":test" />
             <option value="--tests" />
             <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="HashtagServiceImplTest.getAllActors_ReturnsListOfHashtagsUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.getAllActors_ReturnsListOfHashtagsUnsuccessfully&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="HashtagServiceImplTest.read_getHashtagByIdUnsuccessfully" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;nl.fontys.s3.business.HashtagServiceImplTest.read_getHashtagByIdUnsuccessfully&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -247,11 +375,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully" />
-        <item itemvalue="Gradle.HashtagServiceImplTest.create_CreateHashtagUnsuccessfully" />
-        <item itemvalue="Gradle.HashtagServiceImplTest.getAllActors_ReturnsListOfHashtagsUnsuccessfully" />
-        <item itemvalue="Gradle.HashtagServiceImplTest.read_getHashtagByIdUnsuccessfully" />
         <item itemvalue="Gradle.Tests in 'Filmates.test'" />
+        <item itemvalue="Gradle.Filmates [jacocoTestReport]" />
+        <item itemvalue="Gradle.Filmates [jacocoTestCoverageVerification]" />
+        <item itemvalue="Gradle.Filmates [test]" />
+        <item itemvalue="Gradle.HashtagServiceImplTest.delete_DeleteHashtagUnsuccessfully" />
       </list>
     </recent_temporary>
   </component>
@@ -368,7 +496,10 @@
       <workItem from="1704982280412" duration="6817000" />
       <workItem from="1705047593011" duration="1814000" />
       <workItem from="1705154135069" duration="207000" />
-      <workItem from="1705225887788" duration="5451000" />
+      <workItem from="1705225887788" duration="11455000" />
+      <workItem from="1705309115652" duration="1718000" />
+      <workItem from="1705320604549" duration="3286000" />
+      <workItem from="1705567860381" duration="820000" />
     </task>
     <servers />
   </component>

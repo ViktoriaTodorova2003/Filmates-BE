@@ -26,9 +26,9 @@ public class ActorController {
     private ActorService actorService;
     @Autowired
     public ActorController (ActorService actorService)
-<span class="nc" id="L29">    {</span>
-<span class="nc" id="L30">        this.actorService = actorService;</span>
-<span class="nc" id="L31">    }</span>
+<span class="fc" id="L29">    {</span>
+<span class="fc" id="L30">        this.actorService = actorService;</span>
+<span class="fc" id="L31">    }</span>
 
     @PostMapping()
     public ResponseEntity&lt;ActorResponse&gt; createActor(@RequestBody @Valid ActorRequest request)

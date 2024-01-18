@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-<span class="nc" id="L16">@AllArgsConstructor</span>
+<span class="fc" id="L16">@AllArgsConstructor</span>
 public class ActorServiceImpl implements ActorService {
     private ActorRepository actorRepository;
     private ActorConverter actorConverter;
@@ -21,43 +21,43 @@ public class ActorServiceImpl implements ActorService {
     public List&lt;Actor&gt; getAllActors()
     {
        //return actorRepositoryImpl.getAllActors();
-<span class="nc" id="L24">        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L25" title="All 2 branches missed.">        for (ActorEntity entity : actorRepository.findAll())</span>
+<span class="fc" id="L24">        List&lt;Actor&gt; allActors = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        for (ActorEntity entity : actorRepository.findAll())</span>
         {
-<span class="nc" id="L27">            allActors.add(actorConverter.convert(entity));</span>
-<span class="nc" id="L28">        }</span>
-<span class="nc" id="L29">        return allActors;</span>
+<span class="fc" id="L27">            allActors.add(actorConverter.convert(entity));</span>
+<span class="fc" id="L28">        }</span>
+<span class="fc" id="L29">        return allActors;</span>
     }
 
    public Actor getActorById(Long id)
    {
        //return actorRepositoryImpl.getActorById(id);
-<span class="nc" id="L35">       return actorConverter.convert(actorRepository.findById(id).orElse(null));</span>
+<span class="fc" id="L35">       return actorConverter.convert(actorRepository.findById(id).orElse(null));</span>
    }
 
    public Actor createActor(Actor actor) {
         //return actorRepositoryImpl.createActor(actor);
-<span class="nc" id="L40">       return actorConverter.convert(actorRepository.save(actorConverter.convert(actor)));</span>
+<span class="fc" id="L40">       return actorConverter.convert(actorRepository.save(actorConverter.convert(actor)));</span>
    }
 
    public void deleteActorById(Long id)
    {
        //actorRepositoryImpl.deleteActorById(id);
-<span class="nc" id="L46">       actorRepository.deleteById(id);</span>
-<span class="nc" id="L47">   }</span>
+<span class="fc" id="L46">       actorRepository.deleteById(id);</span>
+<span class="fc" id="L47">   }</span>
 
    public List&lt;Actor&gt; getMostPopularActors()
    {
-<span class="nc" id="L51">       List&lt;Actor&gt; mostPopularActors = new ArrayList&lt;&gt;();</span>
-<span class="nc bnc" id="L52" title="All 2 branches missed.">       for (Long id : actorRepository.findMostPopularActorsIds())</span>
+<span class="fc" id="L51">       List&lt;Actor&gt; mostPopularActors = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">       for (Long id : actorRepository.findMostPopularActorsIds())</span>
        {
-<span class="nc" id="L54">           Optional&lt;ActorEntity&gt; optionalActorEntity = actorRepository.findById(id);</span>
-<span class="nc bnc" id="L55" title="All 2 branches missed.">           if (optionalActorEntity.isPresent()) {</span>
-<span class="nc" id="L56">               Actor actor = actorConverter.convert(optionalActorEntity.get());</span>
-<span class="nc" id="L57">               mostPopularActors.add(actor);</span>
+<span class="fc" id="L54">           Optional&lt;ActorEntity&gt; optionalActorEntity = actorRepository.findById(id);</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">           if (optionalActorEntity.isPresent()) {</span>
+<span class="fc" id="L56">               Actor actor = actorConverter.convert(optionalActorEntity.get());</span>
+<span class="fc" id="L57">               mostPopularActors.add(actor);</span>
            }
-<span class="nc" id="L59">       }</span>
-<span class="nc" id="L60">       return mostPopularActors;</span>
+<span class="fc" id="L59">       }</span>
+<span class="fc" id="L60">       return mostPopularActors;</span>
        /*List&lt;Actor&gt; mostPopularActors = new ArrayList&lt;&gt;();
        for (ActorEntity actorEntity : actorRepository.findMostPopularActors())
        {
