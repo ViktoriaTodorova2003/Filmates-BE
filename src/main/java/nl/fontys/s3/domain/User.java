@@ -17,7 +17,7 @@ public class User {
     private String password;
     private String name;
     private Set<RoleEnum> roles;
-    //TODO
+    //
     //127.17.0.3
     //mysql_filmates
 }
